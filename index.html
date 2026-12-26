@@ -473,6 +473,10 @@ h1 sup{display:inline-block;vertical-align:top;width:1.6em;text-align:center;whi
 #dialog.photo .rowBtn{margin:18px 0 0}
 #dialog .kicker:before{content:"";display:inline-block;width:27px;background:currentColor;height:1px;margin-right:12px;vertical-align:middle}
 
+/* The wide footer crosses the bottom menu line on short landscape screens.
+   Only the five cover controls are interactive, even before the game loads. */
+#home footer,#home #progress{pointer-events:none}
+#home footer #slides button{pointer-events:auto}
 #hud #touchKeys[data-travel=land] button[data-key=fast]{width:58px;min-height:40px;font-size:13px;letter-spacing:.14em;border-radius:28px;align-self:center}
 #hud #touchKeys button[hidden],#center[hidden]{display:none!important}
 .compatible *, .compatible *::before, .compatible *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
@@ -5264,7 +5268,7 @@ function soundUI(){
         n.setAttribute('aria-label',n.title)
     }
 }
-let maxLoad=0
+let maxLoad=0,compatNotice=false
 function showLoad(n){
     maxLoad=n=Math.max(maxLoad,n)
     get('progress').lastElementChild.style.width=n+'%'
@@ -5329,8 +5333,8 @@ async function loadGame(forceSoftware=false,session=null){
             renderer.actor.want(g.avatar,true)
             setTimeout(()=>refineCampus(),220)
         }
+        compatNotice=softwareMode
         if(pending){let [action,n]=pending;pending=null;perform(action,n)}
-        if(softwareMode)toast('已使用兼容模式　·　精简光影，保留自由移动')
     }catch(e){
         // A driver may advertise WebGL 2, then reject shaders or depth targets.
         // Switch on this page so the opening download, pending tap and save survive.
@@ -5350,6 +5354,7 @@ async function loadGame(forceSoftware=false,session=null){
 function goHome(){
     savePrefs()
     g.mode='home';g.clean=false;pending=null
+    get('toast').className=''
     get('home').hidden=false
     closePanel()
     get('journey').hidden=true
@@ -5363,6 +5368,10 @@ function begin(action,i){
     if(action==='walk'){goToSpot(i,i===0&&!g.photos[0]);savePrefs()}
     if(action==='portrait'){chooseModel(i);if(g.light===2){g.light=0;g.sun=.28}}
     closePanel();fitScreen();requestLoop()
+    if(compatNotice&&action==='walk'){
+        compatNotice=false
+        toast(pocket?'兼容模式　·　已精简光影':'已使用兼容模式　·　精简光影，保留自由移动')
+    }
 }
 function fullscreen(){
     if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
