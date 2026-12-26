@@ -1,0 +1,37 @@
+广软江门 · 3D 校园模拟器
+广州软件学院江门校区  /  个人创作
+
+这是独立制作的校园探索游戏，未经校方委托。校园建筑、方位、道路、植被和地形有艺术化调整。游戏中的通行范围、校园生活与人物故事均不用于实地导航或事实证明。
+
+校园场景
+由创作者现有的江门校区三维模型与渲染素材改编。校名和标志仅用于辨识场所。
+校园布局  https://www.gzus.edu.cn/xxgk/xydt.htm
+校园实景  https://www.gzus.edu.cn/jmxq/xqfg/tsxq.htm
+游戏主画面为在校园渲染图上进行的 AI 视觉再创作。可操控部分由浏览器实时渲染。
+
+角色与动作
+出场的学生均为虚构的成年角色。采用 MakeHuman 系统基础网格、权重与部分纹理，基于原有项目修改体形、服装、发束、配饰及动作。部分面部纹理由 AI 生成的虚构肖像制作，与三维网格和骨骼共同运动。
+MakeHuman 系统资产  CC0
+https://static.makehumancommunity.org/about/license.html
+https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html
+
+The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+https://mocap.cs.cmu.edu/
+动作已按角色比例重定向，烘焙为游戏内的顶点动画。游戏不附原始动作数据库文件。
+
+实物表面
+使用 Poly Haven 的 CC0 材质，将高度、颜色与粗糙度重构为实时着色器使用的通道。https://polyhaven.com/license
+Charlotte Baglioni  /  https://polyhaven.com/a/rubberized_track
+Rob Tuytel  /  https://polyhaven.com/a/asphalt_02
+Charlotte Baglioni  /  https://polyhaven.com/a/plastered_wall_05
+Dario Barresi、Dimitrios Savva  /  https://polyhaven.com/a/brushed_concrete
+Rob Tuytel  /  https://polyhaven.com/a/metal_plate_02
+colormass、Rico Cilliers  /  https://polyhaven.com/a/cotton_jersey
+colormass、Rico Cilliers  /  https://polyhaven.com/a/denim_fabric_03
+colormass、Rico Cilliers  /  https://polyhaven.com/a/rough_linen
+
+声音
+本作配乐为通过 Sound 生成的原创器乐。风声、脚步、快门与交互提示音由浏览器合成。
+
+保存与联网
+游戏无需注册。进度、成绩和自选照片保存在当前浏览器中，不会由游戏上传。更换设备或浏览器不会同步。清除网站数据可能移除存档与离线资源。联网打开会向网站托管平台请求游戏文件。分享链接不含个人游戏记录。
