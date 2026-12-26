@@ -135,6 +135,11 @@ h1 sup{display:inline-block;vertical-align:top;width:1.6em;text-align:center;whi
 #hud.race #mapBtn span{display:none}
 #hud.race #mapBtn{padding-bottom:5px}
 
+#hud #streamInfo{position:absolute;right:max(3.3vw,env(safe-area-inset-right));top:calc(max(4vh,env(safe-area-inset-top)) + 61px);padding:7px 12px;color:#ffe0a8;letter-spacing:.07em;font-size:12px;line-height:1.4;background:#151623bd;border:1px solid #e9cf9138;border-radius:3px;font-variant-numeric:tabular-nums}
+#hud #streamInfo:disabled{pointer-events:none;color:#fffcef;opacity:.92}
+@media(max-width:760px),(max-height:540px){#hud #streamInfo{top:calc(max(2vh,env(safe-area-inset-top)) + 42px);font-size:10px;padding:4px 6px}}
+@media(max-width:480px)and (orientation:portrait){#hud #streamInfo{top:calc(max(3vh,env(safe-area-inset-top)) + 104px);right:4vw}}
+
 #shade{display:grid;place-items:center;z-index:6;background:rgba(7,19,20,.68);backdrop-filter:blur(10px);padding:max(3vh,12px) 4vw;animation:unfold .23s ease-out}
 @keyframes unfold{from{opacity:0}to{opacity:1}}
 #dialog{width:min(504px,100%);border:1px solid #e9dbb13b;background:linear-gradient(142deg,#213837fc,#142627fc 72%);box-shadow:0 32px 90px #06131547;border-radius:24px;padding:clamp(22px,2.5vw,43px);position:relative;max-height:min(92vh,100%);overflow-y:auto;overflow-x:hidden;touch-action:pan-y;scrollbar-color:#fae2ae4d transparent;scrollbar-width:thin;animation:rise .22s ease-out;overscroll-behavior:contain}
@@ -563,6 +568,44 @@ h1 sup{display:inline-block;vertical-align:top;width:1.6em;text-align:center;whi
   #toast{padding:9px 18px;font-size:12px}
 }
 
+#hud #center{filter:none}
+#reticle{filter:drop-shadow(0 1px 1px #000a);transition:transform .16s}
+.captured #hud.walk:not(.aiming) #reticle{transform:scale(.65)}
+#hud.aiming #reticle{transform:scale(1.32);color:#f9df9e}
+.captured #hud.walk #shutter{transform:scale(.86)}
+.captured #hud.walk button{pointer-events:none}
+#hud #touchKeys button{backdrop-filter:none}
+#hud #touchKeys[data-travel=land] button[data-key=jump],#hud #touchKeys[data-travel=land] button[data-key=duck]{width:44px;height:44px;border:1px solid #fff8e2a6;background:#17141e77}
+#hud #touchKeys[data-travel=land] button[data-key=jump]{order:1;color:#ffefcb;font-weight:500}
+#hud #touchKeys[data-travel=land] button:active{background:#c5a267a3}
+@media (hover:none),(pointer:coarse){
+  #hud #readMail{bottom:max(29vh,126px);padding:8px 13px;font-size:12px}
+  #hud #touchKeys{gap:9px;align-items:center;right:max(3.5vw,env(safe-area-inset-right))}
+}
+@media(max-height:430px) and (orientation:landscape){
+  #hud #readMail{bottom:22vh}
+  #hud #touchKeys{bottom:calc(5vh + 86px)}
+}
+@media(max-width:530px) and (orientation:portrait){
+  #hud #readMail{bottom:calc(5vh + 216px)}
+  #hud #touchKeys{gap:6px}
+}
+
+/* Keep live download progress away from the map and thumb controls. */
+@media (hover:none),(pointer:coarse){
+  #hud #streamInfo{right:4vw;top:calc(5vh + 148px);white-space:nowrap;letter-spacing:.03em;padding:5px 8px;font-size:11px}
+  #hud #streamInfo:enabled{min-height:36px}
+}
+@media (orientation:landscape) and (hover:none),(orientation:landscape) and (pointer:coarse){
+  #hud #streamInfo{right:auto;left:50%;top:max(5vh,env(safe-area-inset-top));transform:translateX(-50%)}
+}
+@media (max-width:650px) and (orientation:landscape){
+  #hud #streamInfo{top:calc(5vh + 50px);font-size:10px;left:52%;right:auto;transform:translateX(-50%)}
+}
+@media (orientation:portrait) and (max-width:630px){
+  #hud #streamInfo{top:calc(4.8vh + 126px);right:4vw;font-size:10px}
+}
+
 #readMail{position:absolute;bottom:23vh;left:50%;transform:translateX(-50%);background:#e7c891;color:#151415;font-weight:500;letter-spacing:.12em;text-shadow:none!important;box-shadow:0 2px 25px #05050a77;padding:13px 25px}
 #hud #readMail kbd{border-color:#332e1fc2;background:none;color:var(--ink)}
 #dialog .desk{display:grid;grid-template-columns:1.19fr 1fr;gap:5.7%;align-items:center}
@@ -644,6 +687,11 @@ h1 sup{display:inline-block;vertical-align:top;width:1.6em;text-align:center;whi
  #hud #readMail kbd{display:none}
  #readMail{bottom:25vh;padding:11px 17px;min-width:124px;font-size:13px}
 }
+
+#hud #readMail.place{position:absolute;top:calc(4.8vh + 90px);left:3.3vw;bottom:auto;transform:none;background:#10121aa6;letter-spacing:.06em;color:#fff1cf;border:1px solid #fadd9e99;min-width:0;padding:9px 13px;border-radius:3px}
+#hud #readMail.place span:after{content:"  ›";padding-left:.45em}
+@media(max-height:620px){#hud #readMail.place{top:calc(3vh + 72px);font-size:11px;padding:8px 10px}}
+@media(max-width:540px) and (orientation:portrait){#hud #readMail.place{top:calc(5vh + 83px);left:4vw}}
 </style>
 </head>
 <body>
@@ -676,7 +724,7 @@ h1 sup{display:inline-block;vertical-align:top;width:1.6em;text-align:center;whi
     <button id="mapBtn" class="hudPanel" data-act="map"><canvas id="mini" width="310" height="310"></canvas><span><i data-icon="map"></i> 校图 <kbd>M</kbd></span></button>
     <div id="hudTools">
       <button data-act="time" id="clockBtn"><i data-icon="sun"></i><span id="timeName">晴昼</span></button>
-      <button data-act="lens" title="镜头设置 · C" aria-label="镜头设置"><i data-icon="shutter"></i></button>
+      <button data-act="lens" title="镜头设置 · L" aria-label="镜头设置"><i data-icon="shutter"></i></button>
       <button data-act="album" title="相册 · P"><i data-icon="film"></i></button>
       <button data-act="pause" title="暂停 · Esc"><i data-icon="pause"></i></button>
     </div>
@@ -688,14 +736,15 @@ h1 sup{display:inline-block;vertical-align:top;width:1.6em;text-align:center;whi
       <button data-act="assist"><i data-icon="pin"></i><span id="assistTxt"></span><kbd>G</kbd></button>
     </div>
     <div id="shootControls">
-       <button id="shutter" data-act="shoot" title="拍照 · 空格"><i data-icon="camera"></i></button>
-       <span>快门 <kbd>空格</kbd></span>
+       <button id="shutter" data-act="shoot" title="拍照 · 左键 / J"><i data-icon="camera"></i></button>
+       <span>快门 <kbd>J</kbd></span>
     </div>
     <button id="readMail" data-act="interact" hidden><kbd>E</kbd><span id="readText">打开信箱</span></button>
     <div id="raceHud" hidden><strong id="seconds">00:00.00</strong><span id="velocity"></span></div>
     <div id="raceKeys" hidden><button data-key="left" aria-label="向左">‹</button><button data-key="right" aria-label="向右">›</button><button data-key="brake">减速</button><button data-key="fast">加速</button></div>
     <div id="stick" class="touch"><b></b></div>
-    <div class="touch" id="touchKeys"><button data-key="up">＋</button><button data-key="down">－</button><button data-key="fast">快</button></div>
+    <div class="touch" id="touchKeys"><button data-key="duck" aria-label="按住下蹲">蹲</button><button data-key="jump" aria-label="跳跃">跳</button><button data-key="up">＋</button><button data-key="down">－</button><button data-key="fast">快</button></div>
+    <button id="streamInfo" data-act="retry" hidden></button>
     <div id="fps" hidden></div>
 </div>
 <div id="journey" hidden>
@@ -741,10 +790,50 @@ h1 sup{display:inline-block;vertical-align:top;width:1.6em;text-align:center;whi
 <div id="toast" role="status"></div><div id="flash"></div>
 <audio id="music" loop preload="none"></audio>
 <noscript>需要启用 JavaScript 才能游玩。</noscript>
-<script>const roles=[{"id":"pack","face":"A","clips":[[0,32,1.01,1.517],[32,32,4.1,0],[64,48,1.4598062196687527,4.63503588179567]],"points":23551,"rows":46,"frames":112,"vertices":24683,"indices":122484,"head":1.5751495208472472,"hair":"short01","height":1.7630807161331177,"length":21742488},{"id":"jade","face":"A","clips":[[0,32,1.01,1.517],[32,32,4.1,0],[64,48,1.4144400869655442,4.669719661210295]],"points":22732,"rows":45,"frames":112,"vertices":23934,"indices":118458,"head":1.5289956738652417,"hair":"ponytail01","height":1.6852002143859863,"length":21263700},{"id":"book","face":"A","clips":[[0,60,5.32,0]],"points":25362,"rows":50,"frames":60,"vertices":27126,"indices":132642,"head":1.5291556357354206,"hair":"ponytail01","height":1.6614457368850708,"length":12987300},{"id":"phone","face":"B","clips":[[0,48,5.32,0]],"points":22437,"rows":44,"frames":48,"vertices":23684,"indices":117252,"head":1.545492132686594,"hair":"bob01","height":1.6804320812225342,"length":9264200},{"id":"talk","face":"B","clips":[[0,48,5.06,0]],"points":20326,"rows":40,"frames":48,"vertices":21431,"indices":109686,"head":1.5829434854428521,"hair":"short02","height":1.7790377140045166,"length":8426588},{"id":"sun","face":"B","clips":[[0,48,4.93,0]],"points":19751,"rows":39,"frames":48,"vertices":20953,"indices":100836,"head":1.5339468152416063,"hair":"ponytail01","height":1.6892307996749878,"length":8204632},{"id":"walk","face":"B","clips":[[0,32,1.01,1.517]],"points":19436,"rows":38,"frames":32,"vertices":20620,"indices":102804,"head":1.579392654329283,"hair":"short04","height":1.7436192035675049,"length":5516264},{"id":"bob","face":"B","clips":[[0,32,1.01,1.517]],"points":21236,"rows":42,"frames":32,"vertices":22483,"indices":110202,"head":1.5288027778564623,"hair":"bob01","height":1.6884506940841675,"length":6085156},{"id":"run","face":"A","clips":[[0,48,1.4598062196687527,4.675045645358019]],"points":22859,"rows":45,"frames":48,"vertices":24176,"indices":124116,"head":1.5894938273292838,"hair":"short02","height":1.7369109392166138,"length":9482408},{"id":"pace","face":"B","clips":[[0,48,1.4144400869655442,4.7169479833181125]],"points":20109,"rows":40,"frames":48,"vertices":21355,"indices":102924,"head":1.5446539405198711,"hair":"ponytail01","height":1.6506633758544922,"length":8411848}],bank={"web":true,"sizes":{"packPreview":158405,"bookPreview":81658,"phonePreview":82552,"talkPreview":95343,"sunPreview":79818,"walkPreview":104073,"bobPreview":92005,"runPreview":120824,"pacePreview":91969,"starter":833816,"tile0":248387,"tile1":274233,"tile2":205788,"tile3":495600,"paths":333601,"seal":261870,"groundSoft":383256,"bgm":1554044,"pack":1555091,"packHair":358366,"jade":1499792,"jadeHair":356383,"book":1628365,"bookHair":356304,"phone":817991,"phoneHair":355785,"talk":790820,"talkHair":358518,"sun":766808,"sunHair":356605,"walk":723326,"walkHair":357984,"bob":752969,"bobHair":355796,"run":904623,"runHair":358398,"pace":826502,"paceHair":356532,"clothes":664970,"surface":795744,"visages":936864,"hightextiles":3239794,"highstone":4518266,"icon_bob":7526,"icon_book":8570,"icon_jade":8464,"icon_pace":8060,"icon_pack":8340,"icon_phone":8948,"icon_run":7306,"icon_sun":8086,"icon_talk":4902,"icon_walk":7084,"plan":246940,"shade":249332,"shot1":66718,"shot12":56210,"shot14":56580,"shot16":38180,"shot17":48846,"shot18":39844,"shot19":72264,"shot20":43524,"shot20Max":237266,"shot4":108464,"shot5":45926,"shot6":65850,"shot7":44490,"shot8":39160,"shot9":56774},"tiles":{"triangles":"3056348","meshes":"137","pieces":[["tile0",248387],["tile1",274233],["tile2",205788],["tile3",495600]]},"parts":{"opening":["starter",0,452721,"application/octet-stream"],"walkGridFirst":["starter",452721,522696,"application/octet-stream"],"roofGridFirst":["starter",522696,532925,"application/octet-stream"],"clearanceGridFirst":["starter",532925,552252,"application/octet-stream"],"sealSmall":["starter",552252,579122,"image/webp"],"shadeSmall":["starter",579122,598978,"image/webp"],"planSmall":["starter",598978,620100,"image/webp"],"fabric0First":["starter",620100,621880,"image/webp"],"fabric1First":["starter",621880,624902,"image/webp"],"fabric2First":["starter",624902,626656,"image/webp"],"fabric3First":["starter",626656,630318,"image/webp"],"fabric4First":["starter",630318,632140,"image/webp"],"fabric5First":["starter",632140,632282,"image/webp"],"fabric6First":["starter",632282,632720,"image/webp"],"fabric7First":["starter",632720,633622,"image/webp"],"tex0First":["starter",633622,634616,"image/webp"],"tex1First":["starter",634616,635638,"image/webp"],"tex2First":["starter",635638,636560,"image/webp"],"tex3First":["starter",636560,638974,"image/webp"],"tex4First":["starter",638974,644382,"image/webp"],"tex5First":["starter",644382,653562,"image/webp"],"tex6First":["starter",653562,656386,"image/webp"],"tex7First":["starter",656386,662202,"image/webp"],"tex8First":["starter",662202,667096,"image/webp"],"tex9First":["starter",667096,675910,"image/webp"],"tex10First":["starter",675910,677344,"image/webp"],"tex11First":["starter",677344,679466,"image/webp"],"tex12First":["starter",679466,681620,"image/webp"],"tex13First":["starter",681620,682546,"image/webp"],"tex14First":["starter",682546,684892,"image/webp"],"tex15First":["starter",684892,686588,"image/webp"],"tex16First":["starter",686588,687938,"image/webp"],"faceAFirst":["starter",687938,691558,"image/webp"],"faceBFirst":["starter",691558,694612,"image/webp"],"jadePreview":["starter",694612,833816,"application/octet-stream"],"walkGrid":["paths",0,69975,"application/octet-stream"],"roofGrid":["paths",69975,209813,"application/octet-stream"],"clearanceGrid":["paths",209813,333601,"application/octet-stream"],"tex0":["clothes",0,53612,"image/webp"],"tex1":["clothes",53612,105236,"image/webp"],"tex2":["clothes",105236,112434,"image/webp"],"tex3":["clothes",112434,143536,"image/webp"],"tex4":["clothes",143536,203184,"image/webp"],"tex5":["clothes",203184,304074,"image/webp"],"tex6":["clothes",304074,333730,"image/webp"],"tex7":["clothes",333730,390178,"image/webp"],"tex8":["clothes",390178,434592,"image/webp"],"tex9":["clothes",434592,513560,"image/webp"],"tex10":["clothes",513560,535512,"image/webp"],"tex11":["clothes",535512,567124,"image/webp"],"tex12":["clothes",567124,586582,"image/webp"],"tex13":["clothes",586582,597568,"image/webp"],"tex14":["clothes",597568,631596,"image/webp"],"tex15":["clothes",631596,648416,"image/webp"],"tex16":["clothes",648416,664970,"image/webp"],"fabric0":["surface",0,102094,"image/webp"],"fabric1":["surface",102094,205744,"image/webp"],"fabric2":["surface",205744,311406,"image/webp"],"fabric3":["surface",311406,383866,"image/webp"],"fabric4":["surface",383866,499548,"image/webp"],"fabric5":["surface",499548,600642,"image/webp"],"fabric6":["surface",600642,692538,"image/webp"],"fabric7":["surface",692538,795744,"image/webp"],"faceA":["visages",0,475354,"image/webp"],"faceB":["visages",475354,936864,"image/webp"],"tex0High":["hightextiles",0,426094,"image/webp"],"tex1High":["hightextiles",426094,896752,"image/webp"],"tex2High":["hightextiles",896752,965734,"image/webp"],"tex3High":["hightextiles",965734,1067676,"image/webp"],"tex4High":["hightextiles",1067676,1260310,"image/webp"],"tex5High":["hightextiles",1260310,1627022,"image/webp"],"tex6High":["hightextiles",1627022,1783448,"image/webp"],"tex7High":["hightextiles",1783448,1997380,"image/webp"],"tex8High":["hightextiles",1997380,2161230,"image/webp"],"tex9High":["hightextiles",2161230,2464550,"image/webp"],"tex10High":["hightextiles",2464550,2601708,"image/webp"],"tex11High":["hightextiles",2601708,2775228,"image/webp"],"tex12High":["hightextiles",2775228,2872168,"image/webp"],"tex13High":["hightextiles",2872168,2937264,"image/webp"],"tex14High":["hightextiles",2937264,3086652,"image/webp"],"tex15High":["hightextiles",3086652,3162674,"image/webp"],"tex16High":["hightextiles",3162674,3239794,"image/webp"],"fabric0High":["highstone",0,571838,"image/webp"],"fabric1High":["highstone",571838,1119132,"image/webp"],"fabric2High":["highstone",1119132,1690668,"image/webp"],"fabric3High":["highstone",1690668,2088672,"image/webp"],"fabric4High":["highstone",2088672,2732894,"image/webp"],"fabric5High":["highstone",2732894,3323508,"image/webp"],"fabric6High":["highstone",3323508,3917722,"image/webp"],"fabric7High":["highstone",3917722,4518266,"image/webp"]},"fabric":512,"garb":512,"skin":1024,"small":{"pack":{"id":"pack","face":"A","clips":[[0,12,1.01,1.517],[12,6,4.1,0],[18,16,1.4598062196687527,4.63503588179567]],"points":3848,"rows":8,"frames":34,"vertices":3848,"indices":23142,"head":1.5751495208472472,"hair":"short01","height":1.7630807161331177,"length":1221964,"preview":true},"jade":{"id":"jade","face":"A","clips":[[0,12,1.01,1.517],[12,6,4.1,0],[18,16,1.4144400869655442,4.669719661210295]],"points":3340,"rows":7,"frames":34,"vertices":3340,"indices":20577,"head":1.5289956738652417,"hair":"ponytail01","height":1.6852002143859863,"length":1069444,"preview":true},"walk":{"id":"walk","face":"B","clips":[[0,12,1.01,1.517]],"points":3187,"rows":7,"frames":12,"vertices":3187,"indices":18426,"head":1.579392654329283,"hair":"short04","height":1.7436192035675049,"length":431908,"preview":true},"bob":{"id":"bob","face":"B","clips":[[0,12,1.01,1.517]],"points":2848,"rows":6,"frames":12,"vertices":2848,"indices":17958,"head":1.5288027778564623,"hair":"bob01","height":1.6884506940841675,"length":376396,"preview":true},"book":{"id":"book","face":"A","clips":[[0,8,5.32,0]],"points":2965,"rows":6,"frames":8,"vertices":2965,"indices":17748,"head":1.5291556357354206,"hair":"ponytail01","height":1.6614457368850708,"length":279544,"preview":true},"phone":{"id":"phone","face":"B","clips":[[0,8,5.32,0]],"points":2933,"rows":6,"frames":8,"vertices":2933,"indices":18474,"head":1.545492132686594,"hair":"bob01","height":1.6804320812225342,"length":280484,"preview":true},"talk":{"id":"talk","face":"B","clips":[[0,8,5.06,0]],"points":3341,"rows":7,"frames":8,"vertices":3341,"indices":19095,"head":1.5829434854428521,"hair":"short02","height":1.7790377140045166,"length":321024,"preview":true},"sun":{"id":"sun","face":"B","clips":[[0,8,4.93,0]],"points":2722,"rows":6,"frames":8,"vertices":2722,"indices":16629,"head":1.5339468152416063,"hair":"ponytail01","height":1.6892307996749878,"length":273420,"preview":true},"run":{"id":"run","face":"A","clips":[[0,12,1.4598062196687527,4.675045645358019]],"points":3634,"rows":8,"frames":12,"vertices":3634,"indices":21294,"head":1.5894938273292838,"hair":"short02","height":1.7369109392166138,"length":493948,"preview":true},"pace":{"id":"pace","face":"B","clips":[[0,12,1.4144400869655442,4.7169479833181125]],"points":2702,"rows":6,"frames":12,"vertices":2702,"indices":16683,"head":1.5446539405198711,"hair":"ponytail01","height":1.6506633758544922,"length":371512,"preview":true}},"packPreview":"assets/packPreview-f4a34006d46d.bin","bookPreview":"assets/bookPreview-28f4a05e49dc.bin","phonePreview":"assets/phonePreview-a94ec077a4d7.bin","talkPreview":"assets/talkPreview-81816dde4dd0.bin","sunPreview":"assets/sunPreview-53e4ec493b31.bin","walkPreview":"assets/walkPreview-b95cf3ee660f.bin","bobPreview":"assets/bobPreview-d2564d87dccf.bin","runPreview":"assets/runPreview-56190643c3d1.bin","pacePreview":"assets/pacePreview-aaa17c627347.bin","starter":"assets/starter-e7b30b8b08f1.bin","tile0":"assets/tile0-fbaed2af0cb1.bin","tile1":"assets/tile1-6ac03e2637ba.bin","tile2":"assets/tile2-e5c56753a4c2.bin","tile3":"assets/tile3-6380a298bd69.bin","paths":"assets/paths-4b51e1d9d2c7.bin","seal":"assets/seal-f0a6b16b7a46.jpg","groundSoft":"assets/groundSoft-1ac8a5deac45.webp","bgm":"assets/bgm-199820398e38.mp3","pack":"assets/pack-e42026a341b2.bin","packHair":"assets/packHair-5ba2213a8cd9.bin","jade":"assets/jade-742beb50dfc7.bin","jadeHair":"assets/jadeHair-312891c29ca0.bin","book":"assets/book-a4e1c63bfb77.bin","bookHair":"assets/bookHair-16753e4c9896.bin","phone":"assets/phone-7151cc09f7b7.bin","phoneHair":"assets/phoneHair-6f0354df128e.bin","talk":"assets/talk-6303e458fa36.bin","talkHair":"assets/talkHair-1cb724ce9ede.bin","sun":"assets/sun-cea782a7591b.bin","sunHair":"assets/sunHair-79a76168940a.bin","walk":"assets/walk-309d820fb03a.bin","walkHair":"assets/walkHair-8f9ced7a85c7.bin","bob":"assets/bob-b3996b156a13.bin","bobHair":"assets/bobHair-c1af788df2ee.bin","run":"assets/run-c139e67c8d31.bin","runHair":"assets/runHair-2d4a1a339fb1.bin","pace":"assets/pace-0e07cd15ca4f.bin","paceHair":"assets/paceHair-bd9f60bf3c68.bin","clothes":"assets/clothes-df07691e4536.bin","surface":"assets/surface-d601bc64c1bc.bin","visages":"assets/visages-0390a676de3d.bin","hightextiles":"assets/hightextiles-9b9762777578.bin","highstone":"assets/highstone-5e396ca08a43.bin","icon_bob":"assets/icon_bob-9ce076183e4f.webp","icon_book":"assets/icon_book-a98e398cb86b.webp","icon_jade":"assets/icon_jade-62f27c0f798f.webp","icon_pace":"assets/icon_pace-007eb4217d89.webp","icon_pack":"assets/icon_pack-9e38077be6b3.webp","icon_phone":"assets/icon_phone-13ad923f59b3.webp","icon_run":"assets/icon_run-575700bc9ddc.webp","icon_sun":"assets/icon_sun-6b5dd8ebb1c3.webp","icon_talk":"assets/icon_talk-987d02d603fa.webp","icon_walk":"assets/icon_walk-ebe953710522.webp","plan":"assets/plan-0ec38f762340.webp","shade":"assets/shade-b0332a1c8263.webp","shot1":"assets/shot1-bc2568492de7.webp","shot12":"assets/shot12-4688a58fca02.webp","shot14":"assets/shot14-ed453fd87072.webp","shot16":"assets/shot16-619e3085bb99.webp","shot17":"assets/shot17-b6af093e3d71.webp","shot18":"assets/shot18-46a2dec53bcc.webp","shot19":"assets/shot19-ea4a95db460a.webp","shot20":"assets/shot20-ad36ef25bf76.webp","shot20Max":"assets/shot20Max-cb37d04a7b60.webp","shot4":"assets/shot4-5aba3f038baf.webp","shot5":"assets/shot5-400be0b1cbc0.webp","shot6":"assets/shot6-a51c8afdd5ec.webp","shot7":"assets/shot7-6e8024b5780b.webp","shot8":"assets/shot8-3348ccea19d5.webp","shot9":"assets/shot9-7855c6b361f3.webp"}</script>
+<script>// This small handler runs as soon as the menu is parsed, before the main
+// script arrives on a slow link. Only replay the most recent menu choice.
+;(function(){
+    var home=document.getElementById('home'),start=document.getElementById('startText')
+    var status=document.querySelector('#progress output'),bar=status.nextElementSibling
+    var plates=document.getElementById('plates'),choice=null
+    var fallback=document.createElement('aside')
+    fallback.style.cssText='position:fixed;left:50%;bottom:2.5%;z-index:10;transform:translateX(-50%);border:1px solid #e9cc9452;background:#10131bf2;color:#eee3cc;line-height:1.65;text-align:center;min-width:280px;padding:9px 15px;font-size:12px;border-radius:4px;max-width:92vw'
+    fallback.innerHTML='网络较慢，可继续等待或换个入口<br><a style="color:#ffdd98;padding:8px;display:inline-block" href="ready.html">内置模型版</a>　<a style="color:#ffdd98;padding:8px;display:inline-block" href="?lite=1">低配兼容版</a>'
+    function slow(){if(!fallback.parentNode)document.body.appendChild(fallback)}
+    function broken(){if(window.campusMenu)slow()}
+    plates.style.background='center / cover no-repeat url("assets/shot20-ad36ef25bf76.webp"),linear-gradient(120deg,#151b28,#4b535a 75%,#836a4b)'
+    status.textContent='正在准备校园…'
+    bar.style.width='3%'
+    var timer=setTimeout(slow,15500)
+    function tap(e){
+        var b=e.target.closest('button[data-act]')
+        if(!b)return
+        choice=b
+        if(b.dataset.act==='start')start.textContent='正在准备…'
+        else start.textContent='进入校园'
+        status.textContent='已选择'+(b.dataset.act==='start'?'进入校园':(b.title||b.textContent))+'，载入后自动打开'
+    }
+    home.addEventListener('click',tap)
+    window.addEventListener('error',broken)
+    window.campusMenu=function(){
+        clearTimeout(timer)
+        if(fallback.parentNode)fallback.remove()
+        window.removeEventListener('error',broken)
+        home.removeEventListener('click',tap)
+        window.campusMenu=null
+        if(choice)choice.click()
+        var cover=plates.children[0]
+        if(cover){
+            function loaded(){plates.style.removeProperty('background')}
+            if(cover.complete&&cover.naturalWidth)loaded()
+            else cover.addEventListener('load',loaded,{once:true})
+        }
+    }
+})()
+</script><script>const roles=[{"id":"pack","face":"A","clips":[[0,32,1.01,1.517],[32,32,4.1,0],[64,48,1.4598062196687527,4.63503588179567]],"points":23551,"rows":46,"frames":112,"vertices":24683,"indices":122484,"head":1.5751495208472472,"hair":"short01","height":1.7630807161331177,"length":21742488},{"id":"jade","face":"A","clips":[[0,32,1.01,1.517],[32,32,4.1,0],[64,48,1.4144400869655442,4.669719661210295]],"points":22732,"rows":45,"frames":112,"vertices":23934,"indices":118458,"head":1.5289956738652417,"hair":"ponytail01","height":1.6852002143859863,"length":21263700},{"id":"book","face":"A","clips":[[0,60,5.32,0]],"points":25362,"rows":50,"frames":60,"vertices":27126,"indices":132642,"head":1.5291556357354206,"hair":"ponytail01","height":1.6614457368850708,"length":12987300},{"id":"phone","face":"B","clips":[[0,48,5.32,0]],"points":22437,"rows":44,"frames":48,"vertices":23684,"indices":117252,"head":1.545492132686594,"hair":"bob01","height":1.6804320812225342,"length":9264200},{"id":"talk","face":"B","clips":[[0,48,5.06,0]],"points":20326,"rows":40,"frames":48,"vertices":21431,"indices":109686,"head":1.5829434854428521,"hair":"short02","height":1.7790377140045166,"length":8426588},{"id":"sun","face":"B","clips":[[0,48,4.93,0]],"points":19751,"rows":39,"frames":48,"vertices":20953,"indices":100836,"head":1.5339468152416063,"hair":"ponytail01","height":1.6892307996749878,"length":8204632},{"id":"walk","face":"B","clips":[[0,32,1.01,1.517]],"points":19436,"rows":38,"frames":32,"vertices":20620,"indices":102804,"head":1.579392654329283,"hair":"short04","height":1.7436192035675049,"length":5516264},{"id":"bob","face":"B","clips":[[0,32,1.01,1.517]],"points":21236,"rows":42,"frames":32,"vertices":22483,"indices":110202,"head":1.5288027778564623,"hair":"bob01","height":1.6884506940841675,"length":6085156},{"id":"run","face":"A","clips":[[0,48,1.4598062196687527,4.675045645358019]],"points":22859,"rows":45,"frames":48,"vertices":24176,"indices":124116,"head":1.5894938273292838,"hair":"short02","height":1.7369109392166138,"length":9482408},{"id":"pace","face":"B","clips":[[0,48,1.4144400869655442,4.7169479833181125]],"points":20109,"rows":40,"frames":48,"vertices":21355,"indices":102924,"head":1.5446539405198711,"hair":"ponytail01","height":1.6506633758544922,"length":8411848}],bank={"web":true,"sizes":{"packPreview":158405,"bookPreview":81658,"phonePreview":82552,"talkPreview":95343,"sunPreview":79818,"walkPreview":104073,"bobPreview":92005,"runPreview":120824,"pacePreview":91969,"starter":833816,"tile0":248387,"tile1":274233,"tile2":205788,"tile3":495600,"paths":333601,"seal":261870,"groundSoft":383256,"bgm":1554044,"pack":1555091,"packHair":358366,"jade":1499792,"jadeHair":356383,"book":1628365,"bookHair":356304,"phone":817991,"phoneHair":355785,"talk":790820,"talkHair":358518,"sun":766808,"sunHair":356605,"walk":723326,"walkHair":357984,"bob":752969,"bobHair":355796,"run":904623,"runHair":358398,"pace":826502,"paceHair":356532,"clothes":664970,"surface":795744,"visages":936864,"hightextiles":3239794,"highstone":4518266,"icon_bob":7526,"icon_book":8570,"icon_jade":8464,"icon_pace":8060,"icon_pack":8340,"icon_phone":8948,"icon_run":7306,"icon_sun":8086,"icon_talk":4902,"icon_walk":7084,"plan":246940,"shade":249332,"shot1":66718,"shot12":56210,"shot14":56580,"shot16":38180,"shot17":48846,"shot18":39844,"shot19":72264,"shot20":43524,"shot20Max":237266,"shot4":108464,"shot5":45926,"shot6":65850,"shot7":44490,"shot8":39160,"shot9":56774},"tiles":{"triangles":"3056348","meshes":"137","pieces":[["tile0",248387],["tile1",274233],["tile2",205788],["tile3",495600]]},"parts":{"opening":["starter",0,452721,"application/octet-stream"],"walkGridFirst":["starter",452721,522696,"application/octet-stream"],"roofGridFirst":["starter",522696,532925,"application/octet-stream"],"clearanceGridFirst":["starter",532925,552252,"application/octet-stream"],"sealSmall":["starter",552252,579122,"image/webp"],"shadeSmall":["starter",579122,598978,"image/webp"],"planSmall":["starter",598978,620100,"image/webp"],"fabric0First":["starter",620100,621880,"image/webp"],"fabric1First":["starter",621880,624902,"image/webp"],"fabric2First":["starter",624902,626656,"image/webp"],"fabric3First":["starter",626656,630318,"image/webp"],"fabric4First":["starter",630318,632140,"image/webp"],"fabric5First":["starter",632140,632282,"image/webp"],"fabric6First":["starter",632282,632720,"image/webp"],"fabric7First":["starter",632720,633622,"image/webp"],"tex0First":["starter",633622,634616,"image/webp"],"tex1First":["starter",634616,635638,"image/webp"],"tex2First":["starter",635638,636560,"image/webp"],"tex3First":["starter",636560,638974,"image/webp"],"tex4First":["starter",638974,644382,"image/webp"],"tex5First":["starter",644382,653562,"image/webp"],"tex6First":["starter",653562,656386,"image/webp"],"tex7First":["starter",656386,662202,"image/webp"],"tex8First":["starter",662202,667096,"image/webp"],"tex9First":["starter",667096,675910,"image/webp"],"tex10First":["starter",675910,677344,"image/webp"],"tex11First":["starter",677344,679466,"image/webp"],"tex12First":["starter",679466,681620,"image/webp"],"tex13First":["starter",681620,682546,"image/webp"],"tex14First":["starter",682546,684892,"image/webp"],"tex15First":["starter",684892,686588,"image/webp"],"tex16First":["starter",686588,687938,"image/webp"],"faceAFirst":["starter",687938,691558,"image/webp"],"faceBFirst":["starter",691558,694612,"image/webp"],"jadePreview":["starter",694612,833816,"application/octet-stream"],"walkGrid":["paths",0,69975,"application/octet-stream"],"roofGrid":["paths",69975,209813,"application/octet-stream"],"clearanceGrid":["paths",209813,333601,"application/octet-stream"],"tex0":["clothes",0,53612,"image/webp"],"tex1":["clothes",53612,105236,"image/webp"],"tex2":["clothes",105236,112434,"image/webp"],"tex3":["clothes",112434,143536,"image/webp"],"tex4":["clothes",143536,203184,"image/webp"],"tex5":["clothes",203184,304074,"image/webp"],"tex6":["clothes",304074,333730,"image/webp"],"tex7":["clothes",333730,390178,"image/webp"],"tex8":["clothes",390178,434592,"image/webp"],"tex9":["clothes",434592,513560,"image/webp"],"tex10":["clothes",513560,535512,"image/webp"],"tex11":["clothes",535512,567124,"image/webp"],"tex12":["clothes",567124,586582,"image/webp"],"tex13":["clothes",586582,597568,"image/webp"],"tex14":["clothes",597568,631596,"image/webp"],"tex15":["clothes",631596,648416,"image/webp"],"tex16":["clothes",648416,664970,"image/webp"],"fabric0":["surface",0,102094,"image/webp"],"fabric1":["surface",102094,205744,"image/webp"],"fabric2":["surface",205744,311406,"image/webp"],"fabric3":["surface",311406,383866,"image/webp"],"fabric4":["surface",383866,499548,"image/webp"],"fabric5":["surface",499548,600642,"image/webp"],"fabric6":["surface",600642,692538,"image/webp"],"fabric7":["surface",692538,795744,"image/webp"],"faceA":["visages",0,475354,"image/webp"],"faceB":["visages",475354,936864,"image/webp"],"tex0High":["hightextiles",0,426094,"image/webp"],"tex1High":["hightextiles",426094,896752,"image/webp"],"tex2High":["hightextiles",896752,965734,"image/webp"],"tex3High":["hightextiles",965734,1067676,"image/webp"],"tex4High":["hightextiles",1067676,1260310,"image/webp"],"tex5High":["hightextiles",1260310,1627022,"image/webp"],"tex6High":["hightextiles",1627022,1783448,"image/webp"],"tex7High":["hightextiles",1783448,1997380,"image/webp"],"tex8High":["hightextiles",1997380,2161230,"image/webp"],"tex9High":["hightextiles",2161230,2464550,"image/webp"],"tex10High":["hightextiles",2464550,2601708,"image/webp"],"tex11High":["hightextiles",2601708,2775228,"image/webp"],"tex12High":["hightextiles",2775228,2872168,"image/webp"],"tex13High":["hightextiles",2872168,2937264,"image/webp"],"tex14High":["hightextiles",2937264,3086652,"image/webp"],"tex15High":["hightextiles",3086652,3162674,"image/webp"],"tex16High":["hightextiles",3162674,3239794,"image/webp"],"fabric0High":["highstone",0,571838,"image/webp"],"fabric1High":["highstone",571838,1119132,"image/webp"],"fabric2High":["highstone",1119132,1690668,"image/webp"],"fabric3High":["highstone",1690668,2088672,"image/webp"],"fabric4High":["highstone",2088672,2732894,"image/webp"],"fabric5High":["highstone",2732894,3323508,"image/webp"],"fabric6High":["highstone",3323508,3917722,"image/webp"],"fabric7High":["highstone",3917722,4518266,"image/webp"]},"fabric":512,"garb":512,"skin":1024,"small":{"pack":{"id":"pack","face":"A","clips":[[0,12,1.01,1.517],[12,6,4.1,0],[18,16,1.4598062196687527,4.63503588179567]],"points":3848,"rows":8,"frames":34,"vertices":3848,"indices":23142,"head":1.5751495208472472,"hair":"short01","height":1.7630807161331177,"length":1221964,"preview":true},"jade":{"id":"jade","face":"A","clips":[[0,12,1.01,1.517],[12,6,4.1,0],[18,16,1.4144400869655442,4.669719661210295]],"points":3340,"rows":7,"frames":34,"vertices":3340,"indices":20577,"head":1.5289956738652417,"hair":"ponytail01","height":1.6852002143859863,"length":1069444,"preview":true},"walk":{"id":"walk","face":"B","clips":[[0,12,1.01,1.517]],"points":3187,"rows":7,"frames":12,"vertices":3187,"indices":18426,"head":1.579392654329283,"hair":"short04","height":1.7436192035675049,"length":431908,"preview":true},"bob":{"id":"bob","face":"B","clips":[[0,12,1.01,1.517]],"points":2848,"rows":6,"frames":12,"vertices":2848,"indices":17958,"head":1.5288027778564623,"hair":"bob01","height":1.6884506940841675,"length":376396,"preview":true},"book":{"id":"book","face":"A","clips":[[0,8,5.32,0]],"points":2965,"rows":6,"frames":8,"vertices":2965,"indices":17748,"head":1.5291556357354206,"hair":"ponytail01","height":1.6614457368850708,"length":279544,"preview":true},"phone":{"id":"phone","face":"B","clips":[[0,8,5.32,0]],"points":2933,"rows":6,"frames":8,"vertices":2933,"indices":18474,"head":1.545492132686594,"hair":"bob01","height":1.6804320812225342,"length":280484,"preview":true},"talk":{"id":"talk","face":"B","clips":[[0,8,5.06,0]],"points":3341,"rows":7,"frames":8,"vertices":3341,"indices":19095,"head":1.5829434854428521,"hair":"short02","height":1.7790377140045166,"length":321024,"preview":true},"sun":{"id":"sun","face":"B","clips":[[0,8,4.93,0]],"points":2722,"rows":6,"frames":8,"vertices":2722,"indices":16629,"head":1.5339468152416063,"hair":"ponytail01","height":1.6892307996749878,"length":273420,"preview":true},"run":{"id":"run","face":"A","clips":[[0,12,1.4598062196687527,4.675045645358019]],"points":3634,"rows":8,"frames":12,"vertices":3634,"indices":21294,"head":1.5894938273292838,"hair":"short02","height":1.7369109392166138,"length":493948,"preview":true},"pace":{"id":"pace","face":"B","clips":[[0,12,1.4144400869655442,4.7169479833181125]],"points":2702,"rows":6,"frames":12,"vertices":2702,"indices":16683,"head":1.5446539405198711,"hair":"ponytail01","height":1.6506633758544922,"length":371512,"preview":true}},"packPreview":"assets/packPreview-f4a34006d46d.bin","bookPreview":"assets/bookPreview-28f4a05e49dc.bin","phonePreview":"assets/phonePreview-a94ec077a4d7.bin","talkPreview":"assets/talkPreview-81816dde4dd0.bin","sunPreview":"assets/sunPreview-53e4ec493b31.bin","walkPreview":"assets/walkPreview-b95cf3ee660f.bin","bobPreview":"assets/bobPreview-d2564d87dccf.bin","runPreview":"assets/runPreview-56190643c3d1.bin","pacePreview":"assets/pacePreview-aaa17c627347.bin","starter":"assets/starter-e7b30b8b08f1.bin","tile0":"assets/tile0-fbaed2af0cb1.bin","tile1":"assets/tile1-6ac03e2637ba.bin","tile2":"assets/tile2-e5c56753a4c2.bin","tile3":"assets/tile3-6380a298bd69.bin","paths":"assets/paths-4b51e1d9d2c7.bin","seal":"assets/seal-f0a6b16b7a46.jpg","groundSoft":"assets/groundSoft-1ac8a5deac45.webp","bgm":"assets/bgm-199820398e38.mp3","pack":"assets/pack-e42026a341b2.bin","packHair":"assets/packHair-5ba2213a8cd9.bin","jade":"assets/jade-742beb50dfc7.bin","jadeHair":"assets/jadeHair-312891c29ca0.bin","book":"assets/book-a4e1c63bfb77.bin","bookHair":"assets/bookHair-16753e4c9896.bin","phone":"assets/phone-7151cc09f7b7.bin","phoneHair":"assets/phoneHair-6f0354df128e.bin","talk":"assets/talk-6303e458fa36.bin","talkHair":"assets/talkHair-1cb724ce9ede.bin","sun":"assets/sun-cea782a7591b.bin","sunHair":"assets/sunHair-79a76168940a.bin","walk":"assets/walk-309d820fb03a.bin","walkHair":"assets/walkHair-8f9ced7a85c7.bin","bob":"assets/bob-b3996b156a13.bin","bobHair":"assets/bobHair-c1af788df2ee.bin","run":"assets/run-c139e67c8d31.bin","runHair":"assets/runHair-2d4a1a339fb1.bin","pace":"assets/pace-0e07cd15ca4f.bin","paceHair":"assets/paceHair-bd9f60bf3c68.bin","clothes":"assets/clothes-df07691e4536.bin","surface":"assets/surface-d601bc64c1bc.bin","visages":"assets/visages-0390a676de3d.bin","hightextiles":"assets/hightextiles-9b9762777578.bin","highstone":"assets/highstone-5e396ca08a43.bin","icon_bob":"assets/icon_bob-9ce076183e4f.webp","icon_book":"assets/icon_book-a98e398cb86b.webp","icon_jade":"assets/icon_jade-62f27c0f798f.webp","icon_pace":"assets/icon_pace-007eb4217d89.webp","icon_pack":"assets/icon_pack-9e38077be6b3.webp","icon_phone":"assets/icon_phone-13ad923f59b3.webp","icon_run":"assets/icon_run-575700bc9ddc.webp","icon_sun":"assets/icon_sun-6b5dd8ebb1c3.webp","icon_talk":"assets/icon_talk-987d02d603fa.webp","icon_walk":"assets/icon_walk-ebe953710522.webp","plan":"assets/plan-0ec38f762340.webp","shade":"assets/shade-b0332a1c8263.webp","shot1":"assets/shot1-bc2568492de7.webp","shot12":"assets/shot12-4688a58fca02.webp","shot14":"assets/shot14-ed453fd87072.webp","shot16":"assets/shot16-619e3085bb99.webp","shot17":"assets/shot17-b6af093e3d71.webp","shot18":"assets/shot18-46a2dec53bcc.webp","shot19":"assets/shot19-ea4a95db460a.webp","shot20":"assets/shot20-ad36ef25bf76.webp","shot20Max":"assets/shot20Max-cb37d04a7b60.webp","shot4":"assets/shot4-5aba3f038baf.webp","shot5":"assets/shot5-400be0b1cbc0.webp","shot6":"assets/shot6-a51c8afdd5ec.webp","shot7":"assets/shot7-6e8024b5780b.webp","shot8":"assets/shot8-3348ccea19d5.webp","shot9":"assets/shot9-7855c6b361f3.webp"}</script>
 <script>
 'use strict';
-const shader={"background":"#version 300 es\nprecision highp float;\nprecision highp sampler2DShadow;\nin vec2 xy;\nuniform vec3 eye,axisZ,axisX,axisY;\nuniform mat4 actorVP;\nuniform bool peopleOn;\nuniform sampler2D sight,zTex;\nuniform sampler2DShadow personMap;\nuniform float night,focus,aperture,nearClip;\nuniform vec2 dim;\nout vec4 pixel;\nvoid main(){\n    vec2 uv=xy*.5+.5;\n    float z=texture(zTex,uv).r;\n    float t=nearClip/(1.-z*(1.-nearClip/2400.));\n    gl_FragDepth=z;\n    vec3 col=textureLod(sight,uv,0.).rgb;\n    if(focus>.01){\n        float r=clamp(abs(1.-focus/t)*aperture,0.,26.);\n        if(r>.7){\n            float l=max(0.,log2(max(r*.58,1.)));\n            vec2 off=r*.807/dim;\n            vec3 sum=textureLod(sight,uv,l).rgb;\n            float w=1.;\n            for(int i=0;i<8;i++){\n                float a=float(i)*.785398+.135;\n                vec2 d=vec2(cos(a),sin(a))*off;\n                vec3 c=textureLod(sight,uv+d,l).rgb;\n                float k=1.+pow(max(c.r,max(c.g,c.b)),5.)*2.6;\n                sum+=c*k;w+=k;\n            }\n            col=mix(col,sum/w,smoothstep(.7,1.65,r));\n        }\n        col=mix(col,vec3(.195,.243,.241),.063);\n    }\n    if(peopleOn&&t<18.){\n        vec3 p=eye+(axisZ+axisX*xy.x+axisY*xy.y)*t;\n        vec3 q=(actorVP*vec4(p,1.)).xyz*.5+.5;\n        if(max(abs(q.x-.5),abs(q.y-.5))<.496){\n            q.z-=.00043;\n            vec3 e=vec3(.00059,.00044,0.);\n            float shade=texture(personMap,q)+texture(personMap,q+e)+texture(personMap,q-e)+texture(personMap,q+vec3(-e.y,e.x,0.))+texture(personMap,q+vec3(e.y,-e.x,0.));\n            col*=mix(vec3(.58,.649,.746),vec3(1.),min(1.,shade*.2+night*.42));\n        }\n    }\n    pixel=vec4(col,1.);\n}\n","campus":"in vec3 world;\nin vec2 uv;\nflat in vec4 colour;\nuniform sampler2D emblem, occlusion, mirror, leaves;\nuniform bool reflectOn, upside;\nuniform int stage;\nvoid main(){\n    if(upside&&world.y<.13)discard;\n    vec3 N=normalize(cross(dFdx(world),dFdy(world)));\n    vec3 ray=world-eye;\n    float d=length(ray);\n    vec3 V=-ray/d;\n    int k=int(round(colour.a*255.));\n    vec3 a=colour.rgb;\n    if(stage==1){\n        vec2 p=world.xz*.0165;\n        vec2 q=mat2(.98,-.21,.21,.98)*p;\n        vec2 grid=vec2(q.x*.72,q.y*1.85);\n        vec2 ed=abs(fract(grid)-.5);\n        float cut=smoothstep(.464,.497,max(ed.x,ed.y));\n        float crop=hash(floor(grid));\n        vec3 land=mix(vec3(.25,.389,.238),vec3(.545,.62,.327),crop);\n        land=mix(land,vec3(.391,.536,.558),step(.93,crop));\n        land=mix(land,vec3(.237,.323,.216),cut);\n        a=land*(.66+.7*fbm(p*.41)+.27*(noise(p*4.)-.5));\n        pixel=vec4(grade(haze(a*(1.-.65*dusk),-V,d)),1.);return;\n    }\n    if(k==17){\n        a*=.78+.39*fbm(.024*world.xz)+.28*noise(world.xz*.53);\n        a=mix(a,baseSky(.18),.247);\n        pixel=vec4(grade(haze(a*(1.-.66*dusk),-V,d)),1.);return;\n    }\n    vec3 n=N;\n    if(k==6)a=texture(emblem,uv).rgb;\n    if(k==20)a=perforated(world,a);\n    float ao=1.;\n    if(world.y<2.)ao=mix(.48+.52*texture(occlusion,(world.xz/.834+vec2(553.,482.))/vec2(1152.,816.)).r,1.,smoothstep(.14,2.,world.y));\n    vec2 plane=abs(N.y)>.61?world.xz:(abs(N.x)>.59?world.zy:world.xy);\n    vec3 tangent=abs(N.y)>.61?vec3(1,0,0):(abs(N.x)>.59?vec3(0,0,1):vec3(1,0,0));\n    vec3 side=abs(N.y)>.61?vec3(0,0,1):vec3(0,1,0);\n    float rough=.66;\n    if(k==8||k==10||k==11||k==5||k==13||k==14||k==0){\n        float layer=k==10?0.:(k==8?1.:(k==5||k==14?3.:(k==13?4.:2.)));\n        vec2 p=plane/(k==10?4.1:k==11?2.31:k==13?2.85:2.64);\n        vec3 v=texture(fabrics,vec3(p,layer)).rgb;\n        vec3 u=texture(fabrics,vec3(-p.yx*.33,layer)).rgb;\n        rough=v.b;\n        a*=1.+(v.g-.5)*(k==10?.77:.28)+(u.g-.5)*.166;\n        if(d<38.){\n            float dx=textureOffset(fabrics,vec3(p,layer),ivec2(1,0)).r-v.r;\n            float dy=textureOffset(fabrics,vec3(p,layer),ivec2(0,1)).r-v.r;\n            n=normalize(N-(dx*tangent+dy*side)*(k==10?.53:.24)*(1.-smoothstep(17.,38.,d)));\n        }\n        if(k==8&&N.y>.84){\n            vec2 s=plane*vec2(.69,1.38);s.x+=mod(floor(s.y),2.)*.5;\n            vec2 line=min(fract(s),1.-fract(s));\n            float dist=min(line.x,line.y*.5);\n            float g=1.-smoothstep(.001,.006+max(fwidth(plane.x),fwidth(plane.y))*.45,dist);\n            a*=1.-(.21*g+.073*hash(floor(s)))*(1.-smoothstep(9.,57.,d));\n        }\n        if(k==11)a*=.94+.09*noise(plane*.37);\n    }\n    if(k==12||(a.g>a.r*1.19&&a.g>a.b*1.43&&N.y>.86&&world.y<1.2&&k!=4)){\n        float detail=texture(fabrics,vec3(plane*.77,4)).g;\n        a*=.69+.33*noise(plane*.16)+.18*noise(plane*.91)+(detail-.5)*.77;\n        float tuft=fbm(plane*.28+11.9);\n        vec3 leaf=mix(vec3(.183,.271,.120),vec3(.452,.493,.239),tuft);\n        a=mix(a*vec3(.91,.862,.902),leaf,.54);\n        a*=.88+.22*noise(plane*3.7)+.64*(detail-.5);\n        if(d<28.){\n            float ticks=noise(plane*vec2(100.,47.))-.5;\n            float strands=noise(plane*vec2(41.,93.))-.5;\n            a*=1.+(.48*strands+.37*ticks)*(1.-smoothstep(9.,26.,d));\n            n=normalize(n+vec3(ticks*.39,0.,strands*.47));\n        }\n    }\n    if(k==3){\n        float bits=noise(plane*4.2);\n        a=mix(a,vec3(.137,.289,.14),.16)*(.84+bits*.29);\n    }\n    float lit=lighting(world,N);\n    float nl=max(0.,dot(n,sun));\n    float up=n.y*.5+.5;\n    vec3 ambient=mix(vec3(.355,.368,.387),vec3(.638,.727,.833),up);\n    vec3 dir=keyColor()*(.71*nl*lit);\n    vec3 c=a*(ambient*ao+dir);\n    vec3 night=a*(vec3(.238,.326,.522)*(.78+.32*up)*ao+vec3(.17,.135,.111)*lit*nl);\n    c=mix(c,night,dusk);\n    float fres=pow(1.-clamp(dot(n,V),0.,1.),4.);\n    if(k==1||k==2||k==9){\n        vec3 ref=reflect(-V,n);\n        float broken=noise(plane*.45);\n        vec3 env=mix(vec3(.137,.217,.207),baseSky(ref.y),smoothstep(-.08,.255,ref.y+.091*broken));\n        env+=.64*pow(max(0.,dot(ref,skySun())),122.)*keyColor();\n        c=mix(c*.87,env*(.74+.21*lit),(.28+.56*fres)*(.93+.16*broken));\n        if(k==2)c=mix(c,vec3(1.15,.811,.477)*(.9+broken*.15),dusk*.94);\n    }else if(k==4){\n        vec2 q=world.xz*vec2(1.4,3.8);\n        vec2 ripple=vec2(noise(q+vec2(.5*tick,0.)),noise(q*2.07-vec2(.1,.92)*tick))-.5;\n        vec3 ref=reflect(-V,normalize(N+vec3(ripple.x,.0,ripple.y)*.084));\n        vec3 env=baseSky(max(ref.y,.12));\n        if(reflectOn){\n            vec2 p=gl_FragCoord.xy/screen;\n            env=texture(mirror,clamp(vec2(p.x,1.-p.y)+ripple*vec2(.015,.042),.004,.996)).rgb;\n        }\n        c=mix(vec3(.048,.235,.252)*(1.-.66*dusk),env,.43+.44*fres);\n        c+=keyColor()*(1.-dusk)*min(1.8,2.6*pow(max(0.,dot(ref,skySun())),780.));\n    }else if(k==3){\n        c+=vec3(.159,.156,.047)*max(0.,-dot(sun,N))*(1.-dusk)*lit;\n    }else if(k==5||k==14){\n        c+=pow(max(0.,dot(n,normalize(sun+V))),34.)*keyColor()*lit*(1.-dusk)*.65+.114*fres;\n    }else if(k==7){\n        c=mix(c,vec3(1.34,1.,.707),.2+.8*dusk);\n    }else if(k==8||k==10||k==13){\n        c+=keyColor()*pow(max(0.,dot(normalize(V+sun),n)),17.)*lit*.123*(1.23-rough)*(1.-dusk);\n        float nightArea=max(0.,cos(world.x*.222)*cos(world.z*.284));\n        c+=vec3(.146,.093,.031)*dusk*pow(nightArea,4.);\n    }\n    if(rainfall>.0&&N.y>.55&&(k==8||k==10||k==13||k==0)){\n        vec2 q=world.xz*.42;\n        float wet=smoothstep(.17,.78,noise(q*.62)+.24*noise(q*4.23)-.08);\n        vec2 rip=vec2(noise(q*5.1+.264*tick),noise(q*9.77-.418*tick))-.5;\n        vec3 reflected=baseSky(abs(V.y));\n        if(reflectOn){\n            vec2 p=gl_FragCoord.xy/screen;\n            reflected=texture(mirror,clamp(vec2(p.x,1.-p.y)+rip*vec2(.006,.022),.004,.996)).rgb;\n        }\n        c=mix(c*.81,reflected,.045+(.16+.32*fres)*wet);\n    }\n    pixel=vec4(grade(haze(c,-V,d)),1.);\n}\n","edges":"#version 300 es\nprecision highp float;\nuniform sampler2D sceneColor;\nuniform vec2 texel;\nin vec2 xy;\nout vec4 pixel;\nfloat luma(vec3 c){return dot(c,vec3(.232,.634,.134));}\nvoid main(){\n    vec2 u=xy*.5+.5;\n    vec3 base=texture(sceneColor,u).rgb;\n    float y=luma(base);\n    // Estimate contour direction from the four diagonal neighbours. Keep texture and film grain\n    // unchanged on smooth tones, and reject samples extending beyond the local contrast range.\n    float a=luma(textureOffset(sceneColor,u,ivec2(-1,1)).rgb);\n    float b=luma(textureOffset(sceneColor,u,ivec2(1,1)).rgb);\n    float c=luma(textureOffset(sceneColor,u,ivec2(-1,-1)).rgb);\n    float d=luma(textureOffset(sceneColor,u,ivec2(1,-1)).rgb);\n    float lo=min(min(a,b),min(c,d)),hi=max(max(a,b),max(c,d));\n    float contrast=max(hi,y)-min(lo,y);\n    if(contrast<max(.047,hi*.122)){pixel=vec4(base,1.);return;}\n    vec2 span=vec2(a+b-c-d,a+c-b-d);\n    float k=1./(min(abs(span.x),abs(span.y))+.048*(a+b+c+d)+.006);\n    vec2 stepUV=clamp(k*span,vec2(-5.),vec2(5.))*texel;\n    vec3 innerMix=(texture(sceneColor,u-stepUV*.165).rgb+texture(sceneColor,u+stepUV*.165).rgb)*.5;\n    vec3 outerMix=innerMix*.5+(texture(sceneColor,u-stepUV*.475).rgb+texture(sceneColor,u+stepUV*.475).rgb)*.25;\n    float val=luma(outerMix);\n    vec3 aa=val<min(lo,y)||val>max(hi,y)?innerMix:outerMix;\n    float spot=abs(y-(a+b+c+d)*.25)/contrast;\n    if(spot>.45){\n        vec3 average=(textureOffset(sceneColor,u,ivec2(1,0)).rgb+textureOffset(sceneColor,u,ivec2(-1,0)).rgb+\n                      textureOffset(sceneColor,u,ivec2(0,1)).rgb+textureOffset(sceneColor,u,ivec2(0,-1)).rgb)*.25;\n        aa=mix(aa,average,.36*smoothstep(.45,.93,spot));\n    }\n    pixel=vec4(mix(base,aa,.83*smoothstep(.055,.18,contrast)),1.);\n}\n","foliage":"in vec3 world;\nin vec2 uv;\nflat in vec4 colour;\nuniform sampler2D leaves;\nvoid main(){\n    vec3 N=normalize(cross(dFdx(world),dFdy(world)));\n    vec3 ray=world-eye;\n    float d=length(ray);\n    vec3 a=colour.rgb;\n    int k=int(round(colour.a*255.));\n    if(k==19){\n        vec3 q=(closeVP*vec4(world+N*.015,1.)).xyz*.5+.5;\n        float light=nearOn?texture(nearMap,q-vec3(0.,0.,.000057)):1.;\n        float vein=1.-smoothstep(.019,.12,abs(uv.x-.5));\n        float top=abs(dot(N,sun));\n        a*=vec3(.52,.60,.69)+keyColor()*light*(.28+.61*top);\n        a*=.87+.17*uv.y+.105*vein;\n        float rim=pow(max(0.,dot(normalize(sun-ray/d),N)),19.);\n        a+=light*rim*vec3(.145,.157,.103);\n    }else if(k==16||k==18){\n        vec4 leaf=texture(leaves,uv,-.23);\n        float threshold=k==18?.38:.285;\n        if(leaf.a<threshold)discard;\n        vec3 n=normalize(vec3(uv.x-.5,.92,uv.y-.5)+N*.32);\n        float shadow=1.;\n        if(nearOn&&d<46.){\n           vec3 local=(closeVP*vec4(world+n*.032,1.)).xyz*.5+.5;\n           shadow=texture(nearMap,local-vec3(0.,0.,.000066));\n        }else{\n           vec3 main=(lightVP*vec4(world+n*.11,1.)).xyz*.5+.5;\n           shadow=edge(main)<.50?texture(depthMap,main-vec3(0.,0.,.00014)):.87;\n        }\n        if(k==18){\n            float vein=leaf.b;\n            float fold=leaf.r-.5;\n            vec3 ambient=vec3(.56,.64,.70)+.13*n.y;\n            float key=clamp(.33+.57*dot(n,sun)+.48*fold,.11,1.);\n            a*=.45+leaf.g*.837+.14*vein;\n            a*=ambient+shadow*key*keyColor()*.89;\n            a+=vec3(.069,.059,.021)*key*shadow*leaf.g;\n            a+=vec3(.104,.153,.105)*shadow*max(fold,0.);\n        }else{\n            a=a*(.66+leaf.g*.78)*(vec3(.62,.68,.73)+shadow*keyColor()*.65);\n            a+=.043*vec3(.99,.88,.23)*shadow;\n        }\n    }else{\n        a*=.56+.36*max(0.,dot(N,sun))+.135*N.y;\n    }\n    pixel=vec4(grade(haze(a*(1.-.657*dusk),ray/d,d)),1.);\n}\n","hair":"in vec3 world,along;\nin float warmth;\nuniform vec3 tone;\nvoid main(){\n    vec3 V=normalize(eye-world);\n    vec3 N=normalize(along);\n    float val=lighting(world,V);\n    vec3 H=normalize(sun+V);\n    float l=abs(dot(N,H)+.148);\n    float sheen=exp(-l*l*23.);\n    float back=pow(max(0.,dot(-V,sun)),3.);\n    vec3 c=tone*(.72+.48*val+.62*back)*warmth+val*keyColor()*(.094*sheen+.068*back);\n    pixel=vec4(grade(c*(1.-.51*dusk)),1.);\n}\n","hairVert":"#version 300 es\nprecision highp float;\nlayout(location=0)in vec4 data;\nlayout(location=1)in vec4 strand;\nuniform mat4 vp;\nuniform vec4 origin,action;\nuniform vec3 eye;\nuniform mat4 skull;\nuniform float crownH,tick,thick;\nout vec3 world,along;\nout float warmth;\nmat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}\nvoid main(){\n    float t=float((gl_VertexID/2)%8)/7.;\n    vec3 p=data.xyz/78000.+vec3(0.,crownH,0.);\n    p.x+=t*t*.00068*sin(strand.w*.07+tick*3.);\n    vec3 center=(skull*vec4(p,1.)).xyz;\n    mat2 turn=rot(action.x);\n    center.xz=turn*(center.xz-vec2(0.,.034))+vec2(0.,.034);\n    mat2 direction=rot(origin.w+3.14159265);\n    center.xz=direction*center.xz;\n    center=origin.xyz+center*action.z;\n    along=normalize(mat3(skull)*strand.xyz);\n    along.xz=direction*turn*along.xz;\n    float width=data.w*1.e-7;\n    vec3 axis=normalize(cross(eye-center,along));\n    world=center+axis*width*thick;\n    warmth=clamp((abs(strand.w)/32767.+.47)*(.94+.15*t),.55,1.52);\n    gl_Position=vp*vec4(world,1.);\n}\n","lighting":"#version 300 es\nprecision highp float;\nprecision highp sampler2DShadow;\nprecision highp sampler2DArray;\nuniform mat4 lightVP,closeVP,actorVP;\nuniform sampler2DShadow depthMap,nearMap,personMap;\nuniform sampler2DArray fabrics;\nuniform vec3 eye,sun;\nuniform float dusk,amber,tick,texel;\nuniform float rainfall,mist;\nuniform int stock;\nuniform bool nearOn,peopleOn;\nuniform vec2 screen;\nout vec4 pixel;\n\nvec3 perforated(vec3 w,vec3 tint){\n    vec2 hole=vec2(dot(w.xz-vec2(-191.82,144.282),vec2(.945519,.325568)),w.y)/vec2(.1268,.0936);\n    float filterSize=max(fwidth(hole.x),fwidth(hole.y));\n    hole.x+=.5*mod(floor(hole.y),2.);\n    float t=length((fract(hole)-.5)*vec2(1.35,1.));\n    float opacity=.80*(1.-smoothstep(.105,.23+.55*min(.36,filterSize),t));\n    return tint*(1.-mix(opacity,.125,smoothstep(.23,.95,filterSize)));\n}\nfloat hash(vec2 x){\n    vec3 p=fract(x.xyx*vec3(.1031,.103,.0973));\n    p+=dot(p,p.yzx+33.33);\n    return fract((p.x+p.y)*p.z);\n}\nfloat noise(vec2 p){\n    vec2 i=floor(p),u=fract(p);u=u*u*(3.-2.*u);\n    return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+1.),u.x),u.y);\n}\nfloat fbm(vec2 p){\n    mat2 m=mat2(1.52,-1.234,1.234,1.52);\n    float a=.52*noise(p);p=m*p;a+=.26*noise(p);p=m*p;\n    a+=.14*noise(p);p=m*p;return a+.08*noise(p);\n}\nfloat pcf(highp sampler2DShadow sm,vec3 uvw,float d){\n    vec2 z=vec2(.92,.44)*d;\n    return (texture(sm,uvw)*1.4+texture(sm,uvw+vec3(z,0.))+texture(sm,uvw-vec3(z,0.))+\n    texture(sm,uvw+vec3(z.y,-z.x,0.))+texture(sm,uvw+vec3(-z.y,z.x,0.)))/5.4;\n}\nfloat edge(vec3 p){\n    vec2 a=abs(p.xy-.5);return max(a.x,a.y);\n}\nfloat lighting(vec3 w,vec3 n){\n    float slope=1.-max(0.,dot(n,sun));\n    vec3 local=(closeVP*vec4(w+n*.026,1.)).xyz*.5+.5;\n    float light=1.;\n    if(!nearOn||edge(local)>.425){\n        vec3 main=(lightVP*vec4(w+n*.118,1.)).xyz*.5+.5;\n        main.z-=.000058+.000079*slope;\n        if(edge(main)<.5)light=pcf(depthMap,main,texel);\n    }\n    if(nearOn&&edge(local)<.49){\n        local.z-=.000021+.000037*slope;\n        light=mix(pcf(nearMap,local,1./2048.),light,smoothstep(.425,.49,edge(local)));\n    }\n    if(peopleOn){\n        vec3 p=(actorVP*vec4(w+n*.008,1.)).xyz*.5+.5;\n        p.z-=.00026+.00092*slope;\n        if(edge(p)<.49)light=min(light,mix(pcf(personMap,p,1./2048.),1.,smoothstep(.44,.49,edge(p))));\n    }\n    return light;\n}\nvec3 baseSky(float h){\n    vec3 horizon=mix(vec3(.94,.93,.855),vec3(1.,.701,.45),amber);\n    vec3 upper=mix(vec3(.22,.51,.753),vec3(.334,.487,.65),amber);\n    horizon=mix(horizon,vec3(.415,.458,.641),dusk);\n    upper=mix(upper,vec3(.031,.084,.214),dusk);\n    vec3 c=mix(horizon,upper,1.-exp(-3.05*max(0.,h)));\n    return mix(c,mix(vec3(.72,.73,.762),vec3(.297,.338,.42),smoothstep(.0,.58,h))*(1.-dusk*.59),rainfall*.84);\n}\nvec3 skySun(){return normalize(vec3(sun.x,mix(.62,.114,amber),sun.z));}\nvec3 keyColor(){return mix(mix(vec3(1.02,.899,.708),vec3(1.17,.691,.347),amber),vec3(.45,.47,.54),rainfall);}\nvec3 haze(vec3 c, vec3 dir, float d){\n    float g=pow(max(0.,dot(dir,skySun())),12.);\n    vec3 air=baseSky(.128)+.16*keyColor()*g;\n    float a=1.-exp(-max(0.,d-8.)*(.00069+.00054*amber+.00013*dusk));\n    c=mix(c,air,a*.84)+vec3(1.,.715,.43)*g*(.063+.155*amber)*(1.-dusk)*(1.-rainfall);\n    if(mist>.0){\n        float fog=1.-exp(-max(.0,d-4.)*mix(.009,.0052,rainfall)*mist);\n        vec3 f=mix(vec3(.849,.854,.887),vec3(.872,.73,.533),amber*(1.-rainfall));\n        c=mix(c,mix(f,vec3(.22,.267,.382),dusk),.87*fog);\n    }\n    return c;\n}\nvec3 grade(vec3 c){\n    float vign=dot(gl_FragCoord.xy/screen-.5,gl_FragCoord.xy/screen-.5);\n    c=mix(c,vec3(dot(c,vec3(.253,.638,.109))),.048);\n    c=(c-.36)*1.076+.36+vec3(.003,.011,.018);\n    c-=max(vec3(0),c-.828)*.36;\n    float grain=.012;\n    if(stock==1){\n        c=c*vec3(1.032,.96,.913)+vec3(.031,.011,.024);\n        c=mix(c,vec3(dot(c,vec3(.31,.53,.16))),.13);\n        c+=vec3(.016,.014,.037)*(1.-c);grain=.039;\n    }else if(stock==2){\n        float lum=dot(c,vec3(.31,.60,.09));\n        c=vec3(.012+(lum-.04)*1.118)*vec3(1.,.989,.966);grain=.042;\n    }else if(stock==3){\n        float key=smoothstep(.12,.9,dot(c,vec3(.32,.55,.13)));\n        c=mix(c*vec3(.86,.94,1.05)+vec3(.01,.012,.044),c*vec3(1.087,.96,.848),key);\n        c=(c-.34)*1.086+.34;grain=.025;\n    }\n    return clamp(c*(1.-vign*.249)+grain*(hash(gl_FragCoord.xy)-.5),.01,1.);\n}\n","person":"in float fabricEdge;\nin vec3 world,nor;\nin vec4 dye;\nflat in vec2 spec;\nin vec2 uv;\nuniform sampler2DArray skin,garb;\nuniform vec3 variation,undertone;\nuniform sampler2D complexion;\nin vec4 portraitUV;\nvoid main(){\n    vec3 ray=world-eye;\n    vec3 V=normalize(-ray);\n    float distanceEye=length(ray);\n    vec3 N=normalize(nor);\n    if(dot(N,V)<0.)N=-N;\n    vec3 H=normalize(sun+V);\n    float s=lighting(world,N);\n    int m=int(spec.x);\n    vec3 a=dye.rgb;\n    float fres=pow(1.-clamp(dot(V,N),0.,1.),3.);\n    float opacity=1.;\n    float gloss=.037,power=26.;\n    float ao=dye.a;\n    vec3 shine=vec3(0.);\n    vec4 sampleColor=vec4(1.);\n    if(m>=2&&m<=6)sampleColor=texture(garb,vec3(uv,spec.y));\n    if(m==1){\n        vec3 skinColor=texture(skin,vec3(uv,spec.y)).rgb;\n        vec3 face=texture(complexion,portraitUV.xy).rgb;\n        float facial=portraitUV.z*.92;\n        a=mix(skinColor*vec3(.978,.946,.953)*undertone,face*vec3(1.066,1.027,1.038),facial);\n        float pores=texture(fabrics,vec3(uv*18.,2)).r-.5;\n        float fine=texture(fabrics,vec3(uv.yx*43.,2)).r-.5;\n        a*=1.+pores*.099+fine*.043;\n        float lum=dot(a,vec3(.28,.58,.14));\n        if(distanceEye<3.0){\n            vec3 dx=dFdx(world),dy=dFdy(world);\n            float v=pores*.000050+fine*.00004+lum*.00031;\n            vec3 tx=cross(dy,N),ty=cross(N,dx);\n            float det=dot(dx,tx);\n            N=normalize(N-(dFdx(v)*tx+dFdy(v)*ty)*sign(det)/max(abs(det),.00000002));\n            H=normalize(sun+V);\n        }\n        gloss=.051+pores*.038+portraitUV.w*.05;power=39.+portraitUV.w*28.;\n        ao=.58+.42*ao;\n        shine+=vec3(.083,.027,.018)*(1.-max(0.,dot(N,sun)))*s*max(0.,dot(-V,sun));\n    } else if(m==2){\n        vec2 center=uv.y<.5?vec2(.705,.299):vec2(.287,.71);\n        vec2 iris=(uv-center)/.132;\n        float r=length(iris);\n        float white=smoothstep(.811,1.05,r);\n        vec3 sclera=mix(vec3(.62,.58,.569),sampleColor.rgb,.52)*vec3(1.045,1.068,1.10);\n        vec3 brown=mix(vec3(.057,.037,.030),vec3(.256,.153,.094),smoothstep(.28,.44,r)*(1.-smoothstep(.76,.99,r)));\n        brown*=.53+.32*smoothstep(-.76,.39,iris.y)+.34*sampleColor.r;\n        a=mix(brown,sclera,white);\n        ao=.79+.21*ao;\n        power=156.;gloss=.42;\n        vec3 ref=reflect(-V,N);\n        vec2 glint=iris-vec2(-.245,-.248)-vec2(dot(V,vec3(.1,.01,.12)),V.y*.26);\n        float spark=1.-smoothstep(.057,.165,length(glint));\n        spark+=.65*(1.-smoothstep(.03,.084,length(glint-vec2(.235,.014))));\n        shine+=vec3(.86,.937,1.)*(.074*smoothstep(.0,.432,ref.y)+.74*spark+.062*(1.-smoothstep(.13,.32,length(glint))));\n        shine+=.83*pow(max(0.,dot(ref,normalize(vec3(-.4,.72,-.53)))),124.);\n    }else if(m==3||m==4){\n        float alpha=sampleColor.a;\n        if(alpha<(m==3?.028:.285))discard;\n        a=sampleColor.rgb*(m==3?vec3(.45,.37,.35):(spec.y==4.||spec.y==7.?vec3(.431,.371,.333):vec3(.723,.65,.601)));\n        if(m==3){a=vec3(.157,.088,.064);opacity=clamp(alpha*(spec.y==1.?.22:.46),0.,.94);}\n        if(m==4){\n            vec3 axis=normalize(cross(N,vec3(.71,.05,.47)));\n            float fiber=pow(max(0.,1.-abs(dot(axis,H))),11.);\n            gloss=.038;power=13.;\n            shine+=vec3(.19,.153,.121)*s*(.45*fres+.32*fiber);\n        }\n    }else if(m>=5&&m<=8){\n        vec2 p=uv*(m==6?10.:13.);\n        if(m==8&&uv.x+uv.y<.001)p=world.xy*6.;\n        vec3 weave=texture(fabrics,vec3(p,m==6?6.:m==8?7.:5.)).rgb;\n        if(m==5){a=sampleColor.rgb*(spec.y==8.||spec.y==9.?1.06:1.);}\n        else if(m==6){\n            float seam=dot(sampleColor.rgb,vec3(.271,.63,.099));\n            a*=clamp(seam*2.63,.49,1.66);\n        }\n        if(m==7){\n            a*=variation;\n            float cuff=1.-smoothstep(.014,.016,fabricEdge);\n            float seam=1.-smoothstep(0.,.0017,abs(fabricEdge-.016));\n            a*=1.-cuff*.136-.29*seam;\n            float stitches=smoothstep(.8,1.,sin(uv.x*4791.+uv.y*921.));\n            a+=.10*stitches*(1.-smoothstep(.0001,.00076,abs(fabricEdge-.013)));\n            float thread=sin(p.x*309.)*sin(p.y*346.);\n            a*=1.+thread*(.069+cuff*.08)*(1.-smoothstep(1.25,3.5,distanceEye));\n            vec3 wrinkle=texture(fabrics,vec3(uv*2.37,5.)).rgb;\n            a*=.834+.332*wrinkle.g;\n            // Weft-sized normal variation and longer compression folds tied to the garment.\n            if(portraitUV.w>.98&&distanceEye<7.2){\n                vec3 cut=portraitUV.xyz*2.-vec3(1.,1.,0.);\n                float fx=abs(cut.x);\n                float pull=smoothstep(.051,.177,fx);\n                float belt=1.-smoothstep(.927,1.209,cut.z);\n                float crease=sin(117.*cut.z-34.*fx+2.3*sin(24.*cut.x+9.*cut.y)+3.*sin(9.*cut.z));\n                float diagonal=sin(82.*fx-27.*cut.z+1.5*cos(35.*cut.y+5.*cut.z));\n                float f=(.45*pull+.68*belt+.15)*(.67*crease+.29*diagonal);\n                float rib=mix(0.,sin(fabricEdge*2187.),cuff);\n                float threadScale=1.-smoothstep(.0017,.0036,length(fwidth(world)));\n                float h=.0039*f+.00016*rib+.00041*weave.r+threadScale*.000065*thread;\n                vec3 dx=dFdx(world),dy=dFdy(world),tx=cross(dy,N),ty=cross(N,dx);\n                float det=dot(dx,tx);\n                N=normalize(N-(dFdx(h)*tx+dFdy(h)*ty)*sign(det)/max(.00000002,abs(det)));\n                float depression=max(0.,-f);\n                a*=(1.-.25*depression-.085*seam+.022*rib)*(.971+.055*noise(uv*56.));\n                a+=vec3(.012,.014,.015)*max(0.,f);\n            }\n        }\n        a*=.732+.536*weave.g;\n        gloss=.009+.021*(1.-weave.b);power=14.;\n        shine+=vec3(.084,.09,.115)*fres;\n    }else if(m==9){\n        gloss=.47;power=83.;shine+=fres*.12;\n    }else if(m==11){\n        gloss=.59;power=112.;opacity=.047+.155*fres;shine+=vec3(.31,.47,.58)*smoothstep(0.,.52,reflect(-V,N).y);\n    }\n    float nl=dot(sun,N);\n    vec3 fill=mix(vec3(.423,.411,.403),vec3(.774,.838,.931),N.y*.5+.5);\n    float bounce=max(0.,dot(V,N));\n    fill+=vec3(.09,.089,.093)*(.32+.68*bounce)*(1.-.7*s);\n    vec3 c=a*(fill*ao+keyColor()*s*.536*max(0.,nl));\n    if(m==1){\n        float soft=smoothstep(-.52,.55,nl)-smoothstep(.0,1.,nl);\n        c+=a*vec3(.146,.061,.043)*soft*s;\n        c+=a*vec3(.164,.145,.118)*(1.-s)*(.66+.34*bounce);\n        c+=a*vec3(.079,.067,.051)*(1.-max(nl,0.));\n        c+=vec3(.09,.061,.04)*fres*(.58+max(0.,-nl));\n        c+=vec3(.043,.014,.007)*(.99-ao);\n    }\n    c+=keyColor()*gloss*pow(max(0.,dot(N,H)),power)*s+shine;\n    c=mix(c,a*vec3(.466,.492,.63)*ao+shine*.68+vec3(.18,.102,.03)*max(0.,-nl)*a,dusk);\n    pixel=vec4(grade(haze(c,-V,distanceEye)),opacity);\n}\n","pose":"#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp isampler2D;\nuniform mat4 vp;\nuniform isampler2D poses;\nuniform int stride;\nuniform vec4 a,b,origin,action;\nuniform float phase,headH;\nlayout(location=0)in float vid;\nlayout(location=1)in vec2 tex;\nlayout(location=2)in vec2 mode;\nlayout(location=3)in vec4 tint;\nlayout(location=4)in float neck;\nlayout(location=5)in float lid;\nlayout(location=6)in float edgeDist;\nlayout(location=7)in vec4 features;\nout vec4 portraitUV;\nout float fabricEdge;\nout vec3 world,nor;\nout vec4 dye;\nflat out vec2 spec;\nout vec2 uv;\nvec3 decode(int v){\n    vec2 f=vec2(v&255,(v>>8)&255)/127.5-1.;\n    vec3 n=vec3(f,1.-abs(f.x)-abs(f.y));\n    if(n.z<0.)n.xy=(1.-abs(n.yx))*sign(n.xy);\n    return normalize(n);\n}\nivec4 frame(int j){\n    int index=int(vid)+j*stride;\n    return texelFetch(poses,ivec2(index&1023,index>>10),0);\n}\nvec3 sampleAt(vec4 info,out vec3 n){\n    int offset=int(info.x),count=int(info.y),i=int(info.z);\n    float t=info.w;\n    ivec4 m=frame(offset+(i+count-1)%count);\n    ivec4 p=frame(offset+i);\n    ivec4 q=frame(offset+(i+1)%count);\n    ivec4 r=frame(offset+(i+2)%count);\n    n=mix(decode(p.w),decode(q.w),t);\n    vec3 A=vec3(m.xyz),B=vec3(p.xyz),C=vec3(q.xyz),D=vec3(r.xyz);\n    return (B+.5*t*(C-A+t*(2.*A-5.*B+4.*C-D+t*(3.*(B-C)+D-A))))/15200.;\n}\nmat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}\nvoid main(){\n    vec3 N;\n    vec3 p=sampleAt(a,N);\n    if(phase>.0001){\n        vec3 M;\n        vec3 q=sampleAt(b,M);\n        p=mix(p,q,phase);\n        N=mix(N,M,phase);\n    }\n    p.y-=.00965*lid*action.y;p.z+=.0014*max(0.,lid)*action.y;\n    mat2 turn=rot(action.x*neck);\n    // Follow the animated neck instead of orbiting around the player's feet.\n    p.xz=turn*(p.xz-vec2(0.,.034))+vec2(0.,.034);N.xz=turn*N.xz;\n    float angle=origin.w+3.14159265;\n    p.xz=rot(angle)*p.xz;N.xz=rot(angle)*N.xz;\n    world=origin.xyz+p*action.z;\n    nor=N;\n    portraitUV=features;\n    fabricEdge=edgeDist/716800.;uv=tex;spec=mode;dye=tint;\n    gl_Position=vp*vec4(world,1.);\n}\n","rapid":"// Single-pass material lighting for small screens and integrated GPUs.\nin vec3 world;\nin vec2 uv;\nflat in vec4 colour;\nuniform sampler2D emblem,occlusion;\nuniform int stage;\n\nfloat shadowAt(vec3 n,float d){\n    float slope=1.-max(0.,dot(n,sun));\n    vec3 q=(closeVP*vec4(world+n*.029,1.)).xyz*.5+.5;\n    float lit=1.;\n    if(nearOn&&edge(q)<.488)lit=texture(nearMap,q-vec3(0.,0.,.000026+.000038*slope));\n    else{\n        q=(lightVP*vec4(world+n*.131,1.)).xyz*.5+.5;\n        if(edge(q)<.49)lit=texture(depthMap,q-vec3(0.,0.,.000067+.000093*slope));\n    }\n    if(peopleOn&&d<16.){\n        q=(actorVP*vec4(world+n*.009,1.)).xyz*.5+.5;\n        if(edge(q)<.49)lit=min(lit,texture(personMap,q-vec3(0.,0.,.00028+.00091*slope)));\n    }\n    return lit;\n}\nvoid main(){\n    vec3 ray=world-eye;\n    float d=length(ray);\n    vec3 V=-ray/max(.001,d);\n    int k=int(round(colour.a*255.));\n    vec3 a=colour.rgb;\n    vec3 N=normalize(cross(dFdx(world),dFdy(world)));\n    if(stage==1){\n        vec2 p=world.xz*.0165;\n        vec2 grid=mat2(.98,-.21,.21,.98)*p*vec2(.72,1.85);\n        float f=hash(floor(grid));\n        a=mix(vec3(.25,.389,.238),vec3(.545,.62,.327),f);\n        a=mix(a,vec3(.391,.536,.558),step(.93,f));\n        vec2 ed=abs(fract(grid)-.5);\n        a*=1.-.31*smoothstep(.463,.5,max(ed.x,ed.y));\n        pixel=vec4(grade(haze(a*(1.-.65*dusk),-V,d)),1.);return;\n    }\n    if(k==17){pixel=vec4(grade(haze(mix(a,baseSky(.18),.27)*(1.-.66*dusk),-V,d)),1.);return;}\n    vec2 plane=abs(N.y)>.61?world.xz:(abs(N.x)>.59?world.zy:world.xy);\n    float lit=shadowAt(N,d);\n    float ao=1.;\n    if(world.y<1.86)ao=mix(.46+.54*texture(occlusion,(world.xz/.834+vec2(553.,482.))/vec2(1152.,816.)).r,1.,smoothstep(.14,1.86,world.y));\n    float rough=.6;\n    if(k==6)a=texture(emblem,uv).rgb;\n    else if(k==20)a=perforated(world,a);\n    else if(k==12){\n        vec3 leaf=mix(vec3(.195,.293,.133),vec3(.44,.48,.243),noise(plane*.17));\n        a=mix(a*vec3(.86,.85,.93),leaf,.55);\n        a*=.99+(texture(fabrics,vec3(plane*.77,4.)).g-.5)*1.17;\n    }else if(k==3)a=mix(a,vec3(.137,.289,.14),.17);\n    else if(k==8||k==10||k==11||k==13||k==0||k==14||k==5){\n        if(d<104.){\n            float layer=k==10?0.:(k==8?1.:(k==5||k==14?3.:(k==13?4.:2.)));\n            vec3 v=texture(fabrics,vec3(plane/(k==10?4.1:k==11?2.31:2.64),layer)).rgb;\n            a*=1.+(v.g-.5)*(k==10?.81:.36);\n            rough=v.b;\n            if(k==8&&N.y>.84&&d<46.){\n                vec2 s=plane*vec2(.69,1.38);s.x+=mod(floor(s.y),2.)*.5;\n                vec2 line=abs(fract(s)-.5);\n                a*=1.-(.182*smoothstep(.476,.5,max(line.x,line.y))+.064*hash(floor(s)))*(1.-smoothstep(9.,46.,d));\n            }\n        }\n    }\n    float up=N.y*.5+.5,nl=max(0.,dot(N,sun))*lit;\n    vec3 c=a*(mix(vec3(.355,.368,.387),vec3(.638,.727,.833),up)*ao+keyColor()*.71*nl);\n    c=mix(c,a*(vec3(.238,.326,.522)*(.78+.32*up)*ao+vec3(.17,.135,.111)*nl),dusk);\n    float fres=1.-clamp(dot(N,V),0.,1.);fres*=fres;fres*=fres;\n    if(k==1||k==2||k==9){\n        vec3 ref=reflect(-V,N);\n        vec3 env=mix(vec3(.137,.217,.207),baseSky(ref.y),smoothstep(-.08,.255,ref.y));\n        env+=.6*pow(max(0.,dot(ref,skySun())),98.)*keyColor();\n        c=mix(c*.87,env*(.74+.21*lit),.28+.56*fres);\n        if(k==2)c=mix(c,vec3(1.15,.811,.477)*.97,dusk*.94);\n    }else if(k==4){\n        vec2 ripple=vec2(noise(world.xz*vec2(1.4,3.8)+.21*tick),noise(world.xz*vec2(2.81,7.68)-.33*tick))-.5;\n        vec3 ref=reflect(-V,normalize(N+vec3(ripple.x,.0,ripple.y)*.084));\n        c=mix(vec3(.048,.235,.252)*(1.-.66*dusk),baseSky(max(ref.y,.12)),.43+.44*fres);\n        c+=keyColor()*(1.-dusk)*min(1.8,2.6*pow(max(0.,dot(ref,skySun())),780.));\n    }else if(k==5||k==14){\n        c+=pow(max(0.,dot(N,normalize(sun+V))),34.)*keyColor()*lit*(1.-dusk)*.65+.114*fres;\n    }else if(k==7)c=mix(c,vec3(1.34,1.,.707),.2+.8*dusk);\n    else if(k==8||k==10||k==13){\n        c+=keyColor()*pow(max(0.,dot(N,normalize(V+sun))),17.)*lit*.116*(1.23-rough)*(1.-dusk);\n        if(rainfall>.0&&N.y>.55)c=mix(c*.86,baseSky(abs(V.y)),.052+.27*fres);\n    }\n    pixel=vec4(grade(haze(c,-V,d)),1.);\n}\n","sky":"in vec2 xy;\nuniform vec3 forwardRay,xRay,yRay;\nvoid main(){\n    vec3 v=normalize(forwardRay+xy.x*xRay+xy.y*yRay);\n    float h=max(v.y,0.);\n    vec3 c=baseSky(h);\n    vec3 sunPos=skySun();\n    float g=max(dot(v,sunPos),0.);\n    vec2 sky=v.xz/(h+.042);\n    if(v.y>.003){\n        vec2 p=sky*1.61+vec2(.009,-.003)*tick;\n        float cloud=fbm(p+vec2(fbm(p*.56),.01));\n        float detail=fbm(p*4.81+vec2(.008*tick,0));\n        float density=smoothstep(.473,.768,cloud*.84+detail*.16);\n        vec3 shade=mix(vec3(.95,.952,.946),vec3(1.,.758,.582),amber);\n        shade=mix(shade,vec3(.30,.369,.54),dusk);\n        c=mix(c,shade+vec3(.112)*detail-(cloud-.54)*.54,density*.76*smoothstep(.004,.16,h));\n        c+=.45*dusk*smoothstep(.18,.6,h)*step(.9979,hash(floor(sky*195.)))*smoothstep(.42,.49,hash(floor(sky*195.)+.62));\n    }\n    c+=(keyColor()*(.32*pow(g,13.)+.62*pow(g,223.)+.65*pow(g,1460.))+1.48*smoothstep(.99978,.9999,g))*(1.-dusk);\n    if(mist>.0)c=mix(c,baseSky(h)*(.91+.235*fbm(sky*.9+vec2(.008*tick,0.))),mix(.45,.84,rainfall));\n    pixel=vec4(grade(c),1.);\n}\n"};
+const shader={"background":"#version 300 es\nprecision highp float;\nprecision highp sampler2DShadow;\nin vec2 xy;\nuniform vec3 eye,axisZ,axisX,axisY;\nuniform mat4 actorVP;\nuniform bool peopleOn;\nuniform highp sampler2D sight,zTex;\nuniform sampler2DShadow personMap;\nuniform float night,focus,aperture,nearClip;\nuniform vec2 dim;\nout vec4 pixel;\nvoid main(){\n    vec2 uv=xy*.5+.5;\n    float z=texture(zTex,uv).r;\n    float t=nearClip/(1.-z*(1.-nearClip/2400.));\n    gl_FragDepth=z;\n    vec3 col=textureLod(sight,uv,0.).rgb;\n    if(focus>.01){\n        float r=clamp(abs(1.-focus/t)*aperture,0.,26.);\n        if(r>.7){\n            float l=max(0.,log2(max(r*.58,1.)));\n            vec2 off=r*.807/dim;\n            vec3 sum=textureLod(sight,uv,l).rgb;\n            float w=1.;\n            for(int i=0;i<8;i++){\n                float a=float(i)*.785398+.135;\n                vec2 d=vec2(cos(a),sin(a))*off;\n                vec3 c=textureLod(sight,uv+d,l).rgb;\n                float k=1.+pow(max(c.r,max(c.g,c.b)),5.)*2.6;\n                sum+=c*k;w+=k;\n            }\n            col=mix(col,sum/w,smoothstep(.7,1.65,r));\n        }\n        col=mix(col,vec3(.195,.243,.241),.063);\n    }\n    if(peopleOn&&t<18.){\n        vec3 p=eye+(axisZ+axisX*xy.x+axisY*xy.y)*t;\n        vec3 q=(actorVP*vec4(p,1.)).xyz*.5+.5;\n        if(max(abs(q.x-.5),abs(q.y-.5))<.496){\n            q.z-=.00043;\n            vec3 e=vec3(.00059,.00044,0.);\n            float shade=texture(personMap,q)+texture(personMap,q+e)+texture(personMap,q-e)+texture(personMap,q+vec3(-e.y,e.x,0.))+texture(personMap,q+vec3(e.y,-e.x,0.));\n            col*=mix(vec3(.58,.649,.746),vec3(1.),min(1.,shade*.2+night*.42));\n        }\n    }\n    pixel=vec4(col,1.);\n}\n","campus":"in vec3 world;\nin vec2 uv;\nflat in vec4 colour;\nuniform sampler2D emblem, occlusion, mirror, leaves;\nuniform bool reflectOn, upside;\nuniform int stage;\nvoid main(){\n    if(upside&&world.y<.13)discard;\n    vec3 N=normalize(cross(dFdx(world),dFdy(world)));\n    vec3 ray=world-eye;\n    float d=length(ray);\n    vec3 V=-ray/d;\n    int k=int(round(colour.a*255.));\n    vec3 a=colour.rgb;\n    if(stage==1){\n        vec2 p=world.xz*.0165;\n        vec2 q=mat2(.98,-.21,.21,.98)*p;\n        vec2 grid=vec2(q.x*.72,q.y*1.85);\n        vec2 ed=abs(fract(grid)-.5);\n        float cut=smoothstep(.464,.497,max(ed.x,ed.y));\n        float crop=hash(floor(grid));\n        vec3 land=mix(vec3(.25,.389,.238),vec3(.545,.62,.327),crop);\n        land=mix(land,vec3(.391,.536,.558),step(.93,crop));\n        land=mix(land,vec3(.237,.323,.216),cut);\n        a=land*(.66+.7*fbm(p*.41)+.27*(noise(p*4.)-.5));\n        pixel=vec4(grade(haze(a*(1.-.65*dusk),-V,d)),1.);return;\n    }\n    if(k==17){\n        a*=.78+.39*fbm(.024*world.xz)+.28*noise(world.xz*.53);\n        a=mix(a,baseSky(.18),.247);\n        pixel=vec4(grade(haze(a*(1.-.66*dusk),-V,d)),1.);return;\n    }\n    vec3 n=N;\n    if(k==6)a=texture(emblem,uv).rgb;\n    if(k==20)a=perforated(world,a);\n    float ao=1.;\n    if(world.y<2.)ao=mix(.48+.52*texture(occlusion,(world.xz/.834+vec2(553.,482.))/vec2(1152.,816.)).r,1.,smoothstep(.14,2.,world.y));\n    vec2 plane=abs(N.y)>.61?world.xz:(abs(N.x)>.59?world.zy:world.xy);\n    vec3 tangent=abs(N.y)>.61?vec3(1,0,0):(abs(N.x)>.59?vec3(0,0,1):vec3(1,0,0));\n    vec3 side=abs(N.y)>.61?vec3(0,0,1):vec3(0,1,0);\n    float rough=.66;\n    if(k==8||k==10||k==11||k==5||k==13||k==14||k==0){\n        float layer=k==10?0.:(k==8?1.:(k==5||k==14?3.:(k==13?4.:2.)));\n        vec2 p=plane/(k==10?4.1:k==11?2.31:k==13?2.85:2.64);\n        vec3 v=texture(fabrics,vec3(p,layer)).rgb;\n        vec3 u=texture(fabrics,vec3(-p.yx*.33,layer)).rgb;\n        rough=v.b;\n        a*=1.+(v.g-.5)*(k==10?.77:.28)+(u.g-.5)*.166;\n        if(d<38.){\n            float dx=textureOffset(fabrics,vec3(p,layer),ivec2(1,0)).r-v.r;\n            float dy=textureOffset(fabrics,vec3(p,layer),ivec2(0,1)).r-v.r;\n            n=normalize(N-(dx*tangent+dy*side)*(k==10?.53:.24)*(1.-smoothstep(17.,38.,d)));\n        }\n        if(k==8&&N.y>.84){\n            vec2 s=plane*vec2(.69,1.38);s.x+=mod(floor(s.y),2.)*.5;\n            vec2 line=min(fract(s),1.-fract(s));\n            float dist=min(line.x,line.y*.5);\n            float g=1.-smoothstep(.001,.006+max(fwidth(plane.x),fwidth(plane.y))*.45,dist);\n            a*=1.-(.21*g+.073*hash(floor(s)))*(1.-smoothstep(9.,57.,d));\n        }\n        if(k==11)a*=.94+.09*noise(plane*.37);\n    }\n    if(k==12||(a.g>a.r*1.19&&a.g>a.b*1.43&&N.y>.86&&world.y<1.2&&k!=4)){\n        float detail=texture(fabrics,vec3(plane*.77,4)).g;\n        a*=.69+.33*noise(plane*.16)+.18*noise(plane*.91)+(detail-.5)*.77;\n        float tuft=fbm(plane*.28+11.9);\n        vec3 leaf=mix(vec3(.183,.271,.120),vec3(.452,.493,.239),tuft);\n        a=mix(a*vec3(.91,.862,.902),leaf,.54);\n        a*=.88+.22*noise(plane*3.7)+.64*(detail-.5);\n        if(d<28.){\n            float ticks=noise(plane*vec2(100.,47.))-.5;\n            float strands=noise(plane*vec2(41.,93.))-.5;\n            a*=1.+(.48*strands+.37*ticks)*(1.-smoothstep(9.,26.,d));\n            n=normalize(n+vec3(ticks*.39,0.,strands*.47));\n        }\n    }\n    if(k==3){\n        float bits=noise(plane*4.2);\n        a=mix(a,vec3(.137,.289,.14),.16)*(.84+bits*.29);\n    }\n    float lit=lighting(world,N);\n    float nl=max(0.,dot(n,sun));\n    float up=n.y*.5+.5;\n    vec3 ambient=mix(vec3(.355,.368,.387),vec3(.638,.727,.833),up);\n    vec3 dir=keyColor()*(.71*nl*lit);\n    vec3 c=a*(ambient*ao+dir);\n    vec3 night=a*(vec3(.238,.326,.522)*(.78+.32*up)*ao+vec3(.17,.135,.111)*lit*nl);\n    c=mix(c,night,dusk);\n    float fres=pow(1.-clamp(dot(n,V),0.,1.),4.);\n    if(k==1||k==2||k==9){\n        vec3 ref=reflect(-V,n);\n        float broken=noise(plane*.45);\n        vec3 env=mix(vec3(.137,.217,.207),baseSky(ref.y),smoothstep(-.08,.255,ref.y+.091*broken));\n        env+=.64*pow(max(0.,dot(ref,skySun())),122.)*keyColor();\n        c=mix(c*.87,env*(.74+.21*lit),(.28+.56*fres)*(.93+.16*broken));\n        if(k==2)c=mix(c,vec3(1.15,.811,.477)*(.9+broken*.15),dusk*.94);\n    }else if(k==4){\n        vec2 q=world.xz*vec2(1.4,3.8);\n        vec2 ripple=vec2(noise(q+vec2(.5*tick,0.)),noise(q*2.07-vec2(.1,.92)*tick))-.5;\n        vec3 ref=reflect(-V,normalize(N+vec3(ripple.x,.0,ripple.y)*.084));\n        vec3 env=baseSky(max(ref.y,.12));\n        if(reflectOn){\n            vec2 p=gl_FragCoord.xy/screen;\n            env=texture(mirror,clamp(vec2(p.x,1.-p.y)+ripple*vec2(.015,.042),.004,.996)).rgb;\n        }\n        c=mix(vec3(.048,.235,.252)*(1.-.66*dusk),env,.43+.44*fres);\n        c+=keyColor()*(1.-dusk)*min(1.8,2.6*pow(max(0.,dot(ref,skySun())),780.));\n    }else if(k==3){\n        c+=vec3(.159,.156,.047)*max(0.,-dot(sun,N))*(1.-dusk)*lit;\n    }else if(k==5||k==14){\n        c+=pow(max(0.,dot(n,normalize(sun+V))),34.)*keyColor()*lit*(1.-dusk)*.65+.114*fres;\n    }else if(k==7){\n        c=mix(c,vec3(1.34,1.,.707),.2+.8*dusk);\n    }else if(k==8||k==10||k==13){\n        c+=keyColor()*pow(max(0.,dot(normalize(V+sun),n)),17.)*lit*.123*(1.23-rough)*(1.-dusk);\n        float nightArea=max(0.,cos(world.x*.222)*cos(world.z*.284));\n        c+=vec3(.146,.093,.031)*dusk*pow(nightArea,4.);\n    }\n    if(rainfall>.0&&N.y>.55&&(k==8||k==10||k==13||k==0)){\n        vec2 q=world.xz*.42;\n        float wet=smoothstep(.17,.78,noise(q*.62)+.24*noise(q*4.23)-.08);\n        vec2 rip=vec2(noise(q*5.1+.264*tick),noise(q*9.77-.418*tick))-.5;\n        vec3 reflected=baseSky(abs(V.y));\n        if(reflectOn){\n            vec2 p=gl_FragCoord.xy/screen;\n            reflected=texture(mirror,clamp(vec2(p.x,1.-p.y)+rip*vec2(.006,.022),.004,.996)).rgb;\n        }\n        c=mix(c*.81,reflected,.045+(.16+.32*fres)*wet);\n    }\n    pixel=vec4(grade(haze(c,-V,d)),1.);\n}\n","edges":"#version 300 es\nprecision highp float;\nuniform sampler2D sceneColor;\nuniform vec2 texel;\nin vec2 xy;\nout vec4 pixel;\nfloat luma(vec3 c){return dot(c,vec3(.232,.634,.134));}\nvoid main(){\n    vec2 u=xy*.5+.5;\n    vec3 base=texture(sceneColor,u).rgb;\n    float y=luma(base);\n    // Estimate contour direction from the four diagonal neighbours. Keep texture and film grain\n    // unchanged on smooth tones, and reject samples extending beyond the local contrast range.\n    float a=luma(textureOffset(sceneColor,u,ivec2(-1,1)).rgb);\n    float b=luma(textureOffset(sceneColor,u,ivec2(1,1)).rgb);\n    float c=luma(textureOffset(sceneColor,u,ivec2(-1,-1)).rgb);\n    float d=luma(textureOffset(sceneColor,u,ivec2(1,-1)).rgb);\n    float lo=min(min(a,b),min(c,d)),hi=max(max(a,b),max(c,d));\n    float contrast=max(hi,y)-min(lo,y);\n    if(contrast<max(.047,hi*.122)){pixel=vec4(base,1.);return;}\n    vec2 span=vec2(a+b-c-d,a+c-b-d);\n    float k=1./(min(abs(span.x),abs(span.y))+.048*(a+b+c+d)+.006);\n    vec2 stepUV=clamp(k*span,vec2(-5.),vec2(5.))*texel;\n    vec3 innerMix=(texture(sceneColor,u-stepUV*.165).rgb+texture(sceneColor,u+stepUV*.165).rgb)*.5;\n    vec3 outerMix=innerMix*.5+(texture(sceneColor,u-stepUV*.475).rgb+texture(sceneColor,u+stepUV*.475).rgb)*.25;\n    float val=luma(outerMix);\n    vec3 aa=val<min(lo,y)||val>max(hi,y)?innerMix:outerMix;\n    float spot=abs(y-(a+b+c+d)*.25)/contrast;\n    if(spot>.45){\n        vec3 average=(textureOffset(sceneColor,u,ivec2(1,0)).rgb+textureOffset(sceneColor,u,ivec2(-1,0)).rgb+\n                      textureOffset(sceneColor,u,ivec2(0,1)).rgb+textureOffset(sceneColor,u,ivec2(0,-1)).rgb)*.25;\n        aa=mix(aa,average,.36*smoothstep(.45,.93,spot));\n    }\n    pixel=vec4(mix(base,aa,.83*smoothstep(.055,.18,contrast)),1.);\n}\n","foliage":"in vec3 world;\nin vec2 uv;\nflat in vec4 colour;\nuniform sampler2D leaves;\nvoid main(){\n    vec3 N=normalize(cross(dFdx(world),dFdy(world)));\n    vec3 ray=world-eye;\n    float d=length(ray);\n    vec3 a=colour.rgb;\n    int k=int(round(colour.a*255.));\n    if(k==19){\n        vec3 q=(closeVP*vec4(world+N*.015,1.)).xyz*.5+.5;\n        float light=nearOn?texture(nearMap,q-vec3(0.,0.,.000057)):1.;\n        float vein=1.-smoothstep(.019,.12,abs(uv.x-.5));\n        float top=abs(dot(N,sun));\n        a*=vec3(.52,.60,.69)+keyColor()*light*(.28+.61*top);\n        a*=.87+.17*uv.y+.105*vein;\n        float rim=pow(max(0.,dot(normalize(sun-ray/d),N)),19.);\n        a+=light*rim*vec3(.145,.157,.103);\n    }else if(k==16||k==18){\n        vec4 leaf=texture(leaves,uv,-.23);\n        float threshold=k==18?.38:.285;\n        if(leaf.a<threshold)discard;\n        vec3 n=normalize(vec3(uv.x-.5,.92,uv.y-.5)+N*.32);\n        float shadow=1.;\n        if(nearOn&&d<46.){\n           vec3 local=(closeVP*vec4(world+n*.032,1.)).xyz*.5+.5;\n           shadow=texture(nearMap,local-vec3(0.,0.,.000066));\n        }else{\n           vec3 main=(lightVP*vec4(world+n*.11,1.)).xyz*.5+.5;\n           shadow=edge(main)<.50?texture(depthMap,main-vec3(0.,0.,.00014)):.87;\n        }\n        if(k==18){\n            float vein=leaf.b;\n            float fold=leaf.r-.5;\n            vec3 ambient=vec3(.56,.64,.70)+.13*n.y;\n            float key=clamp(.33+.57*dot(n,sun)+.48*fold,.11,1.);\n            a*=.45+leaf.g*.837+.14*vein;\n            a*=ambient+shadow*key*keyColor()*.89;\n            a+=vec3(.069,.059,.021)*key*shadow*leaf.g;\n            a+=vec3(.104,.153,.105)*shadow*max(fold,0.);\n        }else{\n            a=a*(.66+leaf.g*.78)*(vec3(.62,.68,.73)+shadow*keyColor()*.65);\n            a+=.043*vec3(.99,.88,.23)*shadow;\n        }\n    }else{\n        a*=.56+.36*max(0.,dot(N,sun))+.135*N.y;\n    }\n    pixel=vec4(grade(haze(a*(1.-.657*dusk),ray/d,d)),1.);\n}\n","hair":"in vec3 world,along;\nin float warmth;\nuniform vec3 tone;\nvoid main(){\n    vec3 V=normalize(eye-world);\n    vec3 N=normalize(along);\n    float val=lighting(world,V);\n    vec3 H=normalize(sun+V);\n    float l=abs(dot(N,H)+.148);\n    float sheen=exp(-l*l*23.);\n    float back=pow(max(0.,dot(-V,sun)),3.);\n    vec3 c=tone*(.72+.48*val+.62*back)*warmth+val*keyColor()*(.094*sheen+.068*back);\n    pixel=vec4(grade(c*(1.-.51*dusk)),1.);\n}\n","hairVert":"#version 300 es\nprecision highp float;\nlayout(location=0)in vec4 data;\nlayout(location=1)in vec4 strand;\nuniform mat4 vp;\nuniform vec4 origin,action;\nuniform vec3 eye;\nuniform mat4 skull;\nuniform float crownH,tick,thick;\nout vec3 world,along;\nout float warmth;\nmat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}\nvoid main(){\n    float t=float((gl_VertexID/2)%8)/7.;\n    vec3 p=data.xyz/78000.+vec3(0.,crownH,0.);\n    p.x+=t*t*.00068*sin(strand.w*.07+tick*3.);\n    vec3 center=(skull*vec4(p,1.)).xyz;\n    mat2 turn=rot(action.x);\n    center.xz=turn*(center.xz-vec2(0.,.034))+vec2(0.,.034);\n    center.y-=.410*action.w;center.z+=.073*action.w;\n    mat2 direction=rot(origin.w+3.14159265);\n    center.xz=direction*center.xz;\n    center=origin.xyz+center*action.z;\n    along=normalize(mat3(skull)*strand.xyz);\n    along.xz=direction*turn*along.xz;\n    float width=data.w*1.e-7;\n    vec3 axis=normalize(cross(eye-center,along));\n    world=center+axis*width*thick;\n    warmth=clamp((abs(strand.w)/32767.+.47)*(.94+.15*t),.55,1.52);\n    gl_Position=vp*vec4(world,1.);\n}\n","lighting":"#version 300 es\nprecision highp float;\nprecision highp sampler2DShadow;\nprecision highp sampler2DArray;\nuniform mat4 lightVP,closeVP,actorVP;\nuniform sampler2DShadow depthMap,nearMap,personMap;\nuniform sampler2DArray fabrics;\nuniform vec3 eye,sun;\nuniform float dusk,amber,tick,texel;\nuniform float rainfall,mist;\nuniform int stock;\nuniform bool nearOn,peopleOn;\nuniform vec2 screen;\nout vec4 pixel;\n\nvec3 perforated(vec3 w,vec3 tint){\n    vec2 hole=vec2(dot(w.xz-vec2(-191.82,144.282),vec2(.945519,.325568)),w.y)/vec2(.1268,.0936);\n    float filterSize=max(fwidth(hole.x),fwidth(hole.y));\n    hole.x+=.5*mod(floor(hole.y),2.);\n    float t=length((fract(hole)-.5)*vec2(1.35,1.));\n    float opacity=.80*(1.-smoothstep(.105,.23+.55*min(.36,filterSize),t));\n    return tint*(1.-mix(opacity,.125,smoothstep(.23,.95,filterSize)));\n}\nfloat hash(vec2 x){\n    vec3 p=fract(x.xyx*vec3(.1031,.103,.0973));\n    p+=dot(p,p.yzx+33.33);\n    return fract((p.x+p.y)*p.z);\n}\nfloat noise(vec2 p){\n    vec2 i=floor(p),u=fract(p);u=u*u*(3.-2.*u);\n    return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+1.),u.x),u.y);\n}\nfloat fbm(vec2 p){\n    mat2 m=mat2(1.52,-1.234,1.234,1.52);\n    float a=.52*noise(p);p=m*p;a+=.26*noise(p);p=m*p;\n    a+=.14*noise(p);p=m*p;return a+.08*noise(p);\n}\nfloat pcf(highp sampler2DShadow sm,vec3 uvw,float d){\n    vec2 z=vec2(.92,.44)*d;\n    return (texture(sm,uvw)*1.4+texture(sm,uvw+vec3(z,0.))+texture(sm,uvw-vec3(z,0.))+\n    texture(sm,uvw+vec3(z.y,-z.x,0.))+texture(sm,uvw+vec3(-z.y,z.x,0.)))/5.4;\n}\nfloat edge(vec3 p){\n    vec2 a=abs(p.xy-.5);return max(a.x,a.y);\n}\nfloat lighting(vec3 w,vec3 n){\n    float slope=1.-max(0.,dot(n,sun));\n    vec3 local=(closeVP*vec4(w+n*.026,1.)).xyz*.5+.5;\n    float light=1.;\n    if(!nearOn||edge(local)>.425){\n        vec3 main=(lightVP*vec4(w+n*.118,1.)).xyz*.5+.5;\n        main.z-=.000058+.000079*slope;\n        if(edge(main)<.5)light=pcf(depthMap,main,texel);\n    }\n    if(nearOn&&edge(local)<.49){\n        local.z-=.000021+.000037*slope;\n        light=mix(pcf(nearMap,local,1./2048.),light,smoothstep(.425,.49,edge(local)));\n    }\n    if(peopleOn){\n        vec3 p=(actorVP*vec4(w+n*.008,1.)).xyz*.5+.5;\n        p.z-=.00026+.00092*slope;\n        if(edge(p)<.49)light=min(light,mix(pcf(personMap,p,1./2048.),1.,smoothstep(.44,.49,edge(p))));\n    }\n    return light;\n}\nvec3 baseSky(float h){\n    vec3 horizon=mix(vec3(.94,.93,.855),vec3(1.,.701,.45),amber);\n    vec3 upper=mix(vec3(.22,.51,.753),vec3(.334,.487,.65),amber);\n    horizon=mix(horizon,vec3(.415,.458,.641),dusk);\n    upper=mix(upper,vec3(.031,.084,.214),dusk);\n    vec3 c=mix(horizon,upper,1.-exp(-3.05*max(0.,h)));\n    return mix(c,mix(vec3(.72,.73,.762),vec3(.297,.338,.42),smoothstep(.0,.58,h))*(1.-dusk*.59),rainfall*.84);\n}\nvec3 skySun(){return normalize(vec3(sun.x,mix(.62,.114,amber),sun.z));}\nvec3 keyColor(){return mix(mix(vec3(1.02,.899,.708),vec3(1.17,.691,.347),amber),vec3(.45,.47,.54),rainfall);}\nvec3 haze(vec3 c, vec3 dir, float d){\n    float g=pow(max(0.,dot(dir,skySun())),12.);\n    vec3 air=baseSky(.128)+.16*keyColor()*g;\n    float a=1.-exp(-max(0.,d-8.)*(.00069+.00054*amber+.00013*dusk));\n    c=mix(c,air,a*.84)+vec3(1.,.715,.43)*g*(.063+.155*amber)*(1.-dusk)*(1.-rainfall);\n    if(mist>.0){\n        float fog=1.-exp(-max(.0,d-4.)*mix(.009,.0052,rainfall)*mist);\n        vec3 f=mix(vec3(.849,.854,.887),vec3(.872,.73,.533),amber*(1.-rainfall));\n        c=mix(c,mix(f,vec3(.22,.267,.382),dusk),.87*fog);\n    }\n    return c;\n}\nvec3 grade(vec3 c){\n    float vign=dot(gl_FragCoord.xy/screen-.5,gl_FragCoord.xy/screen-.5);\n    c=mix(c,vec3(dot(c,vec3(.253,.638,.109))),.048);\n    c=(c-.36)*1.076+.36+vec3(.003,.011,.018);\n    c-=max(vec3(0),c-.828)*.36;\n    float grain=.012;\n    if(stock==1){\n        c=c*vec3(1.032,.96,.913)+vec3(.031,.011,.024);\n        c=mix(c,vec3(dot(c,vec3(.31,.53,.16))),.13);\n        c+=vec3(.016,.014,.037)*(1.-c);grain=.039;\n    }else if(stock==2){\n        float lum=dot(c,vec3(.31,.60,.09));\n        c=vec3(.012+(lum-.04)*1.118)*vec3(1.,.989,.966);grain=.042;\n    }else if(stock==3){\n        float key=smoothstep(.12,.9,dot(c,vec3(.32,.55,.13)));\n        c=mix(c*vec3(.86,.94,1.05)+vec3(.01,.012,.044),c*vec3(1.087,.96,.848),key);\n        c=(c-.34)*1.086+.34;grain=.025;\n    }\n    return clamp(c*(1.-vign*.249)+grain*(hash(gl_FragCoord.xy)-.5),.01,1.);\n}\n","person":"in float fabricEdge;\nin vec3 world,nor;\nin vec4 dye;\nflat in vec2 spec;\nin vec2 uv;\nuniform sampler2DArray skin,garb;\nuniform vec3 variation,undertone;\nuniform sampler2D complexion;\nin vec4 portraitUV;\nvoid main(){\n    vec3 ray=world-eye;\n    vec3 V=normalize(-ray);\n    float distanceEye=length(ray);\n    vec3 N=normalize(nor);\n    if(dot(N,V)<0.)N=-N;\n    vec3 H=normalize(sun+V);\n    float s=lighting(world,N);\n    int m=int(spec.x);\n    vec3 a=dye.rgb;\n    float fres=pow(1.-clamp(dot(V,N),0.,1.),3.);\n    float opacity=1.;\n    float gloss=.037,power=26.;\n    float ao=dye.a;\n    vec3 shine=vec3(0.);\n    vec4 sampleColor=vec4(1.);\n    if(m>=2&&m<=6)sampleColor=texture(garb,vec3(uv,spec.y));\n    if(m==1){\n        vec3 skinColor=texture(skin,vec3(uv,spec.y)).rgb;\n        vec3 face=texture(complexion,portraitUV.xy).rgb;\n        float facial=portraitUV.z*.92;\n        a=mix(skinColor*vec3(.978,.946,.953)*undertone,face*vec3(1.066,1.027,1.038),facial);\n        float pores=texture(fabrics,vec3(uv*18.,2)).r-.5;\n        float fine=texture(fabrics,vec3(uv.yx*43.,2)).r-.5;\n        a*=1.+pores*.099+fine*.043;\n        float lum=dot(a,vec3(.28,.58,.14));\n        if(distanceEye<3.0){\n            vec3 dx=dFdx(world),dy=dFdy(world);\n            float v=pores*.000050+fine*.00004+lum*.00031;\n            vec3 tx=cross(dy,N),ty=cross(N,dx);\n            float det=dot(dx,tx);\n            N=normalize(N-(dFdx(v)*tx+dFdy(v)*ty)*sign(det)/max(abs(det),.00000002));\n            H=normalize(sun+V);\n        }\n        gloss=.051+pores*.038+portraitUV.w*.05;power=39.+portraitUV.w*28.;\n        ao=.58+.42*ao;\n        shine+=vec3(.083,.027,.018)*(1.-max(0.,dot(N,sun)))*s*max(0.,dot(-V,sun));\n    } else if(m==2){\n        vec2 center=uv.y<.5?vec2(.705,.299):vec2(.287,.71);\n        vec2 iris=(uv-center)/.132;\n        float r=length(iris);\n        float white=smoothstep(.811,1.05,r);\n        vec3 sclera=mix(vec3(.62,.58,.569),sampleColor.rgb,.52)*vec3(1.045,1.068,1.10);\n        vec3 brown=mix(vec3(.057,.037,.030),vec3(.256,.153,.094),smoothstep(.28,.44,r)*(1.-smoothstep(.76,.99,r)));\n        brown*=.53+.32*smoothstep(-.76,.39,iris.y)+.34*sampleColor.r;\n        a=mix(brown,sclera,white);\n        ao=.79+.21*ao;\n        power=156.;gloss=.42;\n        vec3 ref=reflect(-V,N);\n        vec2 glint=iris-vec2(-.245,-.248)-vec2(dot(V,vec3(.1,.01,.12)),V.y*.26);\n        float spark=1.-smoothstep(.057,.165,length(glint));\n        spark+=.65*(1.-smoothstep(.03,.084,length(glint-vec2(.235,.014))));\n        shine+=vec3(.86,.937,1.)*(.074*smoothstep(.0,.432,ref.y)+.74*spark+.062*(1.-smoothstep(.13,.32,length(glint))));\n        shine+=.83*pow(max(0.,dot(ref,normalize(vec3(-.4,.72,-.53)))),124.);\n    }else if(m==3||m==4){\n        float alpha=sampleColor.a;\n        if(alpha<(m==3?.028:.285))discard;\n        a=sampleColor.rgb*(m==3?vec3(.45,.37,.35):(spec.y==4.||spec.y==7.?vec3(.431,.371,.333):vec3(.723,.65,.601)));\n        if(m==3){a=vec3(.157,.088,.064);opacity=clamp(alpha*(spec.y==1.?.22:.46),0.,.94);}\n        if(m==4){\n            vec3 axis=normalize(cross(N,vec3(.71,.05,.47)));\n            float fiber=pow(max(0.,1.-abs(dot(axis,H))),11.);\n            gloss=.038;power=13.;\n            shine+=vec3(.19,.153,.121)*s*(.45*fres+.32*fiber);\n        }\n    }else if(m>=5&&m<=8){\n        vec2 p=uv*(m==6?10.:13.);\n        if(m==8&&uv.x+uv.y<.001)p=world.xy*6.;\n        vec3 weave=texture(fabrics,vec3(p,m==6?6.:m==8?7.:5.)).rgb;\n        if(m==5){a=sampleColor.rgb*(spec.y==8.||spec.y==9.?1.06:1.);}\n        else if(m==6){\n            float seam=dot(sampleColor.rgb,vec3(.271,.63,.099));\n            a*=clamp(seam*2.63,.49,1.66);\n        }\n        if(m==7){\n            a*=variation;\n            float cuff=1.-smoothstep(.014,.016,fabricEdge);\n            float seam=1.-smoothstep(0.,.0017,abs(fabricEdge-.016));\n            a*=1.-cuff*.136-.29*seam;\n            float stitches=smoothstep(.8,1.,sin(uv.x*4791.+uv.y*921.));\n            a+=.10*stitches*(1.-smoothstep(.0001,.00076,abs(fabricEdge-.013)));\n            float thread=sin(p.x*309.)*sin(p.y*346.);\n            a*=1.+thread*(.069+cuff*.08)*(1.-smoothstep(1.25,3.5,distanceEye));\n            vec3 wrinkle=texture(fabrics,vec3(uv*2.37,5.)).rgb;\n            a*=.834+.332*wrinkle.g;\n            // Weft-sized normal variation and longer compression folds tied to the garment.\n            if(portraitUV.w>.98&&distanceEye<7.2){\n                vec3 cut=portraitUV.xyz*2.-vec3(1.,1.,0.);\n                float fx=abs(cut.x);\n                float pull=smoothstep(.051,.177,fx);\n                float belt=1.-smoothstep(.927,1.209,cut.z);\n                float crease=sin(117.*cut.z-34.*fx+2.3*sin(24.*cut.x+9.*cut.y)+3.*sin(9.*cut.z));\n                float diagonal=sin(82.*fx-27.*cut.z+1.5*cos(35.*cut.y+5.*cut.z));\n                float f=(.45*pull+.68*belt+.15)*(.67*crease+.29*diagonal);\n                float rib=mix(0.,sin(fabricEdge*2187.),cuff);\n                float threadScale=1.-smoothstep(.0017,.0036,length(fwidth(world)));\n                float h=.0039*f+.00016*rib+.00041*weave.r+threadScale*.000065*thread;\n                vec3 dx=dFdx(world),dy=dFdy(world),tx=cross(dy,N),ty=cross(N,dx);\n                float det=dot(dx,tx);\n                N=normalize(N-(dFdx(h)*tx+dFdy(h)*ty)*sign(det)/max(.00000002,abs(det)));\n                float depression=max(0.,-f);\n                a*=(1.-.25*depression-.085*seam+.022*rib)*(.971+.055*noise(uv*56.));\n                a+=vec3(.012,.014,.015)*max(0.,f);\n            }\n        }\n        a*=.732+.536*weave.g;\n        gloss=.009+.021*(1.-weave.b);power=14.;\n        shine+=vec3(.084,.09,.115)*fres;\n    }else if(m==9){\n        gloss=.47;power=83.;shine+=fres*.12;\n    }else if(m==11){\n        gloss=.59;power=112.;opacity=.047+.155*fres;shine+=vec3(.31,.47,.58)*smoothstep(0.,.52,reflect(-V,N).y);\n    }\n    float nl=dot(sun,N);\n    vec3 fill=mix(vec3(.423,.411,.403),vec3(.774,.838,.931),N.y*.5+.5);\n    float bounce=max(0.,dot(V,N));\n    fill+=vec3(.09,.089,.093)*(.32+.68*bounce)*(1.-.7*s);\n    vec3 c=a*(fill*ao+keyColor()*s*.536*max(0.,nl));\n    if(m==1){\n        float soft=smoothstep(-.52,.55,nl)-smoothstep(.0,1.,nl);\n        c+=a*vec3(.146,.061,.043)*soft*s;\n        c+=a*vec3(.164,.145,.118)*(1.-s)*(.66+.34*bounce);\n        c+=a*vec3(.079,.067,.051)*(1.-max(nl,0.));\n        c+=vec3(.09,.061,.04)*fres*(.58+max(0.,-nl));\n        c+=vec3(.043,.014,.007)*(.99-ao);\n    }\n    c+=keyColor()*gloss*pow(max(0.,dot(N,H)),power)*s+shine;\n    c=mix(c,a*vec3(.466,.492,.63)*ao+shine*.68+vec3(.18,.102,.03)*max(0.,-nl)*a,dusk);\n    pixel=vec4(grade(haze(c,-V,distanceEye)),opacity);\n}\n","pose":"#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp isampler2D;\nuniform mat4 vp;\nuniform isampler2D poses;\nuniform int stride;\nuniform vec4 a,b,origin,action;\nuniform float phase,headH;\nlayout(location=0)in float vid;\nlayout(location=1)in vec2 tex;\nlayout(location=2)in vec2 mode;\nlayout(location=3)in vec4 tint;\nlayout(location=4)in float neck;\nlayout(location=5)in float lid;\nlayout(location=6)in float edgeDist;\nlayout(location=7)in vec4 features;\nout vec4 portraitUV;\nout float fabricEdge;\nout vec3 world,nor;\nout vec4 dye;\nflat out vec2 spec;\nout vec2 uv;\nvec3 decode(int v){\n    vec2 f=vec2(v&255,(v>>8)&255)/127.5-1.;\n    vec3 n=vec3(f,1.-abs(f.x)-abs(f.y));\n    if(n.z<0.)n.xy=(1.-abs(n.yx))*sign(n.xy);\n    return normalize(n);\n}\nivec4 frame(int j){\n    int index=int(vid)+j*stride;\n    return texelFetch(poses,ivec2(index&1023,index>>10),0);\n}\nvec3 sampleAt(vec4 info,out vec3 n){\n    int offset=int(info.x),count=int(info.y),i=int(info.z);\n    float t=info.w;\n    ivec4 m=frame(offset+(i+count-1)%count);\n    ivec4 p=frame(offset+i);\n    ivec4 q=frame(offset+(i+1)%count);\n    ivec4 r=frame(offset+(i+2)%count);\n    n=mix(decode(p.w),decode(q.w),t);\n    vec3 A=vec3(m.xyz),B=vec3(p.xyz),C=vec3(q.xyz),D=vec3(r.xyz);\n    return (B+.5*t*(C-A+t*(2.*A-5.*B+4.*C-D+t*(3.*(B-C)+D-A))))/15200.;\n}\nmat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}\nvoid main(){\n    vec3 N;\n    vec3 p=sampleAt(a,N);\n    if(phase>.0001){\n        vec3 M;\n        vec3 q=sampleAt(b,M);\n        p=mix(p,q,phase);\n        N=mix(N,M,phase);\n    }\n    p.y-=.00965*lid*action.y;p.z+=.0014*max(0.,lid)*action.y;\n    mat2 turn=rot(action.x*neck);\n    // Follow the animated neck instead of orbiting around the player's feet.\n    p.xz=turn*(p.xz-vec2(0.,.034))+vec2(0.,.034);N.xz=turn*N.xz;\n    if(action.w>.001){\n        // Plant the feet, let the knee move forward and sit the pelvis back.\n        float shin=smoothstep(.088,.484,p.y);\n        float thigh=smoothstep(.48,.887,p.y);\n        float spine=smoothstep(.88,1.47,p.y);\n        p.z+=action.w*(.204*shin-.343*thigh+.212*spine);\n        p.y-=action.w*(.111*shin+.27*thigh+.029*spine);\n    }\n    float angle=origin.w+3.14159265;\n    p.xz=rot(angle)*p.xz;N.xz=rot(angle)*N.xz;\n    world=origin.xyz+p*action.z;\n    nor=N;\n    portraitUV=features;\n    fabricEdge=edgeDist/716800.;uv=tex;spec=mode;dye=tint;\n    gl_Position=vp*vec4(world,1.);\n}\n","rapid":"// Single-pass material lighting for small screens and integrated GPUs.\nin vec3 world;\nin vec2 uv;\nflat in vec4 colour;\nuniform sampler2D emblem,occlusion;\nuniform int stage;\n\nfloat shadowAt(vec3 n,float d){\n    float slope=1.-max(0.,dot(n,sun));\n    vec3 q=(closeVP*vec4(world+n*.029,1.)).xyz*.5+.5;\n    float lit=1.;\n    if(nearOn&&edge(q)<.488)lit=texture(nearMap,q-vec3(0.,0.,.000026+.000038*slope));\n    else{\n        q=(lightVP*vec4(world+n*.131,1.)).xyz*.5+.5;\n        if(edge(q)<.49)lit=texture(depthMap,q-vec3(0.,0.,.000067+.000093*slope));\n    }\n    if(peopleOn&&d<16.){\n        q=(actorVP*vec4(world+n*.009,1.)).xyz*.5+.5;\n        if(edge(q)<.49)lit=min(lit,texture(personMap,q-vec3(0.,0.,.00028+.00091*slope)));\n    }\n    return lit;\n}\nvoid main(){\n    vec3 ray=world-eye;\n    float d=length(ray);\n    vec3 V=-ray/max(.001,d);\n    int k=int(round(colour.a*255.));\n    vec3 a=colour.rgb;\n    vec3 N=normalize(cross(dFdx(world),dFdy(world)));\n    if(stage==1){\n        vec2 p=world.xz*.0165;\n        vec2 grid=mat2(.98,-.21,.21,.98)*p*vec2(.72,1.85);\n        float f=hash(floor(grid));\n        a=mix(vec3(.25,.389,.238),vec3(.545,.62,.327),f);\n        a=mix(a,vec3(.391,.536,.558),step(.93,f));\n        vec2 ed=abs(fract(grid)-.5);\n        a*=1.-.31*smoothstep(.463,.5,max(ed.x,ed.y));\n        pixel=vec4(grade(haze(a*(1.-.65*dusk),-V,d)),1.);return;\n    }\n    if(k==17){pixel=vec4(grade(haze(mix(a,baseSky(.18),.27)*(1.-.66*dusk),-V,d)),1.);return;}\n    vec2 plane=abs(N.y)>.61?world.xz:(abs(N.x)>.59?world.zy:world.xy);\n    float lit=shadowAt(N,d);\n    float ao=1.;\n    if(world.y<1.86)ao=mix(.46+.54*texture(occlusion,(world.xz/.834+vec2(553.,482.))/vec2(1152.,816.)).r,1.,smoothstep(.14,1.86,world.y));\n    float rough=.6;\n    if(k==6)a=texture(emblem,uv).rgb;\n    else if(k==20)a=perforated(world,a);\n    else if(k==12){\n        vec3 leaf=mix(vec3(.195,.293,.133),vec3(.44,.48,.243),noise(plane*.17));\n        a=mix(a*vec3(.86,.85,.93),leaf,.55);\n        a*=.99+(texture(fabrics,vec3(plane*.77,4.)).g-.5)*1.17;\n    }else if(k==3)a=mix(a,vec3(.137,.289,.14),.17);\n    else if(k==8||k==10||k==11||k==13||k==0||k==14||k==5){\n        if(d<104.){\n            float layer=k==10?0.:(k==8?1.:(k==5||k==14?3.:(k==13?4.:2.)));\n            vec3 v=texture(fabrics,vec3(plane/(k==10?4.1:k==11?2.31:2.64),layer)).rgb;\n            a*=1.+(v.g-.5)*(k==10?.81:.36);\n            rough=v.b;\n            if(k==8&&N.y>.84&&d<46.){\n                vec2 s=plane*vec2(.69,1.38);s.x+=mod(floor(s.y),2.)*.5;\n                vec2 line=abs(fract(s)-.5);\n                a*=1.-(.182*smoothstep(.476,.5,max(line.x,line.y))+.064*hash(floor(s)))*(1.-smoothstep(9.,46.,d));\n            }\n        }\n    }\n    float up=N.y*.5+.5,nl=max(0.,dot(N,sun))*lit;\n    vec3 c=a*(mix(vec3(.355,.368,.387),vec3(.638,.727,.833),up)*ao+keyColor()*.71*nl);\n    c=mix(c,a*(vec3(.238,.326,.522)*(.78+.32*up)*ao+vec3(.17,.135,.111)*nl),dusk);\n    float fres=1.-clamp(dot(N,V),0.,1.);fres*=fres;fres*=fres;\n    if(k==1||k==2||k==9){\n        vec3 ref=reflect(-V,N);\n        vec3 env=mix(vec3(.137,.217,.207),baseSky(ref.y),smoothstep(-.08,.255,ref.y));\n        env+=.6*pow(max(0.,dot(ref,skySun())),98.)*keyColor();\n        c=mix(c*.87,env*(.74+.21*lit),.28+.56*fres);\n        if(k==2)c=mix(c,vec3(1.15,.811,.477)*.97,dusk*.94);\n    }else if(k==4){\n        vec2 ripple=vec2(noise(world.xz*vec2(1.4,3.8)+.21*tick),noise(world.xz*vec2(2.81,7.68)-.33*tick))-.5;\n        vec3 ref=reflect(-V,normalize(N+vec3(ripple.x,.0,ripple.y)*.084));\n        c=mix(vec3(.048,.235,.252)*(1.-.66*dusk),baseSky(max(ref.y,.12)),.43+.44*fres);\n        c+=keyColor()*(1.-dusk)*min(1.8,2.6*pow(max(0.,dot(ref,skySun())),780.));\n    }else if(k==5||k==14){\n        c+=pow(max(0.,dot(N,normalize(sun+V))),34.)*keyColor()*lit*(1.-dusk)*.65+.114*fres;\n    }else if(k==7)c=mix(c,vec3(1.34,1.,.707),.2+.8*dusk);\n    else if(k==8||k==10||k==13){\n        c+=keyColor()*pow(max(0.,dot(N,normalize(V+sun))),17.)*lit*.116*(1.23-rough)*(1.-dusk);\n        if(rainfall>.0&&N.y>.55)c=mix(c*.86,baseSky(abs(V.y)),.052+.27*fres);\n    }\n    pixel=vec4(grade(haze(c,-V,d)),1.);\n}\n","sky":"in vec2 xy;\nuniform vec3 forwardRay,xRay,yRay;\nvoid main(){\n    vec3 v=normalize(forwardRay+xy.x*xRay+xy.y*yRay);\n    float h=max(v.y,0.);\n    vec3 c=baseSky(h);\n    vec3 sunPos=skySun();\n    float g=max(dot(v,sunPos),0.);\n    vec2 sky=v.xz/(h+.042);\n    if(v.y>.003){\n        vec2 p=sky*1.61+vec2(.009,-.003)*tick;\n        float cloud=fbm(p+vec2(fbm(p*.56),.01));\n        float detail=fbm(p*4.81+vec2(.008*tick,0));\n        float density=smoothstep(.473,.768,cloud*.84+detail*.16);\n        vec3 shade=mix(vec3(.95,.952,.946),vec3(1.,.758,.582),amber);\n        shade=mix(shade,vec3(.30,.369,.54),dusk);\n        c=mix(c,shade+vec3(.112)*detail-(cloud-.54)*.54,density*.76*smoothstep(.004,.16,h));\n        c+=.45*dusk*smoothstep(.18,.6,h)*step(.9979,hash(floor(sky*195.)))*smoothstep(.42,.49,hash(floor(sky*195.)+.62));\n    }\n    c+=(keyColor()*(.32*pow(g,13.)+.62*pow(g,223.)+.65*pow(g,1460.))+1.48*smoothstep(.99978,.9999,g))*(1.-dusk);\n    if(mist>.0)c=mix(c,baseSky(h)*(.91+.235*fbm(sky*.9+vec2(.008*tick,0.))),mix(.45,.84,rainfall));\n    pixel=vec4(grade(c),1.);\n}\n","temporal":"#version 300 es\nprecision highp float;\nprecision highp sampler2D;\nin vec2 xy;\nuniform sampler2D samplesNow, depthNow, previous;\nuniform vec2 pitch, shift;\nuniform mat4 toPrevious;\nuniform float nearZ;\nuniform bool trustHistory;\nout vec4 pixel;\nfloat depthCode(float invZ){return clamp(.29-log2(max(.00025,invZ))*.061,0.,1.);}\nfloat brightness(vec3 v){return dot(v,vec3(.242,.648,.11));}\nvoid main(){\n    // All coordinates for the history are unjittered. Each frame observes a\n    // different subpixel ray. Move those samples back to a fixed display grid.\n    vec2 u=xy*.5+.5;\n    vec2 uv=u+shift;\n    vec3 mid=texture(samplesNow,uv).rgb;\n    vec3 l=textureOffset(samplesNow,uv,ivec2(-1,0)).rgb;\n    vec3 r=textureOffset(samplesNow,uv,ivec2(1,0)).rgb;\n    vec3 t=textureOffset(samplesNow,uv,ivec2(0,1)).rgb;\n    vec3 b=textureOffset(samplesNow,uv,ivec2(0,-1)).rgb;\n    vec3 mn=min(mid,min(min(l,r),min(t,b)));\n    vec3 mx=max(mid,max(max(l,r),max(t,b)));\n    vec3 avg=.25*(l+r+t+b);\n    float spread=brightness(mx-mn);\n    float z=texture(depthNow,uv).r;\n    float invZ=(1.-z)/nearZ+z/2400.;\n    float delta=abs(brightness(mid-avg));\n    // Give an isolated pixel less weight when it describes a subpixel edge.\n    float lonely=smoothstep(.38,.96,delta/(spread+.008));\n    vec3 base=mid+(mid-avg)*mix(.34,-.32,lonely);\n    base=clamp(base,mn-.022,mx+.022);\n    if(trustHistory){\n        vec4 old=toPrevious*vec4(xy,1.,invZ);\n        vec2 where=.5*old.xy/old.w+.5;\n        vec4 past=texture(previous,where);\n        float prevZ=depthCode(invZ/old.w);\n        float error=abs(prevZ-past.a);\n        float movement=length((u-where)/pitch);\n        float weight=.82-.24*smoothstep(13.,92.,movement);\n        weight*=1.-smoothstep(.004,.023,error);\n        float change=abs(brightness(past.rgb-mid));\n        weight*=1.-.88*smoothstep(.052+spread*.43,.12+spread*.96,change);\n        if(old.w<.001||max(abs(where.x-.5),abs(where.y-.5))>.4999)weight=0.;\n        vec3 overlap=clamp(past.rgb,mn-.012,mx+.012);\n        // Thin moving branches keep most of their chroma. The tight clip\n        // prevents the previous silhouette of an animated student from lingering.\n        base=mix(base,overlap,weight);\n    }\n    pixel=vec4(base,depthCode(invZ));\n}\n"};
 /** Adapted game renderer for the known, embedded glTF export. Standalone and same-origin delivery, without external runtime libraries. */
 const get = (id) => {
     const element = document.getElementById(id);
@@ -958,7 +1047,9 @@ function swatch(material) {
     return a + b * 256 + c * 65536 + k * 16777216;
 }
 async function unpack(key,priority) {
-    const blob=await resource(key,priority)
+    return inflateAsset(await resource(key,priority))
+}
+async function inflateAsset(blob) {
     if(!window.DecompressionStream)return unzipLocal(await blob.arrayBuffer())
     const stream=blob.stream().pipeThrough(new DecompressionStream('gzip'))
     return new Response(stream).arrayBuffer()
@@ -1137,7 +1228,7 @@ class Renderer {
             const bound=s.bounds[0]
             if(walls&&!visible(bound,walls))return 0
             const d=Math.hypot(bound.center[0]-field.eye[0],bound.center[1]-field.eye[1],bound.center[2]-field.eye[2])
-            if(d>bound.radius+Math.max(116,186*this.detail)){
+            if(d>bound.radius*.67+(this.conserve?93:Math.max(111,141*this.detail))){
                 gl.bindVertexArray(s.vao)
                 gl.drawElementsInstanced(gl.TRIANGLES,s.horizon,gl.UNSIGNED_INT,(s.count+s.distant)*4,1)
                 return s.horizon/3
@@ -1153,7 +1244,8 @@ class Renderer {
                 const dx=bound.center[0]-field.eye[0],dy=bound.center[1]-field.eye[1],dz=bound.center[2]-field.eye[2];
                 const sq=dx*dx+dy*dy+dz*dz
                 if(sq>(bound.radius*bound.radius*40000+4000)*this.detail*this.detail)continue;
-                if(this.rapid&&(s.green&&s.group===13&&this.detail<.86||sq>(s.bed?18100:s.green?122500:105625)))continue;
+                if(this.rapid&&s.name.startsWith('阳台')&&sq>5625)continue;
+                if(this.rapid&&(s.green&&s.group===13&&this.detail<.86||sq>(s.bed?24649:s.green?84872:100489)))continue;
             }
             const isFar = s.distant < s.count && (overview || !field || Math.hypot(bound.center[0]-field.eye[0],bound.center[1]-field.eye[1],bound.center[2]-field.eye[2]) - bound.radius * s.boundFactor > separation);
             const index = isFar ? s.bounds.length - 1 - far++ : close++;
@@ -1195,10 +1287,16 @@ class Renderer {
 }
 
 // Relative URLs only in the hosted build. The standalone edition reads the embedded bank.
-const onlineGame=bank.web===true,portable=!!bank.included
+const onlineGame=bank.web===true,portable=!!bank.included,smallGame=!!bank.compact
 const pocket=navigator.maxTouchPoints>0&&(/iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent)||matchMedia('(pointer:coarse)').matches||navigator.platform==='MacIntel')
 const lowMem=pocket||navigator.deviceMemory<=4||navigator.hardwareConcurrency<=4
 const packs=new Map(),transfers=new Map(),downloads=[]
+const received=new Map()
+function streamFraction(ids){
+    let total=0,have=0
+    for(const id of ids){const n=bank.sizes[id]||0;total+=n;have+=Math.min(n,received.get(id)||0)}
+    return Math.round(100*have/Math.max(1,total))
+}
 let inFlight=0,openingRate=0
 const yieldPage=()=>new Promise(r=>setTimeout(r,0))
 function queueFetch(id,priority=2){
@@ -1216,12 +1314,12 @@ function queueFetch(id,priority=2){
 function pumpTransfers(){
     if(!downloads.length)return
     downloads.sort((a,b)=>a.priority-b.priority)
-    const cap=openingRate>420000?3:downloads[0].priority===0?2:1
+    const cap=openingRate>380000?4:openingRate>118000?3:downloads[0].priority<=1?2:1
     if(inFlight>=cap)return
     const job=downloads.shift(),key=job.id
     ++inFlight
     fetchResource(key).then(blob=>{
-        if(key==='starter'||['paths','surface','visages','clothes','hightextiles','highstone'].includes(key))packs.set(key,blob)
+        received.set(key,bank.sizes[key]);if(key==='starter'||['paths','surface','visages','clothes','hightextiles','highstone'].includes(key))packs.set(key,blob)
         job.resolve(blob)
     },job.reject).finally(()=>{transfers.delete(key);--inFlight;pumpTransfers()})
     pumpTransfers()
@@ -1247,7 +1345,7 @@ async function fetchResource(k){
     for(let i=0;i<3;i++){
         const abort=new AbortController()
         let timer
-        const active=()=>{clearTimeout(timer);timer=setTimeout(()=>abort.abort(),45000)}
+        const active=()=>{clearTimeout(timer);timer=setTimeout(()=>abort.abort(),intro?(resumeAt?20000:11800):k.startsWith('tile')?12400:19800)}
         active()
         try{
             const headers=resumeAt?{Range:'bytes='+resumeAt+'-'}:{}
@@ -1263,6 +1361,7 @@ async function fetchResource(k){
                     active()
                     chunks.push(value)
                     resumeAt+=value.byteLength
+                    received.set(k,resumeAt)
                     if(intro&&!g.ready)showLoad(Math.min(73,12+Math.round(61*resumeAt/expected)))
                 }
             }else chunks.push(await resp.blob())
@@ -1272,6 +1371,7 @@ async function fetchResource(k){
             return blob
         }catch(e){
             note=e.message
+            if(intro&&!g.ready&&i<2)get('progress').firstElementChild.textContent='重新连接中　'+(i+1)+' / 2'
             if(i<2)await new Promise(resolve=>setTimeout(resolve,300*(i+1)**2))
         }finally{clearTimeout(timer)}
     }
@@ -1285,56 +1385,59 @@ async function decodeImage(blob){
     try{img.src=url;await img.decode();return img}finally{URL.revokeObjectURL(url)}
 }
 async function imageAsset(k){return decodeImage(await resource(k))}
-async function loadTiles(scene,show,first=false){
-    let next=0,done=0
-    const tiles=first?{pieces:[['opening']]}:bank.tiles
+async function loadSeal(scene,first){
+    const img=await imageAsset(first&&onlineGame?'sealSmall':'seal')
+    if(scene.soft){scene.logo=swTexture(img);img.close?.();return}
+    const gl=scene.gl,t=gl.TEXTURE_2D
+    gl.bindTexture(t,scene.seal)
+    gl.texImage2D(t,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img)
+    gl.texParameteri(t,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(t,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)
+    gl.generateMipmap(t);img.close?.()
+}
+async function decodeTile(scene,key,first,blob){
+    const data=blob?await inflateAsset(blob):await unpack(key,first?0:1)
     let tri=0
-    const logo=imageAsset(first&&onlineGame?'sealSmall':'seal').then(img=>{
-        if(scene.soft){scene.logo=swTexture(img);img.close?.();return}
-        const gl=scene.gl,t=gl.TEXTURE_2D
-        gl.bindTexture(t,scene.seal)
-        gl.texImage2D(t,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img)
-        gl.texParameteri(t,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(t,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)
-        gl.generateMipmap(t);img.close?.()
-    })
-    const task=async()=>{
-        while(next<tiles.pieces.length){
-            let n=next++,part=tiles.pieces[n],data=await unpack(part[0],first?0:2)
-            const u=new Uint8Array(data),stop=u.indexOf(10)
-            const info=JSON.parse(new TextDecoder().decode(u.subarray(0,stop)))
-            let cursor=stop+1
-            function decode(V,step,scale){
-                for(let j=0;j<step;j++){
-                    let p=0
-                    for(let i=j;i<V.length;i+=step){
-                        let x=u[cursor++],k=0,w=0
-                        while(x>=128){w|=(x&127)<<k;k+=7;x=u[cursor++]}
-                        w|=x<<k
-                        p+=(w>>>1)^-(w&1);V[i]=p*scale
-                    }
-                }
-                return V
+    const u=new Uint8Array(data),stop=u.indexOf(10)
+    const info=JSON.parse(new TextDecoder().decode(u.subarray(0,stop)))
+    let cursor=stop+1
+    function decode(V,step,scale){
+        for(let j=0;j<step;j++){
+            let p=0
+            for(let i=j;i<V.length;i+=step){
+                let x=u[cursor++],k=0,w=0
+                while(x>=128){w|=(x&127)<<k;k+=7;x=u[cursor++]}
+                w|=x<<k
+                p+=(w>>>1)^-(w&1);V[i]=p*scale
             }
-            for(const [name,group,count,verts,length,tex] of info){
-                const mtx=new Float32Array(data.slice(cursor,cursor+=64*count))
-                const entities=Array.from({length:count},(_,i)=>({group,matrix:mtx.subarray(i*16,(i+1)*16)}))
-                const colours=new Uint32Array(data.slice(cursor,cursor+=4*verts))
-                const pts=decode(new Float32Array(verts*3),3,1/4096),ix=decode(new Uint32Array(length),1,1)
-                const uv=tex?decode(new Float32Array(verts*2),2,1/65536):null
-                tri+=length*count/3
-                if(scene.soft){scene.read(name,entities,pts,colours,uv,ix);continue}
-                if(plantBed(scene,name,entities))continue
-                if(first&&treeGroup(scene,name,entities,pts,colours,ix))continue
-                scene.sets.push(scene.bind(pts,colours,uv,ix,entities,name))
-                if(!first&&length>55000)await yieldPage()
-            }
-            if(cursor!==data.byteLength)throw Error('场景数据不完整')
-            show(first?76:Math.round(100*++done/tiles.pieces.length))
         }
+        return V
     }
-    await Promise.all([logo,task(),task(),task()])
+    for(const [name,group,count,verts,length,tex] of info){
+        const mtx=new Float32Array(data.slice(cursor,cursor+=64*count))
+        const entities=Array.from({length:count},(_,i)=>({group,matrix:mtx.subarray(i*16,(i+1)*16)}))
+        const colours=new Uint32Array(data.slice(cursor,cursor+=4*verts))
+        const pts=decode(new Float32Array(verts*3),3,1/4096),ix=decode(new Uint32Array(length),1,1)
+        const uv=tex?decode(new Float32Array(verts*2),2,1/65536):null
+        tri+=length*count/3
+        if(scene.soft){scene.read(name,entities,pts,colours,uv,ix);continue}
+        // Several different buildings have identically named railing meshes.
+        // Replace only the exact group that has finished decoding on this tile.
+        const slot=name+'|'+group+'|'+count+'|'+mtx[12]+'|'+mtx[13]+'|'+mtx[14]
+        const before=scene.sets.length
+        if(!plantBed(scene,name,entities)&&!(first&&treeGroup(scene,name,entities,pts,colours,ix))){
+            scene.sets.push(scene.bind(pts,colours,uv,ix,entities,name))
+        }
+        for(let j=before;j<scene.sets.length;j++)scene.sets[j].slot=slot
+        if(!first&&length>55000)await yieldPage()
+    }
+    if(cursor!==data.byteLength)throw Error('场景数据不完整')
+    return tri
+}
+async function loadTiles(scene,show,first=true){
+    const [tri]=await Promise.all([decodeTile(scene,'opening',true),loadSeal(scene,true)])
+    show(76)
     canvas.dataset.triangles=String(tri)
-    canvas.dataset.detail=scene.soft?'compatible':first?'first':'complete'
+    canvas.dataset.detail=scene.soft?'compatible':'first'
     canvas.dataset.meshes=String(scene.sets.length)
 }
 function registerOffline(){
@@ -1551,15 +1654,15 @@ async function openPortrait(i){
 }
 let artLevel=0,wardrobe=0,faceDetail=false,wardrobeBusy=null
 async function refineWardrobe(){
-    if(!onlineGame||!g.ready)return
+    if(smallGame||!onlineGame||!g.ready||softwareMode)return
     if(wardrobeBusy)return wardrobeBusy
     const actor=renderer.actor,gl=renderer.gl
     const need=g.quality>=2?2:1
-    if(wardrobe===need&&faceDetail)return
+    if(wardrobe>=need&&faceDetail)return
     const suffix=need===2?'High':''
     wardrobeBusy=(async()=>{
         try{
-            if(wardrobe!==need){
+            if(wardrobe<need){
                 const a=await imageTex(gl,'tex',0,need===2?2048:bank.skin,2,suffix)
                 gl.deleteTexture(actor.skin);actor.skin=a
                 const b=await imageTex(gl,'tex',2,need===2?1024:bank.garb,15,suffix)
@@ -1580,12 +1683,12 @@ async function refineWardrobe(){
     return wardrobeBusy
 }
 async function refreshTextures(){
-    if(!onlineGame||!g.ready||textureChange||softwareMode)return
+    if(smallGame||!onlineGame||!g.ready||textureChange||softwareMode)return
     textureChange=true
     const scene=renderer,gl=scene.gl,hi=g.quality>=2,need=hi?2:1
     if(hi&&artLevel<2)toast('正在载入高清材质')
     try{
-        if(artLevel!==need){
+        if(artLevel<need){
             const tex=await imageTex(gl,'fabric',0,hi?1024:bank.fabric,8,hi?'High':'')
             const old=scene.fabric;scene.fabric=tex;gl.deleteTexture(old)
             scene.captured.saved=false;artLevel=need
@@ -1607,24 +1710,74 @@ function releaseGroups(gl,sets){
         for(const buf of mesh.owned)gl.deleteBuffer(buf)
     }
 }
-async function refineBuildings(){
-    const scene=renderer,gl=scene.gl
-    if(!scene.sets.some(s=>s.intro))return
-    const loaded={sets:[],gl,bind:scene.bind.bind(scene),seal:gl.createTexture()}
-    try{
-        await loadTiles(loaded,()=>{})
-    }catch(err){
-        releaseGroups(gl,loaded.sets)
-        gl.deleteTexture(loaded.seal);throw err
+// Each parcel owns all objects carrying the same stable slot. Commit a parcel
+// atomically, never delete the playable mesh until its replacement exists.
+const tileState=new Map(),tileJobs=new Map()
+let sealReady=false,siteReady=false,retryTimer=0,retries=0,improveLater=false,streamProblem=false
+function commitTile(scene,key,parcel,tri){
+    const slots=new Set(parcel.sets.map(s=>s.slot))
+    const stale=scene.sets.filter(s=>s.intro&&slots.has(s.slot))
+    scene.sets=scene.sets.filter(s=>!s.intro||!slots.has(s.slot)).concat(parcel.sets)
+    releaseGroups(scene.gl,stale)
+    tileState.set(key,tri)
+    scene.revision=1+(scene.revision||0)
+    scene.fieldCtr=[9e3,0,0];scene.captured.saved=false;scene.dirty=true
+    buildingsReady=tileState.size===bank.tiles.pieces.length
+    canvas.dataset.parcels=String(tileState.size)
+    canvas.dataset.detail=buildingsReady?'complete':'partial'
+    if(buildingsReady){
+        canvas.dataset.triangles=String([...tileState.values()].reduce((a,b)=>a+b,0))
+        canvas.dataset.meshes=String(scene.sets.length)
     }
-    const old=scene.sets.filter(s=>s.intro)
-    scene.sets=[...loaded.sets,...scene.sets.filter(s=>!s.intro)]
-    gl.deleteTexture(scene.seal);scene.seal=loaded.seal
-    releaseGroups(gl,old)
-    scene.fieldCtr=[9e3,0,0];scene.captured.saved=false
-    scene.shadowMap()
+}
+function getTile(key,priority=1){
+    if(tileState.has(key))return Promise.resolve()
+    if(tileJobs.has(key))return tileJobs.get(key)
+    const scene=renderer,gl=scene.gl
+    const parcel={sets:[],gl,bind:scene.bind.bind(scene)}
+    const job=(async()=>{
+        const blob=await queueFetch(key,priority)
+        const tri=await decodeTile(parcel,key,false,blob)
+        if(scene!==renderer)throw Error('图形模式已切换')
+        commitTile(scene,key,parcel,tri)
+    })().catch(e=>{
+        releaseGroups(gl,parcel.sets)
+        received.delete(key)
+        throw e
+    }).finally(()=>tileJobs.delete(key))
+    tileJobs.set(key,job)
+    return job
+}
+async function refineBuildings(){
+    if(buildingsReady)return
+    // Front gate and avenue first, then the library and the residences.
+    const pieces=bank.tiles.pieces
+    const order=[0,pieces.length-1,...pieces.map((_,i)=>i).slice(1,-1)]
+    const results=await Promise.allSettled(order.map(n=>getTile(pieces[n][0],n===0?0:1)))
+    if(!buildingsReady)throw results.find(r=>r.status==='rejected')?.reason||Error('有校区分块需要重试')
+}
+async function refineLogo(){
+    if(sealReady||softwareMode)return
+    const scene=renderer
+    await loadSeal(scene,false)
+    scene.captured.saved=false;sealReady=true
+}
+function scheduleRetry(){
+    if(!onlineGame||portable||softwareMode||!g.ready||retryTimer||retries>=4)return
+    retryTimer=setTimeout(()=>{
+        retryTimer=0
+        if(!navigator.onLine||document.hidden)return
+        retries++
+        refineCampus()
+    },[2300,7300,17600,46000][retries])
+}
+function retryCampus(){
+    clearTimeout(retryTimer);retryTimer=0;retries=0
+    if(refinementPending){improveLater=true;return}
+    refineCampus()
 }
 async function refineSite(){
+    if(siteReady||softwareMode)return
     const scene=renderer,gl=scene.gl
     await nav.load()
     const map=new Image()
@@ -1636,41 +1789,36 @@ async function refineSite(){
     gl.bindTexture(gl.TEXTURE_2D,scene.shade)
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,bit)
     gl.generateMipmap(gl.TEXTURE_2D);bit.close?.()
-    scene.captured.saved=false
+    scene.captured.saved=false;siteReady=true
 }
 let refinementPending=false,buildingsReady=false
 function canRetouch(){
-    return onlineGame&&g.ready&&!softwareMode&&g.quality!==1&&!navigator.connection?.saveData
+    return onlineGame&&!smallGame&&g.ready&&!softwareMode&&g.quality!==1&&!navigator.connection?.saveData
 }
 function focusFollow(){
     if(!buildingsReady||!g.follow||!canRetouch())return
     return renderer.actor.upgrade(g.avatar,true)
 }
 async function refineCampus(){
-    if(refinementPending||!g.ready)return
-    refinementPending=true
-    const safe=p=>p.catch(e=>console.warn('继续使用基础场景',e.message))
+    if(!onlineGame||refinementPending||!g.ready)return
+    refinementPending=true;streamProblem=false
+    const safe=p=>p.catch(e=>{streamProblem=true;console.warn('暂时使用本地模型',e.message)})
     try{
         if(navigator.onLine)registerOffline()
         if(softwareMode){
-            await renderer.getGround()
+            if(!renderer.ground)await renderer.getGround()
             if(audio.started)audio.loadTheme()
             return
         }
-        // All first-person controls, navigation and the playable character are ready.
         const people=renderer.actor
+        const core=safe(refineBuildings())
+        if(smallGame){await Promise.all([core,safe(refineLogo())]);return}
         people.want('walk')
-        if(openingRate>240000){
-            await Promise.all([safe(refineBuildings()),refreshTextures(),safe(refineSite())])
-            buildingsReady=true
+        if(openingRate>257000){
+            await Promise.all([core,safe(refineLogo()),refreshTextures(),safe(refineSite())])
         }else{
-            // The walkable mask and low-resolution map are already present. On
-            // slower links give the visible third-person character first use of
-            // the remaining bandwidth before the larger map and the sound track.
-            await safe(refineBuildings())
-            buildingsReady=true
-            await focusFollow()
-            await refreshTextures()
+            await core
+            await Promise.all([safe(refineLogo()),focusFollow(),refreshTextures()])
             if(g.follow&&canRetouch())await refineWardrobe()
             await safe(refineSite())
         }
@@ -1679,21 +1827,61 @@ async function refineCampus(){
             await people.upgrade(g.avatar)
             await refineWardrobe()
         }
-    }finally{refinementPending=false}
+    }finally{
+        refinementPending=false
+        if(!softwareMode){
+            streamProblem=!buildingsReady||!sealReady||!smallGame&&(!siteReady||artLevel<(g.quality>=2?2:1))
+            if(streamProblem)scheduleRetry()
+            else{retries=0;clearTimeout(retryTimer);retryTimer=0}
+            if(improveLater){improveLater=false;retryCampus()}
+        }
+    }
+}
+function streamMessage(){
+    if(!onlineGame||softwareMode||!g.ready||smallGame)return ''
+    if(!refinementPending&&streamProblem)return !navigator.onLine?'离线游玩':'部分细节暂缺 · 点击重试'
+    if(!buildingsReady){
+        const ids=bank.tiles.pieces.map(p=>p[0])
+        const percent=streamFraction(ids)
+        return '精细模型　'+tileState.size+' / '+ids.length+'　'+Math.min(99,percent)+'%'
+    }
+    if(smallGame)return ''
+    if(!artLevel||!sealReady){
+        const ids=['seal',g.quality>=2?'highstone':'surface']
+        return '补充材质　'+Math.min(99,streamFraction(ids))+'%'
+    }
+    if(g.quality>=2&&artLevel<2&&textureChange)return '高清材质　'+Math.min(99,streamFraction(['highstone']))+'%'
+    return ''
+}
+function streamHud(){
+    const b=get('streamInfo'),s=streamMessage()
+    b.hidden=!s||g.mode!=='walk'
+    if(s){
+        label('streamInfo',s)
+        b.disabled=!streamProblem||refinementPending
+    }
+}
+function publicGameLink(){
+    const link=new URL('./',location.href)
+    const version=new URLSearchParams(location.search).get('v')
+    if(softwareMode)link.searchParams.set('lite','1')
+    if(/^\d{1,4}$/.test(version))link.searchParams.set('v',version)
+    return link.href
 }
 function connectionCard(){
-    const link=new URL(softwareMode?'./?lite=1':'./',location.href).href
+    const link=publicGameLink()
     setPanel('connect',headingUI('TAKE IT WITH YOU','随身带走这座校园')+
         '<p>把链接发到手机或电脑，直接用浏览器打开。照片、回信和成绩留在当前设备。</p>'+
         '<div class="shareLink">'+escText(link)+'</div>'+
         row((navigator.share?btn('share','分享','gold'):'')+btn('copy','复制链接',navigator.share?'':'gold'))+
         '<div class="line"></div><p>需要断网玩时，先把整座校园保存在这台设备上。</p>'+
         '<p class="small">手机可在系统浏览器菜单里选择「添加到主屏幕」。存储空间不足或清除浏览记录会使缓存失效。</p>'+
-        row(btn('offline','保存离线资源','lg')+btn('close','返回')),'medium')
+        row(btn('offline','保存离线资源','lg')+btn('close','返回'))+
+        '<div class="line"></div><p class="small">网络不稳定时可用轻量版。约 6 MB，一次载入全部校园建筑，减少人物细节并保留音效。</p>'+row(btn('quick','打开轻量版')),'medium')
     updateOffline()
 }
 async function shareGame(copy=false){
-    const url=new URL(softwareMode?'./?lite=1':'./',location.href).href
+    const url=publicGameLink()
     try{
         if(!copy&&navigator.share)await navigator.share({title:'广软江门 · 3D 校园模拟器',text:'来广州软件学院江门校区，拍一卷自己的照片。',url})
         else{
@@ -1750,7 +1938,7 @@ async function downloadAll(){
 // Screen-scale simplification leaves the campus lettering, emblem and the body of each building intact.
 // Full data stays resident; the portrait camera and the shutter can always request the sharp version.
 function architecture(name,pts,colors,full,group,instances){
-    if(full.length<4200||instances>1||![2,3,4,5,6,12].includes(group)||/正门|阅览|^二 |^标准跑道|草坪/.test(name))return null
+    if(full.length<4200||instances>1||![2,3,4,5,6,12].includes(group)||/正门|阅览|^二 |草坪/.test(name))return null
     const result=new Uint32Array(full.length)
     let n=0
     for(let i=0;i<full.length;i+=3){
@@ -1759,7 +1947,8 @@ function architecture(name,pts,colors,full,group,instances){
         const u=pts[b]-pts[a],v=pts[b+1]-pts[a+1],w=pts[b+2]-pts[a+2]
         const x=pts[c]-pts[a],y=pts[c+1]-pts[a+1],z=pts[c+2]-pts[a+2]
         const I=v*z-y*w,J=w*x-z*u,K=u*y-v*x
-        const area=k===1||k===2?1.86:k===7?5:k===11?3.2:7.5
+        const span=Math.max(u*u+v*v+w*w,x*x+y*y+z*z)
+        const area=span>130?.82:k===1||k===2?1.64:k===7?5:k===11?3.18:7.4
         if(I*I+J*J+K*K<area*area)continue
         result[n++]=full[i];result[n++]=full[i+1];result[n++]=full[i+2]
     }
@@ -1767,8 +1956,11 @@ function architecture(name,pts,colors,full,group,instances){
 }
 function smallFaces(name,pts,colors,full){
     if(name.endsWith(' · 嫩梢'))return new Uint32Array(0)
-    if(full.length<270||/正门校名|^一 |远山|山麓|阅览/.test(name))return full
-    if(/内庭护栏|^阳台|^单车|^阳伞/.test(name))return new Uint32Array(0)
+    // A pole, post or rail can be many metres long and have very little
+    // triangle area. Removing it while retaining the banner leaves a floating sign.
+    if(full.length<540||/正门校名|^一 |^二 |远山|山麓|阅览|^路灯|立式路牌|长椅|校门金属|^石刻|校名石|道路|连廊/.test(name))return full
+    if(/^阳台|^单车|^阳伞/.test(name))return new Uint32Array(0)
+    const architectural=/楼|食堂|公寓|中心|馆|明德|场|苑 |阳台|护栏|内庭|主门|后勤/.test(name)
     const hedge=/矮篱|灌木|水岸草/.test(name),crown=/榕|香樟|朴树|花树|小叶榄仁|新叶/.test(name)
     const gate=name.startsWith('正门')
     const result=new Uint32Array(full.length)
@@ -1778,13 +1970,15 @@ function smallFaces(name,pts,colors,full){
         if(k===18){
             if(Math.floor(i/6)%6>2)continue
         }else if(k===16){
-            if(Math.floor(i/6)%10%5)continue
+            if(Math.floor(i/6)%5)continue
         }else if(k!==6&&k!==4&&k!==15&&k!==13){
             let a=full[i]*3,b=full[i+1]*3,c=full[i+2]*3
             let u=pts[b]-pts[a],v=pts[b+1]-pts[a+1],w=pts[b+2]-pts[a+2]
             let x=pts[c]-pts[a],y=pts[c+1]-pts[a+1],z=pts[c+2]-pts[a+2]
             let I=v*z-y*w,J=w*x-z*u,K=u*y-v*x
-            const th=hedge?.113:crown?.201:gate?(k===3?.096:.007):k===3?.17:k===7?.137:k===1||k===2?.374:1.05
+            const long=Math.max(u*u+v*v+w*w,x*x+y*y+z*z,(x-u)**2+(y-v)**2+(z-w)**2)
+            const th=hedge?.113:crown?.089:gate?.002:architectural?(long>5.51?.086:k===1||k===2?.266:.84):
+                long>4.54?.09:k===3?.134:k===7?.113:k===1||k===2?.206:.88
             if(I*I+J*J+K*K<th*th)continue
         }
         result[n++]=full[i];result[n++]=full[i+1];result[n++]=full[i+2]
@@ -1792,11 +1986,11 @@ function smallFaces(name,pts,colors,full){
     return n<full.length*.93?result.subarray(0,n):full
 }
 function lodRange(name){
-    if(/正门 ·/.test(name))return 6.5
-    if(/矮篱|水岸|灌木|树岛/.test(name))return 11
-    if(/^(榕树|香樟|朴树|粉花树|小叶榄仁|新叶|山麓)/.test(name))return 29
-    if(/^阳台|内庭护栏/.test(name))return 49
-    return 48
+    if(/正门 ·/.test(name))return 11
+    if(/矮篱|水岸|灌木|树岛/.test(name))return 10
+    if(/^(榕树|香樟|朴树|粉花树|小叶榄仁|新叶|山麓)/.test(name))return 27
+    if(/^阳台|内庭护栏/.test(name))return 48
+    return 43
 }
 
 // X and Y follow the published plan. WebGL uses +Y up; a plan unit is approximately .834 metres.
@@ -1855,7 +2049,7 @@ async function imageTex(gl,prefix,offset,size,layers,suffix=""){
     gl.texStorage3D(t,1+Math.log2(size),gl.RGBA8,size,size,layers)
     gl.texParameteri(t,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
     const ext=gl.getExtension("EXT_texture_filter_anisotropic")
-    if(ext)gl.texParameterf(t,ext.TEXTURE_MAX_ANISOTROPY_EXT,4)
+    if(ext)gl.texParameterf(t,ext.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(gl.getParameter(ext.MAX_TEXTURE_MAX_ANISOTROPY_EXT),lowMem?2:4))
     let next=0
     async function paint(){
         while(next<layers){
@@ -1942,7 +2136,7 @@ function landscape(e){
     const rand=()=>((seed=seed*16807%2147483647)/2147483647)
     const p=[],rgb=[],idx=[]
     for(let k=0;k<5;k++){
-        const start=p.length/3,steps=272
+        const start=p.length/3,steps=144
         let ridge=0
         for(let j=0;j<=steps;j++){
             let a=j*twopi/steps
@@ -1975,7 +2169,7 @@ class World extends Renderer{
     async init(show){
         const gl=this.gl
         this.captured=new Scenery(this);this.weatherFX=new Weather(this);this.edges=new EdgeFilter(this)
-        this.near=staticDepth(gl,lowMem?1024:2048);this.humans=staticDepth(gl,lowMem?1024:1536)
+        this.near=staticDepth(gl,lowMem?1024:2048);this.humans=staticDepth(gl,lowMem?704:1024)
         this.mirror=lowMem?colourBuffer(gl,448,252):colourBuffer(gl,704,396)
         this.lightProgram=compile(gl,vertex,shader.lighting+shader.rapid)
         this.simpleU=useUniforms(gl,this.lightProgram)
@@ -1998,6 +2192,7 @@ class World extends Renderer{
         show(onlineGame?80:42)
         await this.actor.load(show)
         this.shadowMap()
+        if(onlineGame)getTile(bank.tiles.pieces[0][0],0).catch(()=>{})
         show(98)
     }
     texture(unit,tex,array=false){
@@ -2019,7 +2214,7 @@ class World extends Renderer{
             for(let s of this.sets)if(s.group!==7&&s.group!==13&&!s.reduced&&!s.shoots)this.draw(s, {eye:ground},walls)
             gl.disable(gl.POLYGON_OFFSET_FILL)
         }
-        this.peopleOn=this.actor.visible.some(p=>p.d<13)&&f.eye[1]<16
+        this.peopleOn=this.actor.visible.some(p=>p.d<(this.conserve?8.5:13))&&f.eye[1]<16
         if(this.peopleOn){
             const focus=add(ground,[f.forward[0]*3,.86,f.forward[2]*3])
             this.actorVP=camera(add(focus,times(this.sun,24)),focus,ortho(9,9,1,48)).clip
@@ -2042,7 +2237,7 @@ class World extends Renderer{
     }
     scene(f,reverse){
         const gl=this.gl
-        this.width=reverse?this.mirror.w:canvas.width;this.height=reverse?this.mirror.h:canvas.height
+        this.width=reverse?this.mirror.w:this.renderW;this.height=reverse?this.mirror.h:this.renderH
         gl.bindFramebuffer(gl.FRAMEBUFFER,reverse?this.mirror.fbo:this.captured.enabled?this.captured.fbo:this.output)
         gl.viewport(0,0,this.width,this.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
         gl.useProgram(this.rapid?this.lightProgram:this.lit)
@@ -2095,7 +2290,13 @@ class World extends Renderer{
         this.rain=g.weather===2&&g.mode!=='race'?1:0
         this.mist=g.weather===1&&g.mode!=='race'?1:this.rain
         this.rapid=this.detail<.927&&g.mode!=='portrait'
-        this.output=this.edges.begin()
+        this.conserve=this.rapid&&this.detail<=.77
+        const pose=field
+        this.output=this.edges.begin(field)
+        field=this.edges.field
+        if(this.dirty&&(this.clock-(this.rebuiltAt||-5)>.36||!g.ready)){
+            this.shadowMap();this.rebuiltAt=this.clock
+        }
         this.actor.filter(field,people)
         this.shadows(field)
         let lake=pos([282,456,.09])
@@ -2130,7 +2331,7 @@ class World extends Renderer{
             this.actor.draw(field,false)
         }
         this.weatherFX.paint(field)
-        if(this.output)this.edges.apply()
+        if(this.output)this.edges.apply(pose)
         if(!canvas.dataset.ready){
             let error=gl.getError()
             if(error)throw Error('WebGL '+error)
@@ -2186,40 +2387,125 @@ class Weather{
         gl.useProgram(this.program);gl.bindVertexArray(null)
         gl.uniformMatrix4fv(u.vp,false,field.clip)
         gl.uniform3fv(u.eye,field.eye);gl.uniform1f(u.tick,e.clock%4096)
-        gl.uniform2f(u.screen,canvas.width,canvas.height)
+        gl.uniform2f(u.screen,e.renderW,e.renderH)
         gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA)
         gl.depthMask(false);gl.drawArraysInstanced(gl.TRIANGLES,0,6,6800)
         gl.depthMask(true);gl.disable(gl.BLEND)
     }
 }
 
+// The scene draw, temporal samples and final display have independent sizes.
+// A screenshot always uses the exact resolution requested by the photo camera.
+const jitter8=[[1,-3],[-1,3],[5,1],[-5,-1],[-3,-5],[3,5],[-7,7],[7,-7]]
+function imageTarget(gl,w,h,depth){
+    const fbo=gl.createFramebuffer(),tex=gl.createTexture(),t=gl.TEXTURE_2D
+    gl.bindFramebuffer(gl.FRAMEBUFFER,fbo)
+    function setup(target,format,attachment){
+        gl.bindTexture(t,target);gl.texStorage2D(t,1,format,w,h)
+        const filter=format===gl.RGBA8?gl.LINEAR:gl.NEAREST
+        gl.texParameteri(t,gl.TEXTURE_MIN_FILTER,filter);gl.texParameteri(t,gl.TEXTURE_MAG_FILTER,filter)
+        gl.texParameteri(t,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(t,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)
+        gl.framebufferTexture2D(gl.FRAMEBUFFER,attachment,t,target,0)
+    }
+    setup(tex,gl.RGBA8,gl.COLOR_ATTACHMENT0)
+    const z=depth?gl.createTexture():null
+    if(z)setup(z,gl.DEPTH_COMPONENT24,gl.DEPTH_ATTACHMENT)
+    if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Unusable render target')
+    return {w,h,fbo,tex,z,dispose(){gl.deleteFramebuffer(fbo);gl.deleteTexture(tex);if(z)gl.deleteTexture(z)}}
+}
 class EdgeFilter{
     constructor(scene){
+        this.e=scene
         const gl=this.gl=scene.gl
         this.program=compile(gl,skyVertex,shader.edges)
         this.u=useUniforms(gl,this.program)
+        // Retain the spatial path on drivers that do not compile the temporal filter.
+        try{
+            this.history=compile(gl,skyVertex,shader.temporal)
+            this.v=useUniforms(gl,this.history)
+        }catch{}
+        this.phase=0;this.targets={}
     }
-    begin(){
-        const gl=this.gl,{width:w,height:h}=canvas
-        const enabled=g.quality>=2||stillFrame||(g.quality===0&&g.power>.445)
-        if(!enabled||w*h>(lowMem?1760000:4148000))return null
-        let b=this.buffer
-        if(!b||b.w!==w||b.h!==h){
-            if(b){
-                gl.deleteTexture(b.tex);gl.deleteRenderbuffer(b.depth);gl.deleteFramebuffer(b.fbo)
+    target(key,w,h,depth){
+        let t=this.targets[key]
+        if(t&&t.w===w&&t.h===h)return t
+        if(t)t.dispose()
+        return this.targets[key]=imageTarget(this.gl,w,h,depth)
+    }
+    begin(f){
+        const e=this.e,W=canvas.width,H=canvas.height
+        const exact=!!e.printing
+        const w=e.renderW=exact?W:Math.min(e.sourceW||W,W)
+        const h=e.renderH=exact?H:Math.min(e.sourceH||H,H)
+        const temporal=this.temporal=!!this.history&&!exact&&!stillFrame&&g.quality<=1&&g.mode!=='portrait'
+        // Keep the walk buffers while standing still. Switching from a static
+        // shot back to mouse look must not allocate three more textures.
+        const key=exact?'print':temporal?'draw':'native'
+        this.buffer=this.target(key,w,h,true)
+        this.field=f
+        const prev=this.prev
+        this.offset=[0,0]
+        if(temporal){
+            const scale=Math.min(W/w,lowMem?1.14:1.28,Math.max(1,Math.sqrt((lowMem?1090000:2140000)/(w*h))))
+            const x=Math.min(W,Math.round(w*scale)),y=Math.min(H,Math.round(h*scale))
+            this.phase=(this.phase+1)%8
+            this.out=this.target(this.phase%2,x,y,false)
+            this.last=this.target(1-this.phase%2,x,y,false)
+            this.valid=!!prev&&this.stored===this.last&&this.mode===g.mode&&
+                this.serial===e.revision&&this.weather===g.weather&&this.film===e.stock&&
+                Math.abs(this.light-e.dusk)<.087&&Math.abs(prev.fov-f.fov)<.078&&
+                dot(prev.forward,f.forward)>.922&&Math.hypot(...sub(f.eye,prev.eye))<2.9
+            if(this.valid){
+                const [a,b]=jitter8[this.phase]
+                this.offset=[a/(16*w),b/(16*h)]
+                const clip=f.clip.slice()
+                for(let i=0;i<16;i+=4){
+                    clip[i]+=this.offset[0]*2*clip[i+3]
+                    clip[i+1]+=this.offset[1]*2*clip[i+3]
+                }
+                this.field={...f,clip}
             }
-            b=this.buffer=colourBuffer(gl,w,h)
-        }
-        return b.fbo
+        }else{this.prev=null;this.stored=null}
+        return this.buffer.fbo
     }
-    apply(){
-        const {gl,u,buffer:b}=this
-        gl.bindFramebuffer(gl.FRAMEBUFFER,null)
-        gl.disable(gl.DEPTH_TEST)
-        gl.useProgram(this.program);gl.bindVertexArray(null)
-        gl.activeTexture(gl.TEXTURE14);gl.bindTexture(gl.TEXTURE_2D,b.tex)
-        gl.uniform1i(u.sceneColor,14);gl.uniform2f(u.texel,1/b.w,1/b.h)
+    accumulate(){
+        const {e,gl,v:u,field:f,buffer:b,out,last}=this
+        gl.bindFramebuffer(gl.FRAMEBUFFER,out.fbo)
+        gl.viewport(0,0,out.w,out.h)
+        gl.useProgram(this.history)
+        e.texture(13,b.tex);e.texture(14,b.z);e.texture(15,last.tex)
+        gl.uniform1i(u.samplesNow,13);gl.uniform1i(u.depthNow,14);gl.uniform1i(u.previous,15)
+        gl.uniform1f(u.nearZ,f.nearClip||.095)
+        gl.uniform2f(u.pitch,1/b.w,1/b.h)
+        gl.uniform2fv(u.shift,this.offset)
+        gl.uniform1i(u.trustHistory,this.valid)
+        if(this.valid){
+            const slope=Math.tan(f.fov*.5)
+            const toWorld=[...times(f.right,slope*f.aspect),0,...times(f.up,slope),0,...f.forward,0,...f.eye,1]
+            gl.uniformMatrix4fv(u.toPrevious,false,mul(this.prev.clip,toWorld))
+        }
         gl.drawArrays(gl.TRIANGLES,0,3)
+        gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,null)
+        gl.blitFramebuffer(0,0,out.w,out.h,0,0,canvas.width,canvas.height,gl.COLOR_BUFFER_BIT,gl.LINEAR)
+        gl.bindFramebuffer(gl.READ_FRAMEBUFFER,null)
+        this.stored=out;this.mode=g.mode;this.serial=e.revision
+        this.weather=g.weather;this.film=e.stock;this.light=e.dusk
+    }
+    apply(f){
+        const {e,gl,u,buffer:b}=this
+        gl.disable(gl.DEPTH_TEST);gl.bindVertexArray(null)
+        if(this.temporal){
+            this.accumulate()
+            this.prev=f
+        }else{
+            gl.bindFramebuffer(gl.FRAMEBUFFER,null)
+            gl.viewport(0,0,canvas.width,canvas.height)
+            gl.useProgram(this.program)
+            e.texture(14,b.tex)
+            gl.uniform1i(u.sceneColor,14);gl.uniform2f(u.texel,1/b.w,1/b.h)
+            gl.drawArrays(gl.TRIANGLES,0,3)
+            if(e.printing){this.targets.print.dispose();delete this.targets.print}
+        }
         gl.enable(gl.DEPTH_TEST)
     }
 }
@@ -2254,14 +2540,14 @@ class Scenery {
         gl.bindFramebuffer(gl.FRAMEBUFFER,null)
     }
     prepare(f,tick,portrait,weather){
-        const vec=[...f.eye,...f.forward,f.fov,f.aspect,weather,this.e.detail,this.e.rain,this.e.mist,this.e.stock,canvas.width,canvas.height,portrait?1:0]
+        const vec=[...f.eye,...f.forward,f.fov,f.aspect,weather,this.e.detail,this.e.rain,this.e.mist,this.e.stock,this.e.renderW,this.e.renderH,portrait?1:0]
         let match=vec.every((x,i)=>Math.abs(x-this.view[i])<(i<3?.0006:i===8?.002:.000028))
         if(!match){
             this.saved=false;this.matches=0;this.view=vec
         }else this.matches++
         this.portrait=portrait
-        this.enabled=portrait||this.matches>=3
-        if(this.enabled)this.allocate(canvas.width,canvas.height)
+        this.enabled=portrait||!this.e.edges.temporal&&this.matches>=2
+        if(this.enabled)this.allocate(this.e.renderW,this.e.renderH)
         return this.enabled&&this.saved&&tick-this.time<(this.e.water?.115:portrait?1.95:.8)
     }
     commit(tick){
@@ -2604,8 +2890,9 @@ void main(){if((spec.x==3.||spec.x==4.)&&texture(garb,vec3(uv,spec.y)).a<.3)disc
         const part=await unpackActor(data,bank.small[id],1)
         if(!this.models[id])this.prepare(part.m,part.bytes,part.mask,part.packed)
     }
-    hasFine(id){return !!this.models[id]&&!this.models[id].preview}
+    hasFine(id){return !!this.models[id]&&(smallGame||!this.models[id].preview)}
     upgrade(id,immediate=false){
+        if(smallGame)return this.want(id,true)
         if(!onlineGame||this.models[id]&&!this.models[id].preview)return Promise.resolve(true)
         if(this.upgrading.has(id))return this.upgrading.get(id)
         const detail=(async()=>{
@@ -2779,7 +3066,7 @@ void main(){if((spec.x==3.||spec.x==4.)&&texture(garb,vec3(uv,spec.y)).a<.3)disc
             if(p.blend)clip(u.b,p.clipB,p.tB)
             gl.uniform1f(u.phase,p.blend||0)
             gl.uniform4f(u.origin,...p.world,p.angle)
-            gl.uniform4f(u.action,p.turn||0,p.blink||0,p.scale||1,0)
+            gl.uniform4f(u.action,p.turn||0,p.blink||0,p.scale||1,p.bend||0)
             gl.uniform3fv(u.variation,p.tint||[1,1,1])
             const coarse=p.d*Math.tan(f.fov*.5)>(depth?1.72:p.player&&e.detail>.73?3.22:2.63)*Math.max(.88,e.detail)
             gl.drawElements(gl.TRIANGLES,coarse?m.reduced:m.solid,gl.UNSIGNED_SHORT,coarse?m.indices*2:0)
@@ -2858,7 +3145,7 @@ class Hair{
             gl.bindVertexArray(m.hairVao)
             gl.uniformMatrix4fv(u.skull,false,skull)
             gl.uniform4f(u.origin,...p.world,p.angle)
-            gl.uniform4f(u.action,p.turn||0,0,p.scale||1,0)
+            gl.uniform4f(u.action,p.turn||0,0,p.scale||1,p.bend||0)
             gl.uniform1f(u.thick,limit(1.61+d*1.28,1.66,4.44))
             gl.uniform1f(u.crownH,m.crownH)
             gl.uniform3fv(u.tone,m.hair==='ponytail01'?[.182,.118,.084]:m.hair==='short01'?[.107,.075,.059]:[.142,.089,.067])
@@ -3000,6 +3287,24 @@ class SoftwareSurface{
                 continue
             }
             let uu=u+duy*d+dux*t,vv=v+dvy*d+dvx*t
+            if(tex.ground&&this.fast&&iz>0&&Math.abs(dqx)*w<iz*.00003){
+                // The ground has constant reciprocal depth along a horizontal scan.
+                // Compute its texture step once per row and interpolate in 4-bit pairs.
+                const delta=dux*tw/iz,step=dvx*th/iz
+                let t0=uu*tw/iz-.5,t1=vv*th/iz-.5
+                for(;i<last;i++,t0+=delta,t1+=step,iz+=dqx){
+                    if(iz<=z[i])continue
+                    const tx=Math.max(0,Math.min(tw-1.01,t0)),ty=Math.max(0,Math.min(th-1.01,t1))
+                    const base=(ty|0)*tw+(tx|0),a=tex[base],b=tex[base+1],c=tex[base+tw],d=tex[base+tw+1]
+                    const x=(tx*16)&15,y=(ty*16)&15
+                    const A=(16-x)*(16-y),B=x*(16-y),C=(16-x)*y,D=x*y
+                    const rb=((a&16711935)*A+(b&16711935)*B+(c&16711935)*C+(d&16711935)*D)>>>8
+                    const g=((a&65280)*A+(b&65280)*B+(c&65280)*C+(d&65280)*D)>>>8
+                    frame[i]=0xff000000|(rb&16711935)|(g&65280)
+                    z[i]=iz
+                }
+                continue
+            }
             if(tex.ground&&this.limited){
                 // Shallow camera angles amplify nearest-neighbour crawl. Interpolate
                 // horizontal ground scans in fixed point without four float colours.
@@ -3057,7 +3362,16 @@ class SoftwareSurface{
             b[i]=i*(1.03-.23*s-.46*n)*k
         }
         let red=r[206],green=gr[221],blue=b[230]
-        for(let i=0;i<frame.length;i++){
+        if(this.fast&&n<=.3&&film===0&&wet===0){
+            for(let i=0;i<frame.length;i++){
+                const p=frame[i],depth=mask[i]
+                let x=r[p&255],y=gr[p>>>8&255],z=b[p>>>16&255]
+                if(depth&&depth<.025){
+                    x+=(red-x)*.16;y+=(green-y)*.16;z+=(blue-z)*.16
+                }
+                frame[i]=0xff000000|(x|0)|(y<<8)|(z<<16)
+            }
+        }else for(let i=0;i<frame.length;i++){
             const p=frame[i],depth=mask[i]
             let x=r[p&255],y=gr[p>>>8&255],z=b[p>>>16&255]
             if(depth&&depth<.0334){
@@ -3187,7 +3501,7 @@ function prepareElevations(scene){
         const start=performance.now()
         do{advance()}while((item||todo.length)&&performance.now()-start<3.2)
         if(item||todo.length)requestAnimationFrame(run)
-        else scene.facadesReady=true
+        else{scene.facadesReady=true;scene.staticFrame=null}
     }
     requestAnimationFrame(run)
 }
@@ -3259,6 +3573,7 @@ class SoftActors{
         this.models[id]=this.prepare(id,parts)
     }
     upgrade(id){
+        if(smallGame)return this.want(id,true)
         if(this.fine[id])return Promise.resolve(true)
         if(this.promises.has(id))return this.promises.get(id)
         const job=this.high(id).catch(e=>{console.warn('精细模型暂时不可用',e.message);return false}).finally(()=>this.promises.delete(id))
@@ -3285,7 +3600,7 @@ class SoftActors{
         while(ids.length>2)delete this.fine[ids.shift()]
         return true
     }
-    hasFine(id){return !!this.fine[id]}
+    hasFine(id){return smallGame?!!this.models[id]:!!this.fine[id]}
     prepare(id,{m,bytes,mask,packed}){
         const ix=new Uint16Array(bytes,m.vertices*16,m.indices)
         const data=new Uint8Array(bytes),words=new Uint16Array(bytes),faces=new Uint16Array(mask)
@@ -3330,14 +3645,14 @@ class SoftActors{
         const w=planes(f.clip)
         this.visible=people.filter(p=>{
             p.world=pos([p.x,p.y,p.z]);p.d=Math.hypot(...sub(f.eye,p.world))
-            if(p.d>38||!visible({center:add(p.world,[0,.97,0]),radius:1.2},w))return false
+            if((!p.player&&this.engine.s.fast&&g.mode==='walk'&&p.d>22)||p.d>38||!visible({center:add(p.world,[0,.97,0]),radius:1.2},w))return false
             if(!this.models[p.id]){
                 this.want(p.id,!!p.player)
                 if(!p.player)return false
                 p.id='jade'
             }
             return true
-        }).sort((a,b)=>a.d-b.d).slice(0,this.engine.limited?2:this.engine.lean?3:6)
+        }).sort((a,b)=>Number(!!b.player)-Number(!!a.player)||a.d-b.d).slice(0,this.engine.s.fast&&g.mode==='walk'?1:this.engine.limited?2:this.engine.lean?3:6)
     }
     sample(m,k,time){
         const [first,n]=m.clips[k],v=frac(time)*n,i=Math.floor(v),s=4*m.stride
@@ -3362,6 +3677,12 @@ class SoftActors{
                     y+=(data[y0+1]+(data[y1+1]-data[y0+1])*h-y)*phase
                     z+=(data[y0+2]+(data[y1+2]-data[y0+2])*h-z)*phase
                 }
+                if(p.bend){
+                    const yy=y/15200
+                    const q=smooth(limit((yy-.088)/.396,0,1)),r=smooth(limit((yy-.48)/.407,0,1)),t=smooth(limit((yy-.88)/.59,0,1))
+                    z+=p.bend*15200*(.204*q-.343*r+.212*t)
+                    y-=p.bend*15200*(.111*q+.27*r+.029*t)
+                }
                 P[i*3]=p.world[0]+(x*cos-z*sin)*scale
                 P[i*3+1]=p.world[1]+y*scale
                 P[i*3+2]=p.world[2]+(x*sin+z*cos)*scale
@@ -3373,7 +3694,7 @@ class SoftActors{
             if(p.d<(this.engine.limited?9:24)&&surface.night<.9){
                 const low=surface.limited&&m.contact
                 const shadow=low?low.points:m.shadow,mesh=low?low.indices:ix
-                const base=p.world[1]+.038
+                const base=p.world[1]+.038-(p.player?hero.altitude*ratio:0)
                 for(let j=0,k=0;j<shadow.length;j+=3,k++){
                     const src=low?3*low.used[k]:j
                     const h=P[src+1]-base
@@ -3528,7 +3849,7 @@ class SoftwareCampus{
     async getGround(){
         try{
             const bit=await imageAsset('groundSoft')
-            this.ground=swTexture(bit);this.ground.ground=true;bit.close?.()
+            this.staticFrame=null;this.ground=swTexture(bit);this.ground.ground=true;bit.close?.()
         }catch{}
     }
     bind(p,c,uv,ix,entities,name){
@@ -3592,12 +3913,14 @@ class SoftwareCampus{
     }
     render(f,time,tick,people){
         const s=this.s
-        this.lean=g.quality===1||g.quality===0&&g.power<.72
-        this.limited=g.quality===1||g.quality===0&&g.power<.48
-        s.begin(f,time);this.actor.filter(f,people)
-        const canHold=this.facadesReady&&!!this.ground&&g.mode==='walk'&&hero.speed<.015&&!keys.size&&!pointers.size&&dragPad===null
+        this.lean=(!stillFrame||lowMem||g.power<.51)&&(g.quality===1||g.quality===0&&g.power<.82)
+        this.limited=(!stillFrame||lowMem||g.power<.416)&&(g.quality===1||g.quality===0&&g.power<.64)
+        s.begin(f,time)
+        const canHold=g.mode==='walk'&&hero.speed<.015&&!keys.size&&!pointers.size&&dragPad===null
         const still=this.staticFrame
-        s.limited=this.limited&&g.mode!=='portrait'&&s.w*s.h<205000
+        s.limited=this.limited&&g.mode!=='portrait'&&s.w*s.h<570000
+        s.fast=s.limited&&!stillFrame&&g.quality<2&&g.power<.5
+        this.actor.filter(f,people)
         if(canHold&&still&&still.w===s.w&&still.h===s.h&&still.lean===this.lean&&still.limited===this.limited&&
             Math.abs(still.time-time)<.0005&&f.clip.every((v,i)=>Math.abs(v-still.clip[i])<.000004)){
             s.frame.set(still.pixels);s.depth.set(still.z)
@@ -3627,11 +3950,11 @@ class SoftwareCampus{
         }
         list.sort((a,b)=>a.depth-b.depth)
         for(const obj of list){
-            if(obj.elev&&obj.depth>(this.lean?74:g.quality>=2?160:100)){
+            if(obj.elev&&obj.depth>(this.limited?45:this.lean?63:g.quality>=2?160:100)){
                 drawElevation(this,obj.elev,f.eye)
                 continue
             }
-            const m=obj.depth<(this.lean?42:72)?obj.near:obj.distant
+            const m=obj.depth<(this.limited?27:this.lean?39:72)?obj.near:obj.distant
             if(!s.transform(m.p,m.uv))continue
             const lines=obj.markings&&this.ground
             for(let i=0,j=0;i<m.q.length;i+=3,j++){
@@ -3655,6 +3978,38 @@ class SoftwareCampus{
         s.present(tick)
         canvas.dataset.ready='true'
     }
+}
+
+// Memory pressure and switching to the background can revoke a context even
+// after a successful boot. Stay in the same session, with the current pose and save.
+let recovering=false
+async function continueOnCPU(){
+    if(recovering||softwareMode||!g.ready)return
+    recovering=true
+    if(frameRequest)cancelAnimationFrame(frameRequest)
+    frameRequest=0;cursorBack();clearControls()
+    clearTimeout(retryTimer);retryTimer=0
+    softwareMode=true
+    document.documentElement.classList.add('compatible')
+    const old=canvas,was=renderer
+    try{
+        const replacement=old.cloneNode(false)
+        for(const k of Object.keys(replacement.dataset))delete replacement.dataset[k]
+        old.replaceWith(replacement);canvas=replacement
+        setupSceneInput()
+        toast('正在切换到兼容模式…')
+        if(!was.gl.isContextLost())was.gl.getExtension('WEBGL_lose_context')?.loseContext()
+        const soft=new SoftwareCampus()
+        renderer=soft
+        await soft.init(()=>{})
+        if(g.mode==='portrait')await soft.actor.want(portrait.model.id,true)
+        if(onlineGame)soft.getGround()
+        g.power=.76;g.quality=0;lastTime=performance.now()
+        calmTime=0;stillFrame=false;fitScreen()
+        if(g.mode!=='home'&&!g.panel)drawFrame()
+        toast('已切换到兼容模式　·　位置和进度已保留')
+    }catch(e){hardwareError(e)}
+    finally{recovering=false;requestLoop()}
 }
 
 // The theme is a local, original instrumental. Motion, shutters and footsteps use filtered noise.
@@ -3684,7 +4039,7 @@ const audio={
         }catch(e){}
     },
     async loadTheme(){
-        if(!onlineGame||this.sourcing||this.player.src||!this.enabled||!this.started&&!g.ready)return
+        if(bank.compact||!onlineGame||this.sourcing||this.player.src||!this.enabled||!this.started&&!g.ready)return
         this.sourcing=true
         try{
             const file=await resource('bgm',4)
@@ -3722,7 +4077,7 @@ const audio={
 
 // Locations are in campus plan coordinates. Height/focal length are individual framing suggestions.
 const spots=[
- {name:'第一道光',site:'校门',time:0,x:309,y:695,z:2.10,target:[323,655,6.5],fov:42,range:20,shot:1,story:'走过这道门，手里的录取通知书，从今天起变成了一张学生证。'},
+ {name:'第一道光',site:'校门',time:0,x:309,y:695,z:2.10,target:[323,655,6.5],fov:51,range:20,shot:1,story:'走过这道门，手里的录取通知书，从今天起变成了一张学生证。'},
  {name:'方寸天空',site:'荟英楼中庭',time:0,x:459,y:533,z:2.43,target:[471,506,10],fov:66,range:11,shot:7,story:'上课铃响起之前，天光刚好爬过连廊，落在教室的门口。'},
  {name:'翻页的风',site:'图书馆',time:0,x:755,y:394,z:2.28,target:[850,387,14],fov:39,range:40,shot:9,story:'窗外的树影被风翻动了一页。那道写了很久的题，突然有了答案。'},
  {name:'绕一圈夏天',site:'田径场上空',time:1,x:364,y:359,z:117,target:[279,254,2],fov:55,range:52,shot:17,story:'一起跑过最后一个弯道的人，已经在终点等你。'},
@@ -3743,14 +4098,14 @@ function viewOf(p,ang,tilt,degrees,aspect=innerWidth/innerHeight,near=.095){
     return f
 }
 const keys=new Set(),stick={x:0,y:0},pressed=(...args)=>args.some(k=>keys.has(k))
-const hero={x:309,y:695,z:2.1,a:0,pitch:0,face:0,az:0,el:0,fov:42,zoom:42,third:false,fly:false,vx:0,vy:0,vz:0,gait:0,run:0,speed:0,walking:0,running:0,offset:2.03}
+const hero={altitude:0,jumpAt:-10,landing:0,crouch:0,aim:false,lean:0,x:309,y:695,z:2.1,a:0,pitch:0,face:0,az:0,el:0,fov:42,zoom:42,third:false,fly:false,vx:0,vy:0,vz:0,gait:0,run:0,speed:0,walking:0,running:0,offset:2.03}
 const paceNames=['散步','慢跑','快跑'],paces=[1.93,5.55,8.35]
-const g={pace:1,follow:false,mode:'home',panel:'',tick:0,goal:0,light:0,sun:.22,quality:0,avatar:'jade',sound:true,power:lowMem?.78:.83,best:0,ready:false,debug:false,clean:false,focus:0,bank:[],photos:[],free:[],arrival:0}
+const g={look:1,mouse:true,pace:1,follow:false,mode:'home',panel:'',tick:0,goal:0,light:0,sun:.22,quality:0,avatar:'jade',sound:true,power:1,best:0,ready:false,debug:false,clean:false,focus:0,bank:[],photos:[],free:[],arrival:0}
 const limPitch=a=>limit(a,-1.41,1.39)
 const idleBlink=(t,key)=>{let f=frac(t/(3.64+key*.33)+key);return f<.049?Math.pow(Math.sin(Math.PI*f/.049),1.27):0}
 function goToSpot(i,first=false){
     const p=spots[i],h=hero
-    g.goal=i;g.mode='walk';g.arrival=g.tick;h.arm=undefined
+    g.goal=i;g.mode='walk';g.arrival=g.tick;h.arm=undefined;resetStance()
     const [a,b]=heading(p,p.target)
     Object.assign(h,{x:p.x,y:p.y,z:p.z,fly:p.z>15,third:false,vx:0,vy:0,vz:0,speed:0,walking:0,running:0,offset:p.z-nav.height(p.x,p.y),face:a})
     h.a=h.az=a+(first?0:[.28,-.39,.38,-.47,.44,-.38][i])
@@ -3786,7 +4141,7 @@ function changeView(){
     let h=hero
     if(h.fly&&!landHere())return
     h.third=!h.third;h.arm=undefined;g.follow=h.third;savePrefs()
-    h.zoom=h.third?58:spots[g.goal].fov
+    h.zoom=h.third?58:Math.max(51,spots[g.goal].fov)
     if(h.third){h.el=-.107;if(h.speed<.1)h.face=h.a}
     else h.el=.072
 }
@@ -3794,22 +4149,48 @@ function changeView(){
 function landHere(){
     const h=hero,pt=nav.nearest(h.x,h.y,170)
     if(!pt){toast('这里无法降落，往校内飞一段再试');return false}
-    Object.assign(h,pt,{fly:false,third:false,vx:0,vy:0,vz:0,z:nav.height(pt.x,pt.y)+1.99,offset:1.99,el:.034})
+    resetStance();Object.assign(h,pt,{fly:false,third:false,vx:0,vy:0,vz:0,z:nav.height(pt.x,pt.y)+1.99,offset:1.99,el:.034})
     h.face=h.a
     return true
 }
 function lift(){
     const h=hero
     if(h.fly){
-        if(landHere()){h.third=g.follow;h.zoom=h.third?58:spots[g.goal].fov;h.el=h.third?-.11:.033;toast('已降落到附近可通行的地面')}
+        if(landHere()){h.third=g.follow;h.zoom=h.third?58:Math.max(51,spots[g.goal].fov);h.el=h.third?-.11:.033;toast('已降落到附近可通行的地面')}
     }else{
-        h.fly=true;h.third=false;h.vz=5;h.walking=h.running=0
+        resetStance();h.fly=true;h.third=false;h.vz=5;h.walking=h.running=0
         h.el=-.26;h.zoom=56;h.z=Math.max(h.z+3,nav.fly(h.x,h.y)+.8)
-        toast(pocket?'航拍中　按住 ＋ 或 － 升降，按住「快」加速':'航拍中　E 上升　Q 下降　Shift 加速')
+        toast(pocket?'航拍中　按住 ＋ 或 － 升降，按住「快」加速':'航拍中　空格上升　Q 下降　Shift 加速')
     }
     audio.click('fly')
 }
+function resetStance(){
+    Object.assign(hero,{baseZ:undefined,vz:0,altitude:0,landing:0,crouch:0,lean:0,jumpAt:-10,aim:false})
+}
+function queueJump(){
+    if(g.mode==='walk'&&!g.panel&&!hero.fly)hero.jumpAt=g.tick
+}
+// Heights and velocities use campus-plan units. Substeps integrate the same
+// ballistic arc at 15 Hz and at 144 Hz, with buffered input just before landing.
+function updateStance(h,dt){
+    const down=pressed('KeyC')&&!h.altitude
+    if(!h.altitude&&g.tick-h.jumpAt<.135){
+        h.vz=5.12;h.jumpAt=-10;h.landing=0
+        audio.click('step')
+    }
+    h.crouch=damp(h.crouch,down?1:0,17,dt)
+    h.landing*=Math.exp(-16*dt)
+    if(h.vz||h.altitude){
+        h.altitude+=h.vz*dt-8.1*dt*dt
+        h.vz-=16.2*dt
+        if(h.altitude<=0){
+            h.altitude=h.vz=0;h.landing=1
+            audio.click('step')
+        }
+    }
+}
 function resetVelocity(){
+    resetStance()
     hero.vx=hero.vy=hero.vz=hero.walking=hero.running=hero.speed=0
 }
 function walk(dt){
@@ -3821,16 +4202,18 @@ function walk(dt){
     h.a+=shortest(h.az-h.a)*(1-Math.exp(-19*dt));h.pitch=damp(h.pitch,h.el,18,dt)
     if(pressed('Equal','NumpadAdd'))h.zoom=Math.max(19,h.zoom-dt*41)
     if(pressed('Minus','NumpadSubtract'))h.zoom=Math.min(79,h.zoom+dt*41)
-    h.fov=damp(h.fov,h.zoom,12,dt)
+    const zoom=h.aim?Math.max(16,h.zoom*.61):h.zoom
+    h.fov=damp(h.fov,zoom,18,dt)
     let u=Number(pressed('KeyD'))-Number(pressed('KeyA'))+stick.x
     let v=Number(pressed('KeyW'))-Number(pressed('KeyS'))-stick.y
-    let t=Number(pressed('KeyE'))-Number(pressed('KeyQ'))
+    let t=Number(pressed('KeyE','Space'))-Number(pressed('KeyQ','KeyC'))
     const norm=Math.max(1,Math.hypot(u,v)),fast=pressed('ShiftLeft','ShiftRight')
     // Speed is in world units per second for both first and third person. A light thumb
     // input always gives a walking pace, even while the selected pace is a run.
-    let pace=fast?9.25:paces[g.pace]
+    if(!h.fly)updateStance(h,dt)
+    let pace=pressed('KeyC')?1.76:h.aim?2.52:fast?9.25:paces[g.pace]
     const target=(h.fly?(fast?72:27.5):pace)/norm
-    const rate=h.fly?5.2:14
+    const rate=h.fly?5.2:h.altitude?7.1:u||v?22:30
     const ca=Math.cos(h.a),sa=Math.sin(h.a)
     let dx=u*ca+v*sa,dy=u*sa-v*ca
     // The middle of the entry composition points straight at the solid planted island.
@@ -3866,24 +4249,27 @@ function walk(dt){
         }
         h.speed=damp(h.speed,dist/dt,18,dt)
         const old=h.running>.5?h.run:h.gait
-        h.gait+=dist/1.517;h.run+=dist/rigOf(g.avatar).clips[2][3]
+        const feet=dist*(h.altitude?.14:1)
+        h.gait+=feet/1.517;h.run+=feet/rigOf(g.avatar).clips[2][3]
         h.walking=damp(h.walking,smooth(limit(h.speed/.91,0,1)),14,dt)
         h.running=damp(h.running,smooth(limit((h.speed-1.95)/1.34,0,1)),10,dt)
-        if(Math.floor((h.running>.5?h.run:h.gait)*2)!==Math.floor(old*2)&&h.speed>.3)audio.click('step')
+        if(!h.altitude&&Math.floor((h.running>.5?h.run:h.gait)*2)!==Math.floor(old*2)&&h.speed>.3)audio.click('step')
         h.offset=damp(h.offset,1.995,limit(h.speed,0,.8)*2,dt)
-        h.z=damp(h.z,nav.height(h.x,h.y)+h.offset,19,dt)
+        const base=nav.height(h.x,h.y)+h.offset
+        h.baseZ=damp(h.baseZ??base,base,23,dt)
+        h.z=h.baseZ+h.altitude-.486*h.crouch-.083*h.landing
     }
 }
 function heroModel(){
     const h=hero,run=h.running>.016
-    return {player:true,id:g.avatar,x:h.x,y:h.y,z:nav.height(h.x,h.y),angle:h.face,clip:0,t:h.gait,
+    return {player:true,id:g.avatar,x:h.x,y:h.y,z:nav.height(h.x,h.y)+h.altitude,bend:Math.max(h.crouch,.45*h.landing,Math.min(.52,h.altitude*.84)),angle:h.face,clip:0,t:h.gait,
         blend:run?h.running:1-h.walking,clipB:run?2:1,tB:run?h.run:g.tick/4.1,turn:limit(shortest(h.a-h.face),-.18,.18)*.64,
         blink:idleBlink(g.tick,.74)*h.walking}
 }
 function walkLens(){
     const h=hero
     if(!h.third){
-        let micro=h.fly?0:Math.sin(h.gait*twopi*2)*.012*h.walking
+        let micro=h.fly||h.altitude||h.aim?0:Math.sin(h.gait*twopi*2)*.012*h.walking
         return viewOf({x:h.x,y:h.y,z:h.z+micro},h.a,h.pitch,h.fov)
     }
     let dir=facing(h.a,h.pitch),z=h.z-.21
@@ -4074,7 +4460,7 @@ async function memoryCard(){
     if(letterCount()!==5)return
     const c=document.createElement('canvas')
     c.width=1800;c.height=2440
-    let b=c.getContext('2d'),art=await loadPicture(picture(onlineGame&&navigator.onLine?'shot20Max':'shot20')).catch(()=>loadPicture(picture('shot20')))
+    let b=c.getContext('2d'),art=await loadPicture(picture(onlineGame&&!smallGame&&navigator.onLine?'shot20Max':'shot20')).catch(()=>loadPicture(picture('shot20')))
     b.fillStyle='#f2ecdf';b.fillRect(0,0,c.width,c.height)
     coverImage(b,art,78,75,1644,890)
     b.fillStyle='#201f22';b.font='114px STXingkai,KaiTi,serif';b.fillText('时间信箱',136,1163)
@@ -4103,7 +4489,10 @@ function storyScreen(field){
 }
 function promptMail(){
     const el=get('readMail'),i=letterInReach()
-    el.hidden=i<0
+    const landmark=i<0&&pocket?nearbySpot():-1
+    el.classList.toggle('place',landmark>=0)
+    el.hidden=i<0&&landmark<0
+    if(landmark>=0){label('readText','查看'+spots[landmark].site);return}
     if(i>=0&&get('toast').innerText===mail[i].cue)get('toast').className=''
     if(i<0)return
     const m=mail[i]
@@ -4504,14 +4893,15 @@ const albumAll=()=>spots.every((m,i)=>g.photos[i])
 const earned=()=>g.photos.filter(Boolean).length
 const frameNo=i=>String(i+1).padStart(2,'0')
 function savePrefs(){
-    try{localStorage.setItem(prefsKey,JSON.stringify({sound:g.sound,avatar:g.avatar,pace:g.pace,follow:g.follow,quality:g.quality,best:g.best,goal:g.goal}))}catch{}
+    try{localStorage.setItem(prefsKey,JSON.stringify({mouse:g.mouse,look:g.look,sound:g.sound,avatar:g.avatar,pace:g.pace,follow:g.follow,quality:g.quality,best:g.best,goal:g.goal}))}catch{}
 }
 function readPrefs(){
     try{
         let p=JSON.parse(localStorage.getItem(prefsKey))
         if(p&&typeof p==='object'){
             g.sound=p.sound!==false;g.avatar=p.avatar==='pack'?'pack':'jade'
-            g.follow=p.follow===true
+            g.follow=p.follow===true;g.mouse=p.mouse!==false
+            if(Number.isInteger(p.look)&&p.look>=0&&p.look<5)g.look=p.look
             if([0,1,2].includes(p.pace))g.pace=p.pace
             if([0,1,2,3].includes(p.quality))g.quality=p.quality
             if(Number.isFinite(p.best)&&p.best>0)g.best=p.best
@@ -4586,7 +4976,7 @@ function getFrame(w,h){
     // Use the display aspect, render twice the sample density, and downsample for antialiased prints.
     const r=renderer,before=r.detail
     try{
-        r.detail=1.95
+        r.detail=1.95;r.printing=true
         let m=softwareMode?1:Math.min(1.6,Math.sqrt((lowMem?2580000:5900000)/(w*h)))
         canvas.width=Math.round(w*m);canvas.height=Math.round(h*m)
         drawFrame(false)
@@ -4597,7 +4987,7 @@ function getFrame(w,h){
         ctx.drawImage(canvas,0,0,w,h)
         return out.toDataURL('image/jpeg',.948)
     }finally{
-        r.detail=before;fitScreen();drawFrame(false)
+        r.printing=false;r.detail=before;fitScreen();drawFrame(false)
     }
 }
 function takePhoto(){
@@ -4683,7 +5073,7 @@ function toast(s){
     clearTimeout(noticeToken);noticeToken=setTimeout(()=>get('toast').className='',2800)
 }
 function setPanel(name,contents,size='',back=null){
-    get("shade").dataset.panel=name;get("toast").className="";g.panel=name;backPanel=back;clearControls()
+    get("shade").dataset.panel=name;get("toast").className="";g.panel=name;backPanel=back;cursorBack();clearControls()
     const el=get('dialog')
     el.className=size
     el.innerHTML='<button class="close round" title="返回" aria-label="返回" data-act="close">'+ic('close')+'</button>'+contents
@@ -4703,18 +5093,18 @@ function goBack(){
 }
 function help(){
     let p=[
-        ['W A S D','前后左右移动'],['拖动 / 方向键','环顾四周'],
+        ['W A S D','前后左右移动'],['鼠标 / 方向键','环顾四周'],['Tab','切换鼠标与准星'],['空格','跳跃'],['C','按住下蹲'],
         ['Shift','按住冲刺或加速'],['R','切换散步、慢跑、快跑'],['滚轮 / ＋ －','调节焦距'],
-        ['空格','拍照'],['G','指向目标或辅助构图'],
-        ['F','起飞或就近降落'],['E / Q','飞行升降'],
+        ['左键 / J','拍照'],['右键','按住放大取景'],['G','指向目标或辅助构图'],
+        ['F','起飞或就近降落'],['空格 / Q','飞行升降'],
         ['V','切换第一、第三人称'],['T','切换日光、夕阳与夜色'],
         ['M','校图或信件目录'],['P','查看相册'],
-        ['E','走近邮筒后读信'],['C','镜头设置'],
+        ['E','查看地标或读信'],['L','镜头设置'],
         ['B / X','天气与胶片'],['Z','人像光圈'],
         ['空格 / R','巡游暂停或重看'],['R','飞行赛重新开始'],
         ['H','隐藏或恢复界面'],['Esc','返回或暂停']
     ]
-    if(pocket)p=[['左侧摇杆','轻推散步，推满跑动'],['快','按住冲刺'],['人像图标','切换第一、第三人称'],['右侧拖动','转动镜头'],['双指缩放','调整焦距'],['快门','保存这张照片'],['校图','快速前往机位'],['构图','辅助对准画面'],['起飞','再点一次降落'],['＋ / －','飞行时升降'],['右上角时段','切换光线'],['光圈图标','天气与滤镜']]
+    if(pocket)p=[['左侧摇杆','轻推散步，推满跑动'],['冲刺','按住加速'],['跳','轻点跳跃'],['蹲','按住下蹲'],['人像图标','切换第一、第三人称'],['右侧拖动','转动镜头'],['双指缩放','调整焦距'],['快门','保存这张照片'],['查看','走近信箱或地标'],['校图','快速前往机位'],['构图','辅助对准画面'],['起飞','再点一次降落'],['＋ / －','飞行时升降'],['右上角时段','切换光线'],['光圈图标','天气与滤镜']]
     let extra='<div class="helpGrid">'+p.map(([k,v])=>'<div><kbd>'+k+'</kbd>'+v+'</div>').join('')+'</div>'
     const origin=g.panel
     setPanel('help',headingUI('FIELD NOTES　/　01','给校园拍一卷照片')+
@@ -4735,8 +5125,12 @@ function pauseGame(){
     if(g.mode==='home')return
     const raceMode=g.mode==='race',peopleMode=g.mode==='portrait'
     const action=(name,label,k)=>btn(name,ic(k)+label)
-    let settings='<div class="line"></div><div class="stat"><span>画面质量</span>'+btn('quality',['自动调节','流畅','清晰','精细'][g.quality])+'</div>'+
+    let settings='<div class="line"></div>'+
+        (streamMessage()?'<div class="stat"><span>资源状态</span>'+(streamProblem?btn('retry',streamMessage()):escText(streamMessage()))+'</div>'+(streamProblem&&!portable?row(btn('quick','打开内置模型版')):''):'')+
+        '<div class="stat"><span>画面质量</span>'+btn('quality',['自动调节','流畅','清晰','精细'][g.quality])+'</div>'+
         '<div class="stat"><span>渲染模式</span>'+btn('compatible',softwareMode?'兼容 · 切回标准':'标准 · 切换兼容')+'</div>'+
+        (pocket?'':'<div class="stat"><span>鼠标转向</span>'+btn('mouse',g.mouse?'FPS · 锁定':'拖动转向')+'</div>')+
+        '<div class="stat"><span>转向灵敏度</span>'+btn('lookRate',lookNames[g.look])+'</div>'+
         '<div class="stat"><span>移动速度</span>'+btn('pace',paceNames[g.pace])+'</div>'+
         '<div class="stat"><span>跟随视角主角</span>'+btn('avatar',g.avatar==='jade'?'青衫 · 马尾':'米白 · 短发')+'</div>'+
         '<div class="stat"><span>帧率显示</span>'+btn('debug',g.debug?'开':'关')+'</div>'
@@ -4907,6 +5301,17 @@ function direction(f,p,a,world,tag,offsetY=0){
     let x=on?point[0]:point?limit(point[0],69,w-69):d>0?w-70:70
     let y=on?point[1]+offsetY:point?limit(point[1],minY,maxY):h*.51
     x=limit(x,68,w-68);y=limit(y,minY,maxY)
+    // Leave the right thumb free. A waypoint behind us should not label
+    // the jump button or hide under the mini-map on short phones.
+    if(pocket){
+        const bottom=h*.95-(h>w?250:191)
+        if(x>w-211||h>w||x<147)y=Math.min(y,Math.max(h*.35,bottom))
+        if(x>w-162&&y<h*.05+148){
+            if(h<423)x=w-186
+            else y=h*.05+151
+        }
+        if(x<147&&y<h*.05+107)x=Math.min(w/2,167)
+    }
     const ctx=pen;ctx.save()
     ctx.translate(x,y)
     ctx.fillStyle='#ffdd91';ctx.shadowBlur=9;ctx.shadowColor='#523416cc'
@@ -4965,17 +5370,23 @@ function ringHUD(f){
 }
 function drawHud(f){
     if(get('hud').hidden)return
-    pen.setTransform(mk.width/innerWidth,0,0,mk.height/innerHeight,0,0);pen.clearRect(0,0,innerWidth,innerHeight)
-    updateMini()
+    // Avoid clearing and compositing a full transparent 2D buffer when no
+    // guides are visible. The centre reticle and mini-map are independent.
+    const task=g.mode==='walk'?judge():null
+    const showMarks=!task||portrait.grid||portrait.film||storyActive()||!task.near||!hero.third&&!task.focus
+    if(mk.hidden===!!showMarks)mk.hidden=!showMarks
+    if(showMarks){pen.setTransform(mk.width/innerWidth,0,0,mk.height/innerHeight,0,0);pen.clearRect(0,0,innerWidth,innerHeight)}
+    updateMini();streamHud()
     overlayLines();promptMail()
     let mode=g.mode
     label('timeName',lights[g.light])
     const behind=g.mode==='walk'&&hero.third
-    get('center').hidden=behind
+    get('center').hidden=behind&&!hero.aim&&!locked()
     const buttons=get('touchKeys')
     if(buttons.dataset.travel!==(hero.fly?'air':'land')){
         buttons.dataset.travel=hero.fly?'air':'land'
         for(const key of ['up','down'])buttons.querySelector('[data-key="'+key+'"]').hidden=!hero.fly
+        for(const key of ['duck','jump'])buttons.querySelector('[data-key="'+key+'"]').hidden=hero.fly
         buttons.querySelector('[data-key="fast"]').innerText=hero.fly?'快':'冲刺'
     }
     if(mode==='race'){
@@ -4995,24 +5406,28 @@ function drawHud(f){
     }else if(storyActive()){
         storyScreen(f)
     }else{
-        const s=spots[g.goal],j=judge()
+        const s=spots[g.goal],j=task
         let stamp=g.goal+'-'+earned()
         if(lastMission!==stamp){
             get('meter').innerHTML='<span>胶卷　'+earned()+' / 6</span>'+spots.map((_,i)=>'<i class="'+(g.photos[i]?'done':i===g.goal?'active':'')+'"></i>').join('')
             lastMission=stamp;textCache.meter=null
         }
         label('goalTitle',s.name+' · '+s.site)
-        const travel=hero.fly?'航拍':s.z>15?'起飞前往':pressed('ShiftLeft','ShiftRight')?'冲刺':hero.speed>.12&&hero.speed<2.2?'散步':paceNames[g.pace]
-        let tip=!j.near?'距机位 '+Math.round(j.d*ratio)+' 米　/　'+travel:hero.third?(pocket?'点「第一人称」取景':'按 V 切回第一人称取景'):!j.focus?'拖动环顾　/　按 G 辅助构图':!j.light?'等一束「'+lights[s.time]+'」　按 T 换光':'构图就绪　/　按空格拍摄'
-        if(pocket)tip=tip.replace('按 G 辅助构图','点「构图」').replace('按 T 换光','轻点右上角时段').replace('按空格拍摄','点按快门')
-        label('guide',tip)
+        const travel=hero.fly?'航拍':s.z>15?'起飞前往':pressed('ShiftLeft','ShiftRight')?'冲刺':hero.altitude?'跃起':hero.crouch>.3?'蹲行':hero.speed>.12&&hero.speed<2.2?'散步':paceNames[g.pace]
+        let tip=!j.near?'距机位 '+Math.round(j.d*ratio)+' 米　/　'+travel:hero.third?(pocket?'点「第一人称」取景':'按 V 切回第一人称取景'):!j.focus?'环顾四周　/　按 G 辅助构图':!j.light?'等一束「'+lights[s.time]+'」　按 T 换光':'构图就绪　/　'+(pocket?'点按快门':locked()?'左键拍照':'J 拍照')
+        if(pocket)tip=tip.replace('按 G 辅助构图','点「构图」').replace('按 T 换光','轻点右上角时段')
         get('hud').classList.toggle('ready',j.hit)
         label('flyTxt',hero.fly?'降落':'起飞');label('viewTxt',hero.third?'第一人称':'第三人称')
         label('assistTxt',j.near?'构图':'指路')
         const elapsed=g.tick-g.arrival
-        let what=hero.fly?'WASD 飞行　·　E/Q 升降　·　Shift 加速':'WASD 移动　·　Shift 冲刺　·　V 切人称　·　R 换速度'
+        let what=hero.fly?'WASD 飞行　·　空格 / Q 升降　·　Shift 加速':
+            !locked()&&g.mouse&&!lockFailed?'点击画面用鼠标转向　·　WASD 移动　·　空格跳跃':
+            'WASD 移动　·　Shift 冲刺　·　空格跳跃　·　C 下蹲'+(locked()?'　·　Tab 鼠标':'')
         if(pocket)what=hero.fly?'左侧控制飞行　·　＋ － 升降':'左手移动　·　右手环顾　·　点人像切视角'
-        label('hint',elapsed<8?what:j.near?'':pocket?'点校图快速抵达':'按 M 打开校图，可快速抵达')
+        const landmark=nearbySpot()
+        if(landmark>=0&&!pocket&&letterInReach()<0)tip+='　/　E 查看'+spots[landmark].site
+        label('guide',tip)
+        label('hint',elapsed<8||!pocket&&!locked()&&g.mouse&&!lockFailed?what:locked()&&j.near?'右键取景　·　左键拍照　·　Tab 释放鼠标':j.near?'':pocket?'点校图快速抵达':'按 M 打开校图，可快速抵达')
         if(!j.near)direction(f,hero,hero.a,[s.x,s.y,s.z],s.site+' '+Math.round(j.d*ratio)+'m')
         else if(!j.focus&&!hero.third)direction(f,hero,hero.a,s.target,'取景方向')
     }
@@ -5070,14 +5485,119 @@ function overlayLines(){
     }
 }
 
-const pointers=new Map(),touchButtons={up:'KeyE',down:'KeyQ',left:'KeyA',right:'KeyD',brake:'KeyS',fast:'ShiftLeft'}
+// Mouse capture is entered by a deliberate click. Always leave the user an
+// on-screen escape route when a browser or embedded viewer denies pointer lock.
+let wasLocked=false,unlockForUI=false,unlockAt=-500,lockPending=false
+let ignoreTrigger=false,lockOnStart=false,heldAim=false,lockFailed=false
+const locked=()=>document.pointerLockElement===canvas
+const lookRates=[.68,1,1.28,1.58,2.04]
+const lookNames=['低','标准','中高','高','很高']
+const walkInput=()=>g.mode==='walk'&&!g.panel&&!document.hidden&&!renderFailed
+function captureLook(){
+    if(!walkInput()||pocket||!g.mouse||locked()||lockPending)return
+    if(!canvas.requestPointerLock)return fallbackLook()
+    unlockForUI=false;lockPending=true
+    try{
+        const result=canvas.requestPointerLock()
+        if(result?.catch)result.catch(fallbackLook)
+    }catch{fallbackLook()}
+}
+function fallbackLook(){
+    lockPending=false
+    if(walkInput()&&!lockFailed&&!locked()){
+        lockFailed=true
+        toast('鼠标未锁定　·　按住左键拖动转头，J 拍照')
+    }
+}
+function cursorBack(){
+    heldAim=hero.aim=false
+    if(!locked())return
+    unlockForUI=true
+    document.exitPointerLock?.()
+}
+function aimCamera(on){
+    heldAim=on;hero.aim=on&&walkInput()
+    get('hud').classList.toggle('aiming',hero.aim)
+}
+function moveSight(dx,dy,rate,snap){
+    const h=hero
+    const scale=rate*lookRates[g.look]*Math.tan(h.fov*rad*.5)/Math.tan(51*rad*.5)
+    if(!Number.isFinite(dx+dy)||Math.abs(dx)+Math.abs(dy)>5600)return
+    if(snap){h.az=h.a;h.el=h.pitch}
+    h.az+=dx*scale
+    h.el=limPitch(h.el-dy*scale)
+    if(snap){h.a=h.az=shortest(h.az);h.pitch=h.el}
+}
+function setupMouse(){
+    document.addEventListener('pointerlockchange',()=>{
+        lockPending=false
+        const active=locked()
+        if(active&&!walkInput()){cursorBack();return}
+        document.documentElement.classList.toggle('captured',active)
+        if(active){
+            wasLocked=true;lockFailed=false;unlockForUI=false
+            pointers.clear()
+        }else{
+            aimCamera(false)
+            if(wasLocked&&walkInput()&&!unlockForUI){unlockAt=performance.now();pauseGame()}
+            wasLocked=false;unlockForUI=false
+        }
+    })
+    document.addEventListener('pointerlockerror',fallbackLook)
+    document.addEventListener('mousemove',e=>{
+        if(!locked()||!walkInput()||!(e.movementX||e.movementY))return
+        moveSight(e.movementX,e.movementY,.00222,true)
+    })
+    document.addEventListener('mousedown',e=>{
+        if(!walkInput())return
+        if(e.button===2&&(locked()||e.target===canvas)){
+            e.preventDefault();aimCamera(true)
+        }else if(e.button===0&&locked()&&!ignoreTrigger){
+            e.preventDefault();perform('shoot')
+        }
+    })
+    document.addEventListener('mouseup',e=>{
+        if(e.button===2)aimCamera(false)
+        if(e.button===0)ignoreTrigger=false
+    })
+}
+function tryEnterLook(action,trusted){
+    if(!trusted||pocket||!g.mouse||!['start','resume','backWalk','visitMail','next','travel','blank','nextEmpty','continueLook'].includes(action))return
+    if(pending)lockOnStart=true
+    else captureLook()
+}
+function nearbySpot(){
+    if(!walkInput()||hero.fly||storyActive())return -1
+    let best=-1,cos=.956
+    const h=hero,dir=facing(h.a,h.pitch)
+    for(let i=0;i<spots.length;i++){
+        const s=spots[i]
+        if(s.z>15||distanceToSite(s)>s.range+14)continue
+        const [a,b]=heading(h,s.target),d=dot(dir,facing(a,b))
+        if(d>cos){best=i;cos=d}
+    }
+    return best
+}
+function useNearby(){
+    if(letterInReach()>=0){interaction();return}
+    const i=nearbySpot()
+    if(i<0){toast(pocket?'再走近一些，面向信箱或校景':'走近信箱，或对准附近的取景点');return}
+    const s=spots[i]
+    setPanel('place',headingUI('CAMPUS　 /　'+frameNo(i)+'　 '+s.name,s.site)+
+        '<p>'+s.story+'</p><div class="line"></div><p class="small">取景建议　'+lights[s.time]+
+        '　·　'+Math.round(distanceToSite(s)*ratio)+' 米到机位</p>'+
+        row(btn('continueLook','继续漫游','gold')+btn('lookHere','对准机位','',i)+btn('map','校图')),'medium')
+}
+
+const pointers=new Map(),touchButtons={up:'KeyE',down:'KeyQ',left:'KeyA',right:'KeyD',brake:'KeyS',fast:'ShiftLeft',jump:'Space',duck:'KeyC'}
 let dragPad=null
-const aliases={KeyM:'map',KeyC:'lens',KeyX:'film',KeyB:'weather',KeyZ:'iris',KeyF:'fly',KeyV:'view',KeyT:'time',KeyG:'assist',Space:'shoot',KeyP:'album',KeyH:'clean'}
+const aliases={KeyM:'map',KeyL:'lens',KeyX:'film',KeyB:'weather',KeyZ:'iris',KeyF:'fly',KeyV:'view',KeyT:'time',KeyG:'assist',KeyJ:'shoot',KeyP:'album',KeyH:'clean'}
 function adjustZoom(delta){
     if(g.mode==='walk')hero.zoom=limit(hero.zoom+delta,19,79)
     else if(g.mode==='portrait')portrait.zoom=limit(portrait.zoom+delta,15,65)
 }
 function setupInputs(){
+    setupMouse()
     document.addEventListener('click',e=>{
         let b=e.target.closest('button[data-act]')
         if(!b)return
@@ -5086,6 +5606,7 @@ function setupInputs(){
         if(!['shoot','sound','fly'].includes(act))audio.click('tap')
         b.blur()
         perform(act,Number(b.dataset.n||0))
+        tryEnterLook(act,e.isTrusted||navigator.userActivation?.isActive)
     })
     get('shade').addEventListener('click',ev=>{if(ev.target===get('shade'))goBack()})
     window.addEventListener('keydown',e=>{
@@ -5100,7 +5621,7 @@ function setupInputs(){
         }
         if(e.code==='Escape'){
             e.preventDefault()
-            if(!e.repeat){if(g.panel)goBack();else if(g.mode!=='home')pauseGame()}
+            if(!e.repeat&&performance.now()-unlockAt>120){if(g.panel)goBack();else if(g.mode!=='home')pauseGame()}
             return
         }
         if(e.code==='Tab'&&g.panel){
@@ -5118,9 +5639,19 @@ function setupInputs(){
         }
         if(!audio.started)audio.unlock()
         keys.add(e.code)
-        if(e.code in aliases||e.code.startsWith('Arrow'))e.preventDefault()
+        if(e.code in aliases||e.code.startsWith('Arrow')||['Space','KeyC','Tab','Enter'].includes(e.code))e.preventDefault()
         if(e.repeat)return
-        if(e.code==='KeyE'&&letterInReach()>=0){interaction();return}
+        if(g.mode==='walk'){
+            if(e.code==='Tab'){
+                if(locked())cursorBack()
+                else captureLook()
+                return
+            }
+            if(e.code==='Space'){queueJump();return}
+            if(e.code==='KeyE'&&!hero.fly){useNearby();return}
+            if(e.code==='Enter'){perform('shoot');return}
+        }
+        if(g.mode==='portrait'&&['Space','Enter'].includes(e.code)){perform('shoot');return}
         if(g.mode==='race'){if(e.code==='KeyR')begin('race');return}
         if(g.mode==='walk'&&e.code==='KeyR'){perform('pace');return}
         if(g.mode==='portrait'&&e.code==='KeyM'||g.mode!=='portrait'&&e.code==='KeyZ')return
@@ -5148,7 +5679,7 @@ function setupInputs(){
     pad.addEventListener('pointermove',move)
     pad.addEventListener('lostpointercapture',()=>{dragPad=null;stick.x=stick.y=0;pad.firstElementChild.style.transform='none'})
     for(let b of document.querySelectorAll('[data-key]')){
-        b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(touchButtons[b.dataset.key])})
+        b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);if(b.dataset.key==='jump')queueJump();keys.add(touchButtons[b.dataset.key])})
         for(let key of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(key,()=>keys.delete(touchButtons[b.dataset.key]))
     }
 }
@@ -5160,13 +5691,18 @@ function setupSceneInput(){
     },{passive:false})
     canvas.addEventListener('dblclick',()=>{if(g.clean)perform('clean')})
     canvas.addEventListener('pointerdown',e=>{
-        if(g.panel)return
-        canvas.setPointerCapture(e.pointerId)
+        if(g.panel||locked())return
+        if(walkInput()&&e.pointerType==='mouse'&&e.button===0&&g.mouse&&!pocket&&!lockFailed){
+            ignoreTrigger=true
+            captureLook()
+            if(lockPending||locked())return
+        }
+        try{canvas.setPointerCapture(e.pointerId)}catch{if(locked())return}
         pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
     })
     canvas.addEventListener('pointermove',e=>{
         const t=pointers.get(e.pointerId)
-        if(!t||g.panel)return
+        if(!t||g.panel||locked())return
         const dx=e.clientX-t.x,dy=e.clientY-t.y
         if(pointers.size===2){
             const other=[...pointers.values()].find(p=>p!==t)
@@ -5176,7 +5712,7 @@ function setupSceneInput(){
             if(g.mode==='portrait'){
                 portrait.want+=dx*a*1.75;portrait.level=limit(portrait.level+dy*a*.72,-.47,.63)
             }else if(g.mode==='walk'){
-                hero.az+=dx*a*hero.fov/42;hero.el=limPitch(hero.el-dy*a*hero.fov/42)
+                moveSight(dx,dy,a*(pocket?1.07:1),true)
             }
         }
         t.x=e.clientX;t.y=e.clientY
@@ -5220,18 +5756,20 @@ function options(){
     '<div class="line"></div>'+param('画面质量','quality',['自动调节','流畅','清晰','精细'][g.quality])+
     param('渲染模式', 'compatible',softwareMode?'兼容 · 切回标准':'标准 · 切换兼容')+
     param('移动速度','pace',paceNames[g.pace])+
+    (pocket?'':param('鼠标转向','mouse',g.mouse?'FPS · 锁定':'拖动转向'))+
+    param('转向灵敏度','lookRate',lookNames[g.look])+
     param('声音','sound',g.sound?'开启':'关闭')+
     param('跟随角色','avatar',g.avatar==='jade'?'青衫 · 马尾':'米白 · 短发')+
     param('帧率显示','debug',g.debug?'开启':'关闭')+
     param('全屏模式','full',document.fullscreenElement?'退出全屏':'进入全屏')+
-    '<div class="line"></div><p class="small">画面卡顿可先选流畅。切换渲染模式会重新打开游戏，已保存的进度会保留。</p>'+
+    '<div class="line"></div><p class="small">'+(smallGame?'内置模型版已包含全部建筑和十名简化角色，仅保留音效。':'画面卡顿可先选流畅。')+'切换渲染模式会重新打开游戏，已保存的进度会保留。</p>'+
     row(btn('close','返回','gold')+btn('help','操作指南')+btn('credits','关于游戏')),'',prev?pauseGame:null)
 }
 function redrawOptions(){if(g.panel==='options')options();else if(g.panel==='pause')pauseGame()}
 
 let renderer=null,lastTime=0,frameRequest=0,spotlight=0,pending=null,loading=false,renderFailed=false
 const covers=[[20,'雨后天光'],[4,'校区晨光'],[1,'初见校门'],[16,'湖畔落日'],[19,'夜色灯火']]
-const clearControls=()=>{keys.clear();stick.x=stick.y=0;pointers.clear();get('stick').firstElementChild.style.transform='none';dragPad=null}
+const clearControls=()=>{ignoreTrigger=false;aimCamera(false);keys.clear();stick.x=stick.y=0;pointers.clear();get('stick').firstElementChild.style.transform='none';dragPad=null}
 function cover(index){
     spotlight=index
     const img=get('plates').children[index]
@@ -5276,6 +5814,26 @@ function showLoad(n){
     get('startText').innerText=n<100&&pending?'正在准备…':earned()?'继续旅程':'进入校园'
     if(n>=100)get('progress').hidden=true
 }
+function quickAddress(start=false){
+    const target=new URL('ready.html',location.href)
+    const params=new URLSearchParams(location.search)
+    if(params.get('v'))target.searchParams.set('v',params.get('v'))
+    if(softwareMode||params.has('lite'))target.searchParams.set('lite','1')
+    if(start)target.searchParams.set('launch','1')
+    return target.href
+}
+async function tryBackup(){
+    if(portable||!onlineGame||!navigator.onLine)return false
+    const address=quickAddress(pending?.[0]==='start')
+    const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),5600)
+    try{
+        const resp=await fetch(address,{method:'HEAD',signal:abort.signal})
+        if(!resp.ok||!resp.headers.get('content-type')?.includes('text/html'))return false
+        get('progress').firstElementChild.textContent='网络不稳定，正在打开内置模型版'
+        location.replace(address)
+        return true
+    }catch{return false}finally{clearTimeout(timer)}
+}
 function hardwareError(e){
     renderFailed=true
     console.error(e)
@@ -5285,7 +5843,7 @@ function hardwareError(e){
     get('progress').hidden=true
     setPanel('error',headingUI(network?'CONNECTION':'WEBGL 2','场景载入中断')+
     '<p>'+tip+'</p><div class="line"></div>'+
-    '<p class="small">'+escText(e.message||'图形上下文丢失')+'</p>'+row((softwareMode?'':btn('soft','兼容模式','gold'))+btn('reload','重新载入',softwareMode?'gold':'')+btn('close','返回')),'',goHome)
+    '<p class="small">'+escText(e.message||'图形上下文丢失')+'</p>'+row((network&&!portable?btn('quick','内置模型版','gold'):softwareMode?'':btn('soft','兼容模式','gold'))+btn('reload','重新载入',softwareMode?'gold':'')+btn('close','返回')),'',goHome)
 }
 async function loadGame(forceSoftware=false,session=null){
     if(loading)return
@@ -5295,11 +5853,16 @@ async function loadGame(forceSoftware=false,session=null){
         if(!onlineGame)planImage.src=picture('plan')
         await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))
         softwareMode=forceSoftware||useSoftware()
+        if(softwareMode){
+            // A saved desktop high preset can make the software fallback unusable.
+            if(g.quality>1)g.quality=0
+            g.power=Math.min(g.power,.76)
+        }
         document.documentElement.classList.toggle('compatible',softwareMode)
         renderer=softwareMode?new SoftwareCampus():new World()
         if(!softwareMode)canvas.addEventListener('webglcontextlost',e=>{
             e.preventDefault()
-            if(e.target===canvas&&g.ready)hardwareError(new Error('图形上下文丢失'))
+            if(e.target===canvas&&g.ready)continueOnCPU()
         })
         await renderer.init(showLoad)
         if(onlineGame)planImage.src=URL.createObjectURL(await resource('planSmall'))
@@ -5331,10 +5894,12 @@ async function loadGame(forceSoftware=false,session=null){
         g.mode='home';g.ready=true;showLoad(100)
         if(onlineGame){
             renderer.actor.want(g.avatar,true)
-            setTimeout(()=>refineCampus(),220)
+            refineCampus()
         }
         compatNotice=softwareMode
-        if(pending){let [action,n]=pending;pending=null;perform(action,n)}
+        if(pending){let [action,n]=pending;pending=null;perform(action,n)
+            if(lockOnStart&&navigator.userActivation?.isActive)captureLook()
+            lockOnStart=false}
     }catch(e){
         // A driver may advertise WebGL 2, then reject shaders or depth targets.
         // Switch on this page so the opening download, pending tap and save survive.
@@ -5348,12 +5913,13 @@ async function loadGame(forceSoftware=false,session=null){
             renderer=null;loading=false;maxLoad=0
             return loadGame(true,saved)
         }
+        if(!g.ready&&onlineGame&&!portable&&!packs.has('starter')&&await tryBackup())return
         hardwareError(e)
     }
 }
 function goHome(){
     savePrefs()
-    g.mode='home';g.clean=false;pending=null
+    g.mode='home';g.clean=false;pending=null;cursorBack();lockOnStart=false
     get('toast').className=''
     get('home').hidden=false
     closePanel()
@@ -5379,6 +5945,7 @@ function fullscreen(){
     else toast('当前浏览器暂不支持全屏')
 }
 function perform(action,n=0){
+    if(recovering)return
     if(renderFailed&&['start','album','race','portraits','letters'].includes(action)){location.reload();return}
     if(!g.ready&&['album','again','start','pickModel','race','portraits','letters'].includes(action)){
         if(renderFailed)return hardwareError(new Error('三维场景没有准备好'))
@@ -5394,13 +5961,19 @@ function perform(action,n=0){
         case 'compatible':changeDevice(softwareMode?'gpu':'lite');break
         case 'soft':changeDevice('lite');break
         case 'letters':openLetters();break
-        case 'interact':interaction();break
+        case 'interact':useNearby();break
+        case 'continueLook':closePanel();break
+        case 'lookHere':g.goal=n;closePanel();perform('assist');break
+        case 'lookRate':g.look=(g.look+1)%lookRates.length;savePrefs();redrawOptions();break
+        case 'mouse':g.mouse=!g.mouse;savePrefs();redrawOptions();break
         case 'visitMail':enterChapter(n);break
         case 'reply':reply(n);break
         case 'memoryCard':memoryCard().catch(()=>toast('明信片导出失败，请稍后重试'));break
         case 'journey':case 'tourRestart':startJourney();break
         case 'tourPause':pauseJourney();break
         case 'tourExit':endJourney();break
+        case 'quick':if(onlineGame&&!portable)location.assign(quickAddress(g.mode==='walk'||pending?.[0]==='start'));break
+        case 'retry':retryCampus();redrawOptions();break
         case 'reload':location.reload();break
         case 'sound':
             g.sound=!g.sound;audio.enabled=g.sound
@@ -5474,21 +6047,61 @@ function perform(action,n=0){
     }
 }
 let stillFrame=false,calmTime=0
-let deferredFit=false,slowRun=0,slowNoted=false
+let deferredFit=false,slowRun=0,slowNoted=false,expensiveCPU=0
+function softwareFloor(){
+    return (lowMem?[.426,.56]:[.306,.397])[g.quality]||.43
+}
+function checkCPU(ms){
+    // Long frames were previously dropped from the average. Catch sustained
+    // CPU overload before the first one-second sampling window elapses.
+    if(!softwareMode||g.quality>=2||stillFrame||g.mode==='portrait'){expensiveCPU=0;return}
+    expensiveCPU=ms>75?expensiveCPU+1:0
+    if(expensiveCPU<3)return
+    expensiveCPU=0
+    const next=Math.max(softwareFloor(),g.power>.52?.46:g.power*.74)
+    if(g.power-next>.023){g.power=next;deferredFit=true}
+}
 let frameHistory=[],statsTime=0,screenW=0,screenH=0,framerate=0
 function fitScreen(){
     if(!renderer)return
     const W=innerWidth,H=innerHeight
     if(W<1||H<1)return
     const q=g.quality
-    if(g.mode!=='walk'||q!==0||softwareMode){stillFrame=false;calmTime=0}
-    const target=stillFrame?(lowMem?920000:1750000):softwareMode?[356000*g.power,Math.min(142000,356000*g.power),572000,815000][q]:(lowMem?[640000*g.power,Math.min(338000,640000*g.power),1120000,1650000]:[1090000*g.power,Math.min(467000,1090000*g.power),2073600,3686400])[q]
-    const max=softwareMode?1.2:lowMem?[1.66,1,2,2.6][q]:[1.5,1,1.55,2][q]
-    const scale=Math.min(max,Math.sqrt(target/(W*H)))
+    if(g.mode!=='walk'||q>1){stillFrame=false;calmTime=0}
+    // The HUD, presentation canvas and internal scene have distinct budgets.
+    // Render stills at display resolution even after an expensive frame or a slow download.
+    const dpr=Math.max(1,devicePixelRatio||1)
+    const pixels=W*H
+    const desktop=!pocket
+    const native=lowMem?[2073600,1450000,2350000,3100000]:[4200000,2350000,4290000,5800000]
+    let budget=native[q],dmax=Math.min(lowMem?2.9:2.2,Math.max(dpr,q===3?1.68:q===2?1.28:1))
+    let scene=budget
+    if(softwareMode){
+        const motion=lowMem?[296000,188000]:[698000,429000]
+        const weak=g.power<.63
+        const still=lowMem?[weak?366000:560000,305000,740000,1050000]:[g.power<.4?541000:weak?807000:1460000,g.power<.48?478000:760000,1440000,2073600]
+        budget=stillFrame||q>=2?still[q]:motion[q]*limit(g.power,softwareFloor(),1.3)
+        dmax=Math.max(dpr,stillFrame?1.5:1.15)
+        scene=budget
+    }else if(q<2&&!stillFrame){
+        // A stable lower bound in *pixels*, including on high-DPI displays.
+        const min=lowMem?[402000,292000]:[806000,622000]
+        const start=lowMem?[725000,493000]:[1460000,885000]
+        scene=Math.max(min[q],start[q]*g.power)
+        budget=Math.min(budget,scene*(lowMem?1.26:g.power<.67?1.38:1.57))
+    }else if(!stillFrame&&q===2)scene=lowMem?1540000:2530000
+    const scale=Math.min(dmax,Math.sqrt(budget/pixels),4096/Math.max(W,H))
+    const out=Math.min(scale,Math.sqrt(scene/pixels))
     const w=Math.max(1,Math.round(W*scale)),h=Math.max(1,Math.round(H*scale))
-    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
-    if(W!==screenW||H!==screenH){screenW=W;screenH=H;mk.width=Math.round(W*Math.min(2,devicePixelRatio));mk.height=Math.round(H*Math.min(2,devicePixelRatio))}
-    renderer.detail=stillFrame?1.04:[limit(.46+g.power*.43,.56,1.14),.60,1,1.5][q]
+    const r=renderer
+    if(canvas.width!==w)canvas.width=w
+    if(canvas.height!==h)canvas.height=h
+    r.sourceW=Math.min(w,Math.max(1,Math.round(W*out)))
+    r.sourceH=Math.min(h,Math.max(1,Math.round(H*out)))
+    canvas.dataset.source=r.sourceW+'×'+r.sourceH
+    canvas.dataset.screen=w+'×'+h
+    if(W!==screenW||H!==screenH){screenW=W;screenH=H;const s=Math.min(dpr,1.67,Math.sqrt(1490000/pixels));mk.width=Math.round(W*s);mk.height=Math.round(H*s)}
+    r.detail=stillFrame?(q===0?1.42:1.01):[g.power>1.69?1.06:g.power<.67?.744:desktop?.865:.79,.71,1.25,1.6][q]
     frameHistory.length=0
 }
 function drawFrame(withHud=true){
@@ -5517,56 +6130,66 @@ function stepGame(dt){
 }
 function requestLoop(){
     if(g.mode==='journey'&&journey.paused)return
-    if(!frameRequest&&!renderFailed&&!g.panel&&g.mode!=='home')frameRequest=requestAnimationFrame(loop)
+    if(!recovering&&!frameRequest&&!renderFailed&&!g.panel&&g.mode!=='home')frameRequest=requestAnimationFrame(loop)
 }
 function loop(t){
     frameRequest=0
-    if(g.panel||g.mode==='home'||renderFailed||document.hidden||(g.mode==='journey'&&journey.paused))return
+    if(recovering||g.panel||g.mode==='home'||renderFailed||document.hidden||(g.mode==='journey'&&journey.paused))return
     const elapsed=(t-lastTime)/1000
     lastTime=t
     const step=limit(elapsed,0,g.mode==='race'?.33:.25)
     const N=Math.max(1,Math.ceil(step*80))
     if(step>0)for(let j=0;j<N&&!g.panel;j++)stepGame(step/N)
     if(g.panel)return
-    const stable=g.mode==='walk'&&g.quality===0&&!softwareMode&&hero.speed<.035&&
+    const stable=g.mode==='walk'&&g.quality<=1&&hero.speed<.035&&!(hero.altitude>0)&&
         Math.abs(hero.az-hero.a)<.00023&&Math.abs(hero.el-hero.pitch)<.00023&&Math.abs(hero.fov-hero.zoom)<.02&&
-        !keys.size&&!pointers.size&&dragPad===null&&g.power>.345&&Math.abs(g.sun-exposures[g.light])<.01
+        !pressed('KeyW','KeyS','KeyA','KeyD','ArrowLeft','ArrowRight','ArrowUp','ArrowDown')&&dragPad===null&&Math.abs(g.sun-exposures[g.light])<.01
     calmTime=stable?calmTime+step:0
-    const settled=stable&&calmTime>1.1
+    const settled=stable&&calmTime>(softwareMode?1.04:.52)
     if(settled!==stillFrame){stillFrame=settled;deferredFit=true}
     if(deferredFit){deferredFit=false;fitScreen()}
-    try{drawFrame()}catch(e){hardwareError(e);return}
-    if(elapsed>0)frameHistory.push(Math.min(elapsed,1))
+    const startCPU=softwareMode?performance.now():0
+    try{drawFrame()}catch(e){
+        if(softwareMode)hardwareError(e)
+        else{console.warn('图形渲染中断，切换兼容模式',e.message);continueOnCPU()}
+        return
+    }
+    if(softwareMode)checkCPU(performance.now()-startCPU)
+    if(elapsed>0&&elapsed<.98)frameHistory.push(elapsed)
     if(t-statsTime>1410&&(frameHistory.length>9||frameHistory.length>=3&&t-statsTime>2450)){
         statsTime=t
         framerate=frameHistory.length/frameHistory.reduce((a,b)=>a+b,0)
         frameHistory.length=0
         // Do not send a driver warning during the first compilation or a map change.
-        if(g.tick>5&&framerate<15&&(g.mode!=='walk'||g.tick-g.arrival>3))slowRun++
+        if(!stillFrame&&g.tick>5&&framerate<15&&(g.mode!=='walk'||g.tick-g.arrival>3))slowRun++
         else slowRun=0
         if(!slowNoted&&slowRun>=2&&(!softwareMode||g.quality>=2)){
             slowNoted=true
-            toast(g.quality>=2?'帧率较低　·　暂停菜单可调至流畅':'建议在暂停菜单切换至兼容模式')
+            toast(g.quality>=2?'帧率较低　·　暂停菜单可调至流畅':'按暂停可切到低配兼容模式')
         }
-        if(g.quality<=1&&!stillFrame){
+        if(g.quality<=1&&!stillFrame&&g.tick-g.arrival>1){
             let prior=g.power
-            if(framerate<33)g.power=Math.max(lowMem?.32:.285,prior*(framerate<21?.62:.80))
-            else if(g.quality===0&&framerate>52)g.power=Math.min(1.33,prior*1.13)
+            if(framerate<29)g.power=Math.max(softwareMode?softwareFloor():.554,prior*(framerate<22?.68:.83))
+            else if(framerate>49||softwareMode&&prior<.7&&framerate>38)g.power=Math.min(softwareMode||g.quality===1?1.3:2.65,prior*1.23)
             if(Math.abs(prior-g.power)>.025)deferredFit=true
         }
-        label('fps',Math.round(framerate)+' FPS　'+canvas.width+'×'+canvas.height)
+        label('fps',Math.round(framerate)+' FPS　'+canvas.dataset.source+(renderer.sourceW===canvas.width?'':' → '+canvas.dataset.screen))
     }
     audio.air(g.mode==='race'?race.speed/41:g.mode==='walk'&&hero.fly?hero.speed/55:0)
     requestLoop()
 }
 function initialize(){
-    readPrefs();readGhost();postLoad();makeMenu();setupInputs();document.addEventListener('fullscreenchange',redrawOptions)
+    readPrefs();readGhost();postLoad();makeMenu();
+    if(smallGame&&new URLSearchParams(location.search).has('launch'))pending=['start',0]
+    setupInputs();document.addEventListener('fullscreenchange',redrawOptions)
     loadGame()
+    if(window.campusMenu)window.campusMenu()
     if(onlineGame&&!portable){
         // Start consuming the preload before WebGL shader compilation, so that a
         // disconnected request can still resume bytes already delivered to JS.
         resource('starter',0).catch(()=>{})
-        window.addEventListener('online',()=>refineCampus())
+        window.addEventListener('online',retryCampus)
+        document.addEventListener('visibilitychange',()=>{if(!document.hidden&&streamProblem&&!refinementPending)retryCampus()})
     }
 }
 if(location.search!=='?bench')initialize()
