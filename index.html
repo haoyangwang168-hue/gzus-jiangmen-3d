@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#161a21">
-<title>广软江门 · 3D 校园模拟器　|　广州软件学院江门校区</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./mark192.png"><link rel="apple-touch-icon" href="./mark192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="description" content="在广州软件学院江门校区寻找六束光。校园自由探索、环校飞行、摄影与五封未拆的来信。个人创作，非校方出品。"><link rel="preload" as="image" href="assets/shot20-f09d0a7c70f5.webp" fetchpriority="high">
+<title>广软江门 · 3D 校园模拟器　|　广州软件学院江门校区</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./mark192.png"><link rel="apple-touch-icon" href="./mark192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="description" content="在广州软件学院江门校区寻找六束光。校园自由探索、环校飞行、摄影与五封未拆的来信。个人创作，非校方出品。"><link rel="preload" as="image" href="assets/shot20-ad36ef25bf76.webp" fetchpriority="high"><link rel="preload" as="fetch" crossorigin href="assets/starter-e7b30b8b08f1.bin" fetchpriority="high">
 <style>:root{color-scheme:dark;--gold:#e3bd80;--sand:#f6deae;--paper:#f4f0e9;--dim:#cecaca;--line:#d4c2ac36;--edge:clamp(18px,4.7vw,104px);--ink:#141315;--serif:"STZhongsong","Source Han Serif SC","Songti SC","SimSun",serif;--mono:"Cascadia Mono","Consolas",monospace;--label:"Microsoft YaHei UI","PingFang SC","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -123,7 +123,7 @@ h1 sup{display:inline-block;vertical-align:top;width:1.6em;text-align:center;whi
 #raceKeys{bottom:5vh;display:flex;gap:12px}
 #raceKeys button{font-size:36px;height:56px;width:66px;touch-action:none}
 #raceKeys button:nth-child(2){font-size:16px;width:118px;font-weight:bold}
-#fps{right:3vw;top:calc(4.8vh + 53px);font:12px var(--mono);font-variant-numeric:tabular-nums;border-radius:4px;padding:4px 6px}
+#fps{left:50%;transform:translateX(-50%);top:calc(1.55vh + env(safe-area-inset-top));font:12px var(--mono);font-variant-numeric:tabular-nums;border-radius:4px;padding:4px 6px}
 #toast{pointer-events:none;position:fixed;z-index:15;left:50%;bottom:21%;transform:translate(-50%,8px);background:#122622ee;color:#fff4d9;font-size:14px;padding:12px 22px;border-radius:24px;opacity:0;transition:opacity .23s,transform .26s;width:max-content;max-width:85vw;text-align:center;box-shadow:0 2px 21px #0c1e243b}
 #toast.show{transform:translate(-50%,0);opacity:1}
 #flash{z-index:13;pointer-events:none;background:#fff;opacity:0}
@@ -732,10 +732,10 @@ h1 sup{display:inline-block;vertical-align:top;width:1.6em;text-align:center;whi
 <div id="toast" role="status"></div><div id="flash"></div>
 <audio id="music" loop preload="none"></audio>
 <noscript>需要启用 JavaScript 和 WebGL 2 才能游玩。</noscript>
-<script>const roles=[{"id":"pack","face":"A","clips":[[0,32,1.01,1.517],[32,32,4.1,0],[64,48,1.4598062196687527,4.63503588179567]],"points":23551,"rows":46,"frames":112,"vertices":24683,"indices":122484,"head":1.5751495208472472,"hair":"short01","height":1.7630807161331177,"length":21742488},{"id":"jade","face":"A","clips":[[0,32,1.01,1.517],[32,32,4.1,0],[64,48,1.4144400869655442,4.669719661210295]],"points":22732,"rows":45,"frames":112,"vertices":23934,"indices":118458,"head":1.5289956738652417,"hair":"ponytail01","height":1.6852002143859863,"length":21263700},{"id":"book","face":"A","clips":[[0,60,5.32,0]],"points":25362,"rows":50,"frames":60,"vertices":27126,"indices":132642,"head":1.5291556357354206,"hair":"ponytail01","height":1.6614457368850708,"length":12987300},{"id":"phone","face":"B","clips":[[0,48,5.32,0]],"points":22437,"rows":44,"frames":48,"vertices":23684,"indices":117252,"head":1.545492132686594,"hair":"bob01","height":1.6804320812225342,"length":9264200},{"id":"talk","face":"B","clips":[[0,48,5.06,0]],"points":20326,"rows":40,"frames":48,"vertices":21431,"indices":109686,"head":1.5829434854428521,"hair":"short02","height":1.7790377140045166,"length":8426588},{"id":"sun","face":"B","clips":[[0,48,4.93,0]],"points":19751,"rows":39,"frames":48,"vertices":20953,"indices":100836,"head":1.5339468152416063,"hair":"ponytail01","height":1.6892307996749878,"length":8204632},{"id":"walk","face":"B","clips":[[0,32,1.01,1.517]],"points":19436,"rows":38,"frames":32,"vertices":20620,"indices":102804,"head":1.579392654329283,"hair":"short04","height":1.7436192035675049,"length":5516264},{"id":"bob","face":"B","clips":[[0,32,1.01,1.517]],"points":21236,"rows":42,"frames":32,"vertices":22483,"indices":110202,"head":1.5288027778564623,"hair":"bob01","height":1.6884506940841675,"length":6085156},{"id":"run","face":"A","clips":[[0,48,1.4598062196687527,4.675045645358019]],"points":22859,"rows":45,"frames":48,"vertices":24176,"indices":124116,"head":1.5894938273292838,"hair":"short02","height":1.7369109392166138,"length":9482408},{"id":"pace","face":"B","clips":[[0,48,1.4144400869655442,4.7169479833181125]],"points":20109,"rows":40,"frames":48,"vertices":21355,"indices":102924,"head":1.5446539405198711,"hair":"ponytail01","height":1.6506633758544922,"length":8411848}],bank={"web":true,"sizes":{"tile0":234911,"tile1":253527,"tile2":230225,"tile3":625118,"tile4":39504,"paths":333601,"seal":261870,"bgm":1554044,"pack":1555091,"packHair":358366,"jade":1499792,"jadeHair":356383,"book":1628365,"bookHair":356304,"phone":817991,"phoneHair":355785,"talk":790820,"talkHair":358518,"sun":766808,"sunHair":356605,"walk":723326,"walkHair":357984,"bob":752969,"bobHair":355796,"run":904623,"runHair":358398,"pace":826502,"paceHair":356532,"clothes":664970,"surface":795744,"visages":936864,"hightextiles":3239794,"highstone":4518266,"icon_bob":7526,"icon_book":8570,"icon_jade":8464,"icon_pace":8060,"icon_pack":8340,"icon_phone":8948,"icon_run":7306,"icon_sun":8086,"icon_talk":4902,"icon_walk":7084,"plan":246940,"shade":249332,"shot1":66718,"shot12":56210,"shot14":56580,"shot16":38180,"shot17":48846,"shot18":39844,"shot19":72264,"shot20":219916,"shot4":108464,"shot5":45926,"shot6":65850,"shot7":44490,"shot8":39160,"shot9":56774},"tiles":{"triangles":"4743136","meshes":"142","pieces":[["tile0",234911],["tile1",253527],["tile2",230225],["tile3",625118],["tile4",39504]]},"parts":{"walkGrid":["paths",0,69975,"application/octet-stream"],"roofGrid":["paths",69975,209813,"application/octet-stream"],"clearanceGrid":["paths",209813,333601,"application/octet-stream"],"tex0":["clothes",0,53612,"image/webp"],"tex1":["clothes",53612,105236,"image/webp"],"tex2":["clothes",105236,112434,"image/webp"],"tex3":["clothes",112434,143536,"image/webp"],"tex4":["clothes",143536,203184,"image/webp"],"tex5":["clothes",203184,304074,"image/webp"],"tex6":["clothes",304074,333730,"image/webp"],"tex7":["clothes",333730,390178,"image/webp"],"tex8":["clothes",390178,434592,"image/webp"],"tex9":["clothes",434592,513560,"image/webp"],"tex10":["clothes",513560,535512,"image/webp"],"tex11":["clothes",535512,567124,"image/webp"],"tex12":["clothes",567124,586582,"image/webp"],"tex13":["clothes",586582,597568,"image/webp"],"tex14":["clothes",597568,631596,"image/webp"],"tex15":["clothes",631596,648416,"image/webp"],"tex16":["clothes",648416,664970,"image/webp"],"fabric0":["surface",0,102094,"image/webp"],"fabric1":["surface",102094,205744,"image/webp"],"fabric2":["surface",205744,311406,"image/webp"],"fabric3":["surface",311406,383866,"image/webp"],"fabric4":["surface",383866,499548,"image/webp"],"fabric5":["surface",499548,600642,"image/webp"],"fabric6":["surface",600642,692538,"image/webp"],"fabric7":["surface",692538,795744,"image/webp"],"faceA":["visages",0,475354,"image/webp"],"faceB":["visages",475354,936864,"image/webp"],"tex0High":["hightextiles",0,426094,"image/webp"],"tex1High":["hightextiles",426094,896752,"image/webp"],"tex2High":["hightextiles",896752,965734,"image/webp"],"tex3High":["hightextiles",965734,1067676,"image/webp"],"tex4High":["hightextiles",1067676,1260310,"image/webp"],"tex5High":["hightextiles",1260310,1627022,"image/webp"],"tex6High":["hightextiles",1627022,1783448,"image/webp"],"tex7High":["hightextiles",1783448,1997380,"image/webp"],"tex8High":["hightextiles",1997380,2161230,"image/webp"],"tex9High":["hightextiles",2161230,2464550,"image/webp"],"tex10High":["hightextiles",2464550,2601708,"image/webp"],"tex11High":["hightextiles",2601708,2775228,"image/webp"],"tex12High":["hightextiles",2775228,2872168,"image/webp"],"tex13High":["hightextiles",2872168,2937264,"image/webp"],"tex14High":["hightextiles",2937264,3086652,"image/webp"],"tex15High":["hightextiles",3086652,3162674,"image/webp"],"tex16High":["hightextiles",3162674,3239794,"image/webp"],"fabric0High":["highstone",0,571838,"image/webp"],"fabric1High":["highstone",571838,1119132,"image/webp"],"fabric2High":["highstone",1119132,1690668,"image/webp"],"fabric3High":["highstone",1690668,2088672,"image/webp"],"fabric4High":["highstone",2088672,2732894,"image/webp"],"fabric5High":["highstone",2732894,3323508,"image/webp"],"fabric6High":["highstone",3323508,3917722,"image/webp"],"fabric7High":["highstone",3917722,4518266,"image/webp"]},"fabric":512,"garb":512,"skin":1024,"tile0":"assets/tile0-d1c198cd69e4.bin","tile1":"assets/tile1-b50122254125.bin","tile2":"assets/tile2-1e3cfce86441.bin","tile3":"assets/tile3-60490fa6458d.bin","tile4":"assets/tile4-99092f486472.bin","paths":"assets/paths-4b51e1d9d2c7.bin","seal":"assets/seal-f0a6b16b7a46.jpg","bgm":"assets/bgm-199820398e38.mp3","pack":"assets/pack-e42026a341b2.bin","packHair":"assets/packHair-5ba2213a8cd9.bin","jade":"assets/jade-742beb50dfc7.bin","jadeHair":"assets/jadeHair-312891c29ca0.bin","book":"assets/book-a4e1c63bfb77.bin","bookHair":"assets/bookHair-16753e4c9896.bin","phone":"assets/phone-7151cc09f7b7.bin","phoneHair":"assets/phoneHair-6f0354df128e.bin","talk":"assets/talk-6303e458fa36.bin","talkHair":"assets/talkHair-1cb724ce9ede.bin","sun":"assets/sun-cea782a7591b.bin","sunHair":"assets/sunHair-79a76168940a.bin","walk":"assets/walk-309d820fb03a.bin","walkHair":"assets/walkHair-8f9ced7a85c7.bin","bob":"assets/bob-b3996b156a13.bin","bobHair":"assets/bobHair-c1af788df2ee.bin","run":"assets/run-c139e67c8d31.bin","runHair":"assets/runHair-2d4a1a339fb1.bin","pace":"assets/pace-0e07cd15ca4f.bin","paceHair":"assets/paceHair-bd9f60bf3c68.bin","clothes":"assets/clothes-df07691e4536.bin","surface":"assets/surface-d601bc64c1bc.bin","visages":"assets/visages-0390a676de3d.bin","hightextiles":"assets/hightextiles-9b9762777578.bin","highstone":"assets/highstone-5e396ca08a43.bin","icon_bob":"assets/icon_bob-9ce076183e4f.webp","icon_book":"assets/icon_book-a98e398cb86b.webp","icon_jade":"assets/icon_jade-62f27c0f798f.webp","icon_pace":"assets/icon_pace-007eb4217d89.webp","icon_pack":"assets/icon_pack-9e38077be6b3.webp","icon_phone":"assets/icon_phone-13ad923f59b3.webp","icon_run":"assets/icon_run-575700bc9ddc.webp","icon_sun":"assets/icon_sun-6b5dd8ebb1c3.webp","icon_talk":"assets/icon_talk-987d02d603fa.webp","icon_walk":"assets/icon_walk-ebe953710522.webp","plan":"assets/plan-0ec38f762340.webp","shade":"assets/shade-b0332a1c8263.webp","shot1":"assets/shot1-bc2568492de7.webp","shot12":"assets/shot12-4688a58fca02.webp","shot14":"assets/shot14-ed453fd87072.webp","shot16":"assets/shot16-619e3085bb99.webp","shot17":"assets/shot17-b6af093e3d71.webp","shot18":"assets/shot18-46a2dec53bcc.webp","shot19":"assets/shot19-ea4a95db460a.webp","shot20":"assets/shot20-f09d0a7c70f5.webp","shot4":"assets/shot4-5aba3f038baf.webp","shot5":"assets/shot5-400be0b1cbc0.webp","shot6":"assets/shot6-a51c8afdd5ec.webp","shot7":"assets/shot7-6e8024b5780b.webp","shot8":"assets/shot8-3348ccea19d5.webp","shot9":"assets/shot9-7855c6b361f3.webp"}</script>
+<script>const roles=[{"id":"pack","face":"A","clips":[[0,32,1.01,1.517],[32,32,4.1,0],[64,48,1.4598062196687527,4.63503588179567]],"points":23551,"rows":46,"frames":112,"vertices":24683,"indices":122484,"head":1.5751495208472472,"hair":"short01","height":1.7630807161331177,"length":21742488},{"id":"jade","face":"A","clips":[[0,32,1.01,1.517],[32,32,4.1,0],[64,48,1.4144400869655442,4.669719661210295]],"points":22732,"rows":45,"frames":112,"vertices":23934,"indices":118458,"head":1.5289956738652417,"hair":"ponytail01","height":1.6852002143859863,"length":21263700},{"id":"book","face":"A","clips":[[0,60,5.32,0]],"points":25362,"rows":50,"frames":60,"vertices":27126,"indices":132642,"head":1.5291556357354206,"hair":"ponytail01","height":1.6614457368850708,"length":12987300},{"id":"phone","face":"B","clips":[[0,48,5.32,0]],"points":22437,"rows":44,"frames":48,"vertices":23684,"indices":117252,"head":1.545492132686594,"hair":"bob01","height":1.6804320812225342,"length":9264200},{"id":"talk","face":"B","clips":[[0,48,5.06,0]],"points":20326,"rows":40,"frames":48,"vertices":21431,"indices":109686,"head":1.5829434854428521,"hair":"short02","height":1.7790377140045166,"length":8426588},{"id":"sun","face":"B","clips":[[0,48,4.93,0]],"points":19751,"rows":39,"frames":48,"vertices":20953,"indices":100836,"head":1.5339468152416063,"hair":"ponytail01","height":1.6892307996749878,"length":8204632},{"id":"walk","face":"B","clips":[[0,32,1.01,1.517]],"points":19436,"rows":38,"frames":32,"vertices":20620,"indices":102804,"head":1.579392654329283,"hair":"short04","height":1.7436192035675049,"length":5516264},{"id":"bob","face":"B","clips":[[0,32,1.01,1.517]],"points":21236,"rows":42,"frames":32,"vertices":22483,"indices":110202,"head":1.5288027778564623,"hair":"bob01","height":1.6884506940841675,"length":6085156},{"id":"run","face":"A","clips":[[0,48,1.4598062196687527,4.675045645358019]],"points":22859,"rows":45,"frames":48,"vertices":24176,"indices":124116,"head":1.5894938273292838,"hair":"short02","height":1.7369109392166138,"length":9482408},{"id":"pace","face":"B","clips":[[0,48,1.4144400869655442,4.7169479833181125]],"points":20109,"rows":40,"frames":48,"vertices":21355,"indices":102924,"head":1.5446539405198711,"hair":"ponytail01","height":1.6506633758544922,"length":8411848}],bank={"web":true,"sizes":{"packPreview":158405,"bookPreview":81658,"phonePreview":82552,"talkPreview":95343,"sunPreview":79818,"walkPreview":104073,"bobPreview":92005,"runPreview":120824,"pacePreview":91969,"starter":833816,"tile0":248387,"tile1":274233,"tile2":205788,"tile3":495600,"paths":333601,"seal":261870,"bgm":1554044,"pack":1555091,"packHair":358366,"jade":1499792,"jadeHair":356383,"book":1628365,"bookHair":356304,"phone":817991,"phoneHair":355785,"talk":790820,"talkHair":358518,"sun":766808,"sunHair":356605,"walk":723326,"walkHair":357984,"bob":752969,"bobHair":355796,"run":904623,"runHair":358398,"pace":826502,"paceHair":356532,"clothes":664970,"surface":795744,"visages":936864,"hightextiles":3239794,"highstone":4518266,"icon_bob":7526,"icon_book":8570,"icon_jade":8464,"icon_pace":8060,"icon_pack":8340,"icon_phone":8948,"icon_run":7306,"icon_sun":8086,"icon_talk":4902,"icon_walk":7084,"plan":246940,"shade":249332,"shot1":66718,"shot12":56210,"shot14":56580,"shot16":38180,"shot17":48846,"shot18":39844,"shot19":72264,"shot20":43524,"shot20Max":237266,"shot4":108464,"shot5":45926,"shot6":65850,"shot7":44490,"shot8":39160,"shot9":56774},"tiles":{"triangles":"3056348","meshes":"137","pieces":[["tile0",248387],["tile1",274233],["tile2",205788],["tile3",495600]]},"parts":{"opening":["starter",0,452721,"application/octet-stream"],"walkGridFirst":["starter",452721,522696,"application/octet-stream"],"roofGridFirst":["starter",522696,532925,"application/octet-stream"],"clearanceGridFirst":["starter",532925,552252,"application/octet-stream"],"sealSmall":["starter",552252,579122,"image/webp"],"shadeSmall":["starter",579122,598978,"image/webp"],"planSmall":["starter",598978,620100,"image/webp"],"fabric0First":["starter",620100,621880,"image/webp"],"fabric1First":["starter",621880,624902,"image/webp"],"fabric2First":["starter",624902,626656,"image/webp"],"fabric3First":["starter",626656,630318,"image/webp"],"fabric4First":["starter",630318,632140,"image/webp"],"fabric5First":["starter",632140,632282,"image/webp"],"fabric6First":["starter",632282,632720,"image/webp"],"fabric7First":["starter",632720,633622,"image/webp"],"tex0First":["starter",633622,634616,"image/webp"],"tex1First":["starter",634616,635638,"image/webp"],"tex2First":["starter",635638,636560,"image/webp"],"tex3First":["starter",636560,638974,"image/webp"],"tex4First":["starter",638974,644382,"image/webp"],"tex5First":["starter",644382,653562,"image/webp"],"tex6First":["starter",653562,656386,"image/webp"],"tex7First":["starter",656386,662202,"image/webp"],"tex8First":["starter",662202,667096,"image/webp"],"tex9First":["starter",667096,675910,"image/webp"],"tex10First":["starter",675910,677344,"image/webp"],"tex11First":["starter",677344,679466,"image/webp"],"tex12First":["starter",679466,681620,"image/webp"],"tex13First":["starter",681620,682546,"image/webp"],"tex14First":["starter",682546,684892,"image/webp"],"tex15First":["starter",684892,686588,"image/webp"],"tex16First":["starter",686588,687938,"image/webp"],"faceAFirst":["starter",687938,691558,"image/webp"],"faceBFirst":["starter",691558,694612,"image/webp"],"jadePreview":["starter",694612,833816,"application/octet-stream"],"walkGrid":["paths",0,69975,"application/octet-stream"],"roofGrid":["paths",69975,209813,"application/octet-stream"],"clearanceGrid":["paths",209813,333601,"application/octet-stream"],"tex0":["clothes",0,53612,"image/webp"],"tex1":["clothes",53612,105236,"image/webp"],"tex2":["clothes",105236,112434,"image/webp"],"tex3":["clothes",112434,143536,"image/webp"],"tex4":["clothes",143536,203184,"image/webp"],"tex5":["clothes",203184,304074,"image/webp"],"tex6":["clothes",304074,333730,"image/webp"],"tex7":["clothes",333730,390178,"image/webp"],"tex8":["clothes",390178,434592,"image/webp"],"tex9":["clothes",434592,513560,"image/webp"],"tex10":["clothes",513560,535512,"image/webp"],"tex11":["clothes",535512,567124,"image/webp"],"tex12":["clothes",567124,586582,"image/webp"],"tex13":["clothes",586582,597568,"image/webp"],"tex14":["clothes",597568,631596,"image/webp"],"tex15":["clothes",631596,648416,"image/webp"],"tex16":["clothes",648416,664970,"image/webp"],"fabric0":["surface",0,102094,"image/webp"],"fabric1":["surface",102094,205744,"image/webp"],"fabric2":["surface",205744,311406,"image/webp"],"fabric3":["surface",311406,383866,"image/webp"],"fabric4":["surface",383866,499548,"image/webp"],"fabric5":["surface",499548,600642,"image/webp"],"fabric6":["surface",600642,692538,"image/webp"],"fabric7":["surface",692538,795744,"image/webp"],"faceA":["visages",0,475354,"image/webp"],"faceB":["visages",475354,936864,"image/webp"],"tex0High":["hightextiles",0,426094,"image/webp"],"tex1High":["hightextiles",426094,896752,"image/webp"],"tex2High":["hightextiles",896752,965734,"image/webp"],"tex3High":["hightextiles",965734,1067676,"image/webp"],"tex4High":["hightextiles",1067676,1260310,"image/webp"],"tex5High":["hightextiles",1260310,1627022,"image/webp"],"tex6High":["hightextiles",1627022,1783448,"image/webp"],"tex7High":["hightextiles",1783448,1997380,"image/webp"],"tex8High":["hightextiles",1997380,2161230,"image/webp"],"tex9High":["hightextiles",2161230,2464550,"image/webp"],"tex10High":["hightextiles",2464550,2601708,"image/webp"],"tex11High":["hightextiles",2601708,2775228,"image/webp"],"tex12High":["hightextiles",2775228,2872168,"image/webp"],"tex13High":["hightextiles",2872168,2937264,"image/webp"],"tex14High":["hightextiles",2937264,3086652,"image/webp"],"tex15High":["hightextiles",3086652,3162674,"image/webp"],"tex16High":["hightextiles",3162674,3239794,"image/webp"],"fabric0High":["highstone",0,571838,"image/webp"],"fabric1High":["highstone",571838,1119132,"image/webp"],"fabric2High":["highstone",1119132,1690668,"image/webp"],"fabric3High":["highstone",1690668,2088672,"image/webp"],"fabric4High":["highstone",2088672,2732894,"image/webp"],"fabric5High":["highstone",2732894,3323508,"image/webp"],"fabric6High":["highstone",3323508,3917722,"image/webp"],"fabric7High":["highstone",3917722,4518266,"image/webp"]},"fabric":512,"garb":512,"skin":1024,"small":{"pack":{"id":"pack","face":"A","clips":[[0,12,1.01,1.517],[12,6,4.1,0],[18,16,1.4598062196687527,4.63503588179567]],"points":3848,"rows":8,"frames":34,"vertices":3848,"indices":23142,"head":1.5751495208472472,"hair":"short01","height":1.7630807161331177,"length":1221964,"preview":true},"jade":{"id":"jade","face":"A","clips":[[0,12,1.01,1.517],[12,6,4.1,0],[18,16,1.4144400869655442,4.669719661210295]],"points":3340,"rows":7,"frames":34,"vertices":3340,"indices":20577,"head":1.5289956738652417,"hair":"ponytail01","height":1.6852002143859863,"length":1069444,"preview":true},"walk":{"id":"walk","face":"B","clips":[[0,12,1.01,1.517]],"points":3187,"rows":7,"frames":12,"vertices":3187,"indices":18426,"head":1.579392654329283,"hair":"short04","height":1.7436192035675049,"length":431908,"preview":true},"bob":{"id":"bob","face":"B","clips":[[0,12,1.01,1.517]],"points":2848,"rows":6,"frames":12,"vertices":2848,"indices":17958,"head":1.5288027778564623,"hair":"bob01","height":1.6884506940841675,"length":376396,"preview":true},"book":{"id":"book","face":"A","clips":[[0,8,5.32,0]],"points":2965,"rows":6,"frames":8,"vertices":2965,"indices":17748,"head":1.5291556357354206,"hair":"ponytail01","height":1.6614457368850708,"length":279544,"preview":true},"phone":{"id":"phone","face":"B","clips":[[0,8,5.32,0]],"points":2933,"rows":6,"frames":8,"vertices":2933,"indices":18474,"head":1.545492132686594,"hair":"bob01","height":1.6804320812225342,"length":280484,"preview":true},"talk":{"id":"talk","face":"B","clips":[[0,8,5.06,0]],"points":3341,"rows":7,"frames":8,"vertices":3341,"indices":19095,"head":1.5829434854428521,"hair":"short02","height":1.7790377140045166,"length":321024,"preview":true},"sun":{"id":"sun","face":"B","clips":[[0,8,4.93,0]],"points":2722,"rows":6,"frames":8,"vertices":2722,"indices":16629,"head":1.5339468152416063,"hair":"ponytail01","height":1.6892307996749878,"length":273420,"preview":true},"run":{"id":"run","face":"A","clips":[[0,12,1.4598062196687527,4.675045645358019]],"points":3634,"rows":8,"frames":12,"vertices":3634,"indices":21294,"head":1.5894938273292838,"hair":"short02","height":1.7369109392166138,"length":493948,"preview":true},"pace":{"id":"pace","face":"B","clips":[[0,12,1.4144400869655442,4.7169479833181125]],"points":2702,"rows":6,"frames":12,"vertices":2702,"indices":16683,"head":1.5446539405198711,"hair":"ponytail01","height":1.6506633758544922,"length":371512,"preview":true}},"packPreview":"assets/packPreview-f4a34006d46d.bin","bookPreview":"assets/bookPreview-28f4a05e49dc.bin","phonePreview":"assets/phonePreview-a94ec077a4d7.bin","talkPreview":"assets/talkPreview-81816dde4dd0.bin","sunPreview":"assets/sunPreview-53e4ec493b31.bin","walkPreview":"assets/walkPreview-b95cf3ee660f.bin","bobPreview":"assets/bobPreview-d2564d87dccf.bin","runPreview":"assets/runPreview-56190643c3d1.bin","pacePreview":"assets/pacePreview-aaa17c627347.bin","starter":"assets/starter-e7b30b8b08f1.bin","tile0":"assets/tile0-fbaed2af0cb1.bin","tile1":"assets/tile1-6ac03e2637ba.bin","tile2":"assets/tile2-e5c56753a4c2.bin","tile3":"assets/tile3-6380a298bd69.bin","paths":"assets/paths-4b51e1d9d2c7.bin","seal":"assets/seal-f0a6b16b7a46.jpg","bgm":"assets/bgm-199820398e38.mp3","pack":"assets/pack-e42026a341b2.bin","packHair":"assets/packHair-5ba2213a8cd9.bin","jade":"assets/jade-742beb50dfc7.bin","jadeHair":"assets/jadeHair-312891c29ca0.bin","book":"assets/book-a4e1c63bfb77.bin","bookHair":"assets/bookHair-16753e4c9896.bin","phone":"assets/phone-7151cc09f7b7.bin","phoneHair":"assets/phoneHair-6f0354df128e.bin","talk":"assets/talk-6303e458fa36.bin","talkHair":"assets/talkHair-1cb724ce9ede.bin","sun":"assets/sun-cea782a7591b.bin","sunHair":"assets/sunHair-79a76168940a.bin","walk":"assets/walk-309d820fb03a.bin","walkHair":"assets/walkHair-8f9ced7a85c7.bin","bob":"assets/bob-b3996b156a13.bin","bobHair":"assets/bobHair-c1af788df2ee.bin","run":"assets/run-c139e67c8d31.bin","runHair":"assets/runHair-2d4a1a339fb1.bin","pace":"assets/pace-0e07cd15ca4f.bin","paceHair":"assets/paceHair-bd9f60bf3c68.bin","clothes":"assets/clothes-df07691e4536.bin","surface":"assets/surface-d601bc64c1bc.bin","visages":"assets/visages-0390a676de3d.bin","hightextiles":"assets/hightextiles-9b9762777578.bin","highstone":"assets/highstone-5e396ca08a43.bin","icon_bob":"assets/icon_bob-9ce076183e4f.webp","icon_book":"assets/icon_book-a98e398cb86b.webp","icon_jade":"assets/icon_jade-62f27c0f798f.webp","icon_pace":"assets/icon_pace-007eb4217d89.webp","icon_pack":"assets/icon_pack-9e38077be6b3.webp","icon_phone":"assets/icon_phone-13ad923f59b3.webp","icon_run":"assets/icon_run-575700bc9ddc.webp","icon_sun":"assets/icon_sun-6b5dd8ebb1c3.webp","icon_talk":"assets/icon_talk-987d02d603fa.webp","icon_walk":"assets/icon_walk-ebe953710522.webp","plan":"assets/plan-0ec38f762340.webp","shade":"assets/shade-b0332a1c8263.webp","shot1":"assets/shot1-bc2568492de7.webp","shot12":"assets/shot12-4688a58fca02.webp","shot14":"assets/shot14-ed453fd87072.webp","shot16":"assets/shot16-619e3085bb99.webp","shot17":"assets/shot17-b6af093e3d71.webp","shot18":"assets/shot18-46a2dec53bcc.webp","shot19":"assets/shot19-ea4a95db460a.webp","shot20":"assets/shot20-ad36ef25bf76.webp","shot20Max":"assets/shot20Max-cb37d04a7b60.webp","shot4":"assets/shot4-5aba3f038baf.webp","shot5":"assets/shot5-400be0b1cbc0.webp","shot6":"assets/shot6-a51c8afdd5ec.webp","shot7":"assets/shot7-6e8024b5780b.webp","shot8":"assets/shot8-3348ccea19d5.webp","shot9":"assets/shot9-7855c6b361f3.webp"}</script>
 <script>
 'use strict';
-const shader={"background":"#version 300 es\nprecision highp float;\nprecision highp sampler2DShadow;\nin vec2 xy;\nuniform vec3 eye,axisZ,axisX,axisY;\nuniform mat4 actorVP;\nuniform bool peopleOn;\nuniform sampler2D sight,zTex;\nuniform sampler2DShadow personMap;\nuniform float night,focus,aperture,nearClip;\nuniform vec2 dim;\nout vec4 pixel;\nvoid main(){\n    vec2 uv=xy*.5+.5;\n    float z=texture(zTex,uv).r;\n    float t=nearClip/(1.-z*(1.-nearClip/2400.));\n    gl_FragDepth=z;\n    vec3 col=textureLod(sight,uv,0.).rgb;\n    if(focus>.01){\n        float r=clamp(abs(1.-focus/t)*aperture,0.,26.);\n        if(r>.7){\n            float l=max(0.,log2(max(r*.58,1.)));\n            vec2 off=r*.807/dim;\n            vec3 sum=textureLod(sight,uv,l).rgb;\n            float w=1.;\n            for(int i=0;i<8;i++){\n                float a=float(i)*.785398+.135;\n                vec2 d=vec2(cos(a),sin(a))*off;\n                vec3 c=textureLod(sight,uv+d,l).rgb;\n                float k=1.+pow(max(c.r,max(c.g,c.b)),5.)*2.6;\n                sum+=c*k;w+=k;\n            }\n            col=mix(col,sum/w,smoothstep(.7,1.65,r));\n        }\n        col=mix(col,vec3(.195,.243,.241),.063);\n    }\n    if(peopleOn&&t<18.){\n        vec3 p=eye+(axisZ+axisX*xy.x+axisY*xy.y)*t;\n        vec3 q=(actorVP*vec4(p,1.)).xyz*.5+.5;\n        if(max(abs(q.x-.5),abs(q.y-.5))<.496){\n            q.z-=.00043;\n            vec3 e=vec3(.00059,.00044,0.);\n            float shade=texture(personMap,q)+texture(personMap,q+e)+texture(personMap,q-e)+texture(personMap,q+vec3(-e.y,e.x,0.))+texture(personMap,q+vec3(e.y,-e.x,0.));\n            col*=mix(vec3(.58,.649,.746),vec3(1.),min(1.,shade*.2+night*.42));\n        }\n    }\n    pixel=vec4(col,1.);\n}\n","campus":"in vec3 world;\nin vec2 uv;\nflat in vec4 colour;\nuniform sampler2D emblem, occlusion, mirror, leaves;\nuniform bool reflectOn, upside;\nuniform int stage;\nvoid main(){\n    if(upside&&world.y<.13)discard;\n    vec3 N=normalize(cross(dFdx(world),dFdy(world)));\n    vec3 ray=world-eye;\n    float d=length(ray);\n    vec3 V=-ray/d;\n    int k=int(round(colour.a*255.));\n    vec3 a=colour.rgb;\n    if(stage==1){\n        vec2 p=world.xz*.0165;\n        vec2 q=mat2(.98,-.21,.21,.98)*p;\n        vec2 grid=vec2(q.x*.72,q.y*1.85);\n        vec2 ed=abs(fract(grid)-.5);\n        float cut=smoothstep(.464,.497,max(ed.x,ed.y));\n        float crop=hash(floor(grid));\n        vec3 land=mix(vec3(.25,.389,.238),vec3(.545,.62,.327),crop);\n        land=mix(land,vec3(.391,.536,.558),step(.93,crop));\n        land=mix(land,vec3(.237,.323,.216),cut);\n        a=land*(.66+.7*fbm(p*.41)+.27*(noise(p*4.)-.5));\n        pixel=vec4(grade(haze(a*(1.-.65*dusk),-V,d)),1.);return;\n    }\n    if(k==16){\n        vec4 leaf=texture(leaves,uv);\n        if(leaf.a<.29)discard;\n        vec3 norm=normalize(vec3((uv-.5).x,.75,(uv-.5).y)+N*.37);\n        float shadow=lighting(world,norm);\n        vec3 tint=a*(.62+leaf.g*.8)*(vec3(.62,.68,.73)+shadow*keyColor()*.65);\n        tint+=.046*vec3(.99,.88,.23)*shadow;tint=mix(tint,vec3(.29,.305,.21)*(.35+.65*shadow),.164);\n        pixel=vec4(grade(haze(tint*(1.-.657*dusk),-V,d)),1.);return;\n    }\n    if(k==17){\n        a*=.78+.39*fbm(.024*world.xz)+.28*noise(world.xz*.53);\n        a=mix(a,baseSky(.18),.247);\n        pixel=vec4(grade(haze(a*(1.-.66*dusk),-V,d)),1.);return;\n    }\n    vec3 n=N;\n    if(k==6)a=texture(emblem,uv).rgb;\n    float ao=1.;\n    if(world.y<2.)ao=mix(.48+.52*texture(occlusion,(world.xz/.834+vec2(553.,482.))/vec2(1152.,816.)).r,1.,smoothstep(.14,2.,world.y));\n    vec2 plane=abs(N.y)>.61?world.xz:(abs(N.x)>.59?world.zy:world.xy);\n    vec3 tangent=abs(N.y)>.61?vec3(1,0,0):(abs(N.x)>.59?vec3(0,0,1):vec3(1,0,0));\n    vec3 side=abs(N.y)>.61?vec3(0,0,1):vec3(0,1,0);\n    float rough=.66;\n    if(k==8||k==10||k==11||k==5||k==13||k==14||k==0){\n        float layer=k==10?0.:(k==8?1.:(k==5||k==14?3.:(k==13?4.:2.)));\n        vec2 p=plane/(k==10?4.1:k==11?2.31:k==13?2.85:2.64);\n        vec3 v=texture(fabrics,vec3(p,layer)).rgb;\n        vec3 u=texture(fabrics,vec3(-p.yx*.33,layer)).rgb;\n        rough=v.b;\n        a*=1.+(v.g-.5)*(k==10?.77:.28)+(u.g-.5)*.166;\n        if(d<38.){\n            float dx=textureOffset(fabrics,vec3(p,layer),ivec2(1,0)).r-v.r;\n            float dy=textureOffset(fabrics,vec3(p,layer),ivec2(0,1)).r-v.r;\n            n=normalize(N-(dx*tangent+dy*side)*(k==10?.53:.24)*(1.-smoothstep(17.,38.,d)));\n        }\n        if(k==8&&N.y>.84){\n            vec2 s=plane*vec2(.69,1.38);s.x+=mod(floor(s.y),2.)*.5;\n            vec2 line=min(fract(s),1.-fract(s));\n            float dist=min(line.x,line.y*.5);\n            float g=1.-smoothstep(.001,.006+max(fwidth(plane.x),fwidth(plane.y))*.45,dist);\n            a*=1.-(.21*g+.073*hash(floor(s)))*(1.-smoothstep(9.,57.,d));\n        }\n        if(k==11)a*=.94+.09*noise(plane*.37);\n    }\n    if(k==12||(a.g>a.r*1.19&&a.g>a.b*1.43&&N.y>.86&&world.y<1.2&&k!=4)){\n        float detail=texture(fabrics,vec3(plane*.77,4)).g;\n        a*=.69+.33*noise(plane*.16)+.18*noise(plane*.91)+(detail-.5)*.77;\n        float tuft=fbm(plane*.28+11.9);\n        vec3 leaf=mix(vec3(.183,.271,.120),vec3(.452,.493,.239),tuft);\n        a=mix(a*vec3(.91,.862,.902),leaf,.54);\n        a*=.88+.22*noise(plane*3.7)+.64*(detail-.5);\n        if(d<28.){\n            float ticks=noise(plane*vec2(100.,47.))-.5;\n            float strands=noise(plane*vec2(41.,93.))-.5;\n            a*=1.+(.48*strands+.37*ticks)*(1.-smoothstep(9.,26.,d));\n            n=normalize(n+vec3(ticks*.39,0.,strands*.47));\n        }\n    }\n    if(k==3){\n        float bits=noise(plane*4.2);\n        a=mix(a,vec3(.137,.289,.14),.16)*(.84+bits*.29);\n    }\n    float lit=lighting(world,N);\n    float nl=max(0.,dot(n,sun));\n    float up=n.y*.5+.5;\n    vec3 ambient=mix(vec3(.355,.368,.387),vec3(.638,.727,.833),up);\n    vec3 dir=keyColor()*(.71*nl*lit);\n    vec3 c=a*(ambient*ao+dir);\n    vec3 night=a*(vec3(.238,.326,.522)*(.78+.32*up)*ao+vec3(.17,.135,.111)*lit*nl);\n    c=mix(c,night,dusk);\n    float fres=pow(1.-clamp(dot(n,V),0.,1.),4.);\n    if(k==1||k==2||k==9){\n        vec3 ref=reflect(-V,n);\n        float broken=noise(plane*.45);\n        vec3 env=mix(vec3(.137,.217,.207),baseSky(ref.y),smoothstep(-.08,.255,ref.y+.091*broken));\n        env+=.64*pow(max(0.,dot(ref,skySun())),122.)*keyColor();\n        c=mix(c*.87,env*(.74+.21*lit),(.28+.56*fres)*(.93+.16*broken));\n        if(k==2)c=mix(c,vec3(1.15,.811,.477)*(.9+broken*.15),dusk*.94);\n    }else if(k==4){\n        vec2 q=world.xz*vec2(1.4,3.8);\n        vec2 ripple=vec2(noise(q+vec2(.5*tick,0.)),noise(q*2.07-vec2(.1,.92)*tick))-.5;\n        vec3 ref=reflect(-V,normalize(N+vec3(ripple.x,.0,ripple.y)*.084));\n        vec3 env=baseSky(max(ref.y,.12));\n        if(reflectOn){\n            vec2 p=gl_FragCoord.xy/screen;\n            env=texture(mirror,clamp(vec2(p.x,1.-p.y)+ripple*vec2(.015,.042),.004,.996)).rgb;\n        }\n        c=mix(vec3(.048,.235,.252)*(1.-.66*dusk),env,.43+.44*fres);\n        c+=keyColor()*(1.-dusk)*min(1.8,2.6*pow(max(0.,dot(ref,skySun())),780.));\n    }else if(k==3){\n        c+=vec3(.159,.156,.047)*max(0.,-dot(sun,N))*(1.-dusk)*lit;\n    }else if(k==5||k==14){\n        c+=pow(max(0.,dot(n,normalize(sun+V))),34.)*keyColor()*lit*(1.-dusk)*.65+.114*fres;\n    }else if(k==7){\n        c=mix(c,vec3(1.34,1.,.707),.2+.8*dusk);\n    }else if(k==8||k==10||k==13){\n        c+=keyColor()*pow(max(0.,dot(normalize(V+sun),n)),17.)*lit*.123*(1.23-rough)*(1.-dusk);\n        float nightArea=max(0.,cos(world.x*.222)*cos(world.z*.284));\n        c+=vec3(.146,.093,.031)*dusk*pow(nightArea,4.);\n    }\n    if(rainfall>.0&&N.y>.55&&(k==8||k==10||k==13||k==0)){\n        vec2 q=world.xz*.42;\n        float wet=smoothstep(.17,.78,noise(q*.62)+.24*noise(q*4.23)-.08);\n        vec2 rip=vec2(noise(q*5.1+.264*tick),noise(q*9.77-.418*tick))-.5;\n        vec3 reflected=baseSky(abs(V.y));\n        if(reflectOn){\n            vec2 p=gl_FragCoord.xy/screen;\n            reflected=texture(mirror,clamp(vec2(p.x,1.-p.y)+rip*vec2(.006,.022),.004,.996)).rgb;\n        }\n        c=mix(c*.81,reflected,.045+(.16+.32*fres)*wet);\n    }\n    pixel=vec4(grade(haze(c,-V,d)),1.);\n}\n","foliage":"in vec3 world;\nin vec2 uv;\nflat in vec4 colour;\nuniform sampler2D leaves;\nvoid main(){\n    vec3 N=normalize(cross(dFdx(world),dFdy(world)));\n    vec3 ray=world-eye;\n    float d=length(ray);\n    vec3 a=colour.rgb;\n    int k=int(round(colour.a*255.));\n    if(k==16){\n        vec4 leaf=texture(leaves,uv);\n        if(leaf.a<.29)discard;\n        vec3 norm=normalize(vec3(uv.x-.5,.75,uv.y-.5)+N*.37);\n        float shadow=1.;\n        if(d<31.)shadow=lighting(world,norm);\n        else{\n           vec3 main=(lightVP*vec4(world+norm*.11,1.)).xyz*.5+.5;\n           shadow=edge(main)<.50?texture(depthMap,main-vec3(0.,0.,.00014)):.87;\n        }\n        a=a*(.62+leaf.g*.8)*(vec3(.62,.68,.73)+shadow*keyColor()*.65);\n        a+=.055*vec3(.99,.88,.23)*shadow;\n    }else{\n        a*=.52+.36*max(0.,dot(N,sun))+.135*N.y;\n    }\n    pixel=vec4(grade(haze(a*(1.-.657*dusk),ray/d,d)),1.);\n}\n","hair":"in vec3 world,along;\nin float warmth;\nuniform vec3 tone;\nvoid main(){\n    vec3 V=normalize(eye-world);\n    vec3 N=normalize(along);\n    float val=lighting(world,V);\n    vec3 H=normalize(sun+V);\n    float l=abs(dot(N,H)+.148);\n    float sheen=exp(-l*l*23.);\n    float back=pow(max(0.,dot(-V,sun)),3.);\n    vec3 c=tone*(.72+.48*val+.62*back)*warmth+val*keyColor()*(.094*sheen+.068*back);\n    pixel=vec4(grade(c*(1.-.51*dusk)),1.);\n}\n","hairVert":"#version 300 es\nprecision highp float;\nlayout(location=0)in vec4 data;\nlayout(location=1)in vec4 strand;\nuniform mat4 vp;\nuniform vec4 origin,action;\nuniform vec3 eye;\nuniform mat4 skull;\nuniform float crownH,tick,thick;\nout vec3 world,along;\nout float warmth;\nmat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}\nvoid main(){\n    float t=float((gl_VertexID/2)%8)/7.;\n    vec3 p=data.xyz/78000.+vec3(0.,crownH,0.);\n    p.x+=t*t*.00068*sin(strand.w*.07+tick*3.);\n    vec3 center=(skull*vec4(p,1.)).xyz;\n    mat2 turn=rot(action.x);\n    center.xz=turn*(center.xz-vec2(0.,.034))+vec2(0.,.034);\n    mat2 direction=rot(origin.w+3.14159265);\n    center.xz=direction*center.xz;\n    center=origin.xyz+center*action.z;\n    along=normalize(mat3(skull)*strand.xyz);\n    along.xz=direction*turn*along.xz;\n    float width=data.w*1.e-7;\n    vec3 axis=normalize(cross(eye-center,along));\n    world=center+axis*width*thick;\n    warmth=clamp((abs(strand.w)/32767.+.47)*(.94+.15*t),.55,1.52);\n    gl_Position=vp*vec4(world,1.);\n}\n","lighting":"#version 300 es\nprecision highp float;\nprecision highp sampler2DShadow;\nprecision highp sampler2DArray;\nuniform mat4 lightVP,closeVP,actorVP;\nuniform sampler2DShadow depthMap,nearMap,personMap;\nuniform sampler2DArray fabrics;\nuniform vec3 eye,sun;\nuniform float dusk,amber,tick,texel;\nuniform float rainfall,mist;\nuniform int stock;\nuniform bool nearOn,peopleOn;\nuniform vec2 screen;\nout vec4 pixel;\n\nfloat hash(vec2 x){\n    vec3 p=fract(x.xyx*vec3(.1031,.103,.0973));\n    p+=dot(p,p.yzx+33.33);\n    return fract((p.x+p.y)*p.z);\n}\nfloat noise(vec2 p){\n    vec2 i=floor(p),u=fract(p);u=u*u*(3.-2.*u);\n    return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+1.),u.x),u.y);\n}\nfloat fbm(vec2 p){\n    mat2 m=mat2(1.52,-1.234,1.234,1.52);\n    float a=.52*noise(p);p=m*p;a+=.26*noise(p);p=m*p;\n    a+=.14*noise(p);p=m*p;return a+.08*noise(p);\n}\nfloat pcf(highp sampler2DShadow sm,vec3 uvw,float d){\n    vec2 z=vec2(.92,.44)*d;\n    return (texture(sm,uvw)*1.4+texture(sm,uvw+vec3(z,0.))+texture(sm,uvw-vec3(z,0.))+\n    texture(sm,uvw+vec3(z.y,-z.x,0.))+texture(sm,uvw+vec3(-z.y,z.x,0.)))/5.4;\n}\nfloat edge(vec3 p){\n    vec2 a=abs(p.xy-.5);return max(a.x,a.y);\n}\nfloat lighting(vec3 w,vec3 n){\n    float slope=1.-max(0.,dot(n,sun));\n    vec3 local=(closeVP*vec4(w+n*.026,1.)).xyz*.5+.5;\n    float light=1.;\n    if(!nearOn||edge(local)>.425){\n        vec3 main=(lightVP*vec4(w+n*.118,1.)).xyz*.5+.5;\n        main.z-=.000058+.000079*slope;\n        if(edge(main)<.5)light=pcf(depthMap,main,texel);\n    }\n    if(nearOn&&edge(local)<.49){\n        local.z-=.000021+.000037*slope;\n        light=mix(pcf(nearMap,local,1./2048.),light,smoothstep(.425,.49,edge(local)));\n    }\n    if(peopleOn){\n        vec3 p=(actorVP*vec4(w+n*.008,1.)).xyz*.5+.5;\n        p.z-=.00026+.00092*slope;\n        if(edge(p)<.49)light=min(light,mix(pcf(personMap,p,1./2048.),1.,smoothstep(.44,.49,edge(p))));\n    }\n    return light;\n}\nvec3 baseSky(float h){\n    vec3 horizon=mix(vec3(.94,.93,.855),vec3(1.,.701,.45),amber);\n    vec3 upper=mix(vec3(.22,.51,.753),vec3(.334,.487,.65),amber);\n    horizon=mix(horizon,vec3(.415,.458,.641),dusk);\n    upper=mix(upper,vec3(.031,.084,.214),dusk);\n    vec3 c=mix(horizon,upper,1.-exp(-3.05*max(0.,h)));\n    return mix(c,mix(vec3(.72,.73,.762),vec3(.297,.338,.42),smoothstep(.0,.58,h))*(1.-dusk*.59),rainfall*.84);\n}\nvec3 skySun(){return normalize(vec3(sun.x,mix(.62,.114,amber),sun.z));}\nvec3 keyColor(){return mix(mix(vec3(1.02,.899,.708),vec3(1.17,.691,.347),amber),vec3(.45,.47,.54),rainfall);}\nvec3 haze(vec3 c, vec3 dir, float d){\n    float g=pow(max(0.,dot(dir,skySun())),12.);\n    vec3 air=baseSky(.128)+.16*keyColor()*g;\n    float a=1.-exp(-max(0.,d-8.)*(.00069+.00054*amber+.00013*dusk));\n    c=mix(c,air,a*.84)+vec3(1.,.715,.43)*g*(.063+.155*amber)*(1.-dusk)*(1.-rainfall);\n    if(mist>.0){\n        float fog=1.-exp(-max(.0,d-4.)*mix(.009,.0052,rainfall)*mist);\n        vec3 f=mix(vec3(.849,.854,.887),vec3(.872,.73,.533),amber*(1.-rainfall));\n        c=mix(c,mix(f,vec3(.22,.267,.382),dusk),.87*fog);\n    }\n    return c;\n}\nvec3 grade(vec3 c){\n    float vign=dot(gl_FragCoord.xy/screen-.5,gl_FragCoord.xy/screen-.5);\n    c=mix(c,vec3(dot(c,vec3(.253,.638,.109))),.048);\n    c=(c-.36)*1.076+.36+vec3(.003,.011,.018);\n    c-=max(vec3(0),c-.828)*.36;\n    float grain=.012;\n    if(stock==1){\n        c=c*vec3(1.032,.96,.913)+vec3(.031,.011,.024);\n        c=mix(c,vec3(dot(c,vec3(.31,.53,.16))),.13);\n        c+=vec3(.016,.014,.037)*(1.-c);grain=.039;\n    }else if(stock==2){\n        float lum=dot(c,vec3(.31,.60,.09));\n        c=vec3(.012+(lum-.04)*1.118)*vec3(1.,.989,.966);grain=.042;\n    }else if(stock==3){\n        float key=smoothstep(.12,.9,dot(c,vec3(.32,.55,.13)));\n        c=mix(c*vec3(.86,.94,1.05)+vec3(.01,.012,.044),c*vec3(1.087,.96,.848),key);\n        c=(c-.34)*1.086+.34;grain=.025;\n    }\n    return clamp(c*(1.-vign*.249)+grain*(hash(gl_FragCoord.xy)-.5),.01,1.);\n}\n","person":"in float fabricEdge;\nin vec3 world,nor;\nin vec4 dye;\nflat in vec2 spec;\nin vec2 uv;\nuniform sampler2DArray skin,garb;\nuniform vec3 variation,undertone;\nuniform sampler2D complexion;\nin vec4 portraitUV;\nvoid main(){\n    vec3 ray=world-eye;\n    vec3 V=normalize(-ray);\n    float distanceEye=length(ray);\n    vec3 N=normalize(nor);\n    if(dot(N,V)<0.)N=-N;\n    vec3 H=normalize(sun+V);\n    float s=lighting(world,N);\n    int m=int(spec.x);\n    vec3 a=dye.rgb;\n    float fres=pow(1.-clamp(dot(V,N),0.,1.),3.);\n    float opacity=1.;\n    float gloss=.037,power=26.;\n    float ao=dye.a;\n    vec3 shine=vec3(0.);\n    vec4 sampleColor=vec4(1.);\n    if(m>=2&&m<=6)sampleColor=texture(garb,vec3(uv,spec.y));\n    if(m==1){\n        vec3 skinColor=texture(skin,vec3(uv,spec.y)).rgb;\n        vec3 face=texture(complexion,portraitUV.xy).rgb;\n        float facial=portraitUV.z*.92;\n        a=mix(skinColor*vec3(.978,.946,.953)*undertone,face*vec3(1.066,1.027,1.038),facial);\n        float pores=texture(fabrics,vec3(uv*18.,2)).r-.5;\n        float fine=texture(fabrics,vec3(uv.yx*43.,2)).r-.5;\n        a*=1.+pores*.099+fine*.043;\n        float lum=dot(a,vec3(.28,.58,.14));\n        if(distanceEye<3.0){\n            vec3 dx=dFdx(world),dy=dFdy(world);\n            float v=pores*.000050+fine*.00004+lum*.00031;\n            vec3 tx=cross(dy,N),ty=cross(N,dx);\n            float det=dot(dx,tx);\n            N=normalize(N-(dFdx(v)*tx+dFdy(v)*ty)*sign(det)/max(abs(det),.00000002));\n            H=normalize(sun+V);\n        }\n        gloss=.051+pores*.038+portraitUV.w*.05;power=39.+portraitUV.w*28.;\n        ao=.58+.42*ao;\n        shine+=vec3(.083,.027,.018)*(1.-max(0.,dot(N,sun)))*s*max(0.,dot(-V,sun));\n    } else if(m==2){\n        vec2 center=uv.y<.5?vec2(.705,.299):vec2(.287,.71);\n        vec2 iris=(uv-center)/.132;\n        float r=length(iris);\n        float white=smoothstep(.811,1.05,r);\n        vec3 sclera=mix(vec3(.62,.58,.569),sampleColor.rgb,.52)*vec3(1.045,1.068,1.10);\n        vec3 brown=mix(vec3(.057,.037,.030),vec3(.256,.153,.094),smoothstep(.28,.44,r)*(1.-smoothstep(.76,.99,r)));\n        brown*=.53+.32*smoothstep(-.76,.39,iris.y)+.34*sampleColor.r;\n        a=mix(brown,sclera,white);\n        ao=.79+.21*ao;\n        power=156.;gloss=.42;\n        vec3 ref=reflect(-V,N);\n        vec2 glint=iris-vec2(-.245,-.248)-vec2(dot(V,vec3(.1,.01,.12)),V.y*.26);\n        float spark=1.-smoothstep(.057,.165,length(glint));\n        spark+=.65*(1.-smoothstep(.03,.084,length(glint-vec2(.235,.014))));\n        shine+=vec3(.86,.937,1.)*(.074*smoothstep(.0,.432,ref.y)+.74*spark+.062*(1.-smoothstep(.13,.32,length(glint))));\n        shine+=.83*pow(max(0.,dot(ref,normalize(vec3(-.4,.72,-.53)))),124.);\n    }else if(m==3||m==4){\n        float alpha=sampleColor.a;\n        if(alpha<(m==3?.028:.285))discard;\n        a=sampleColor.rgb*(m==3?vec3(.45,.37,.35):(spec.y==4.||spec.y==7.?vec3(.431,.371,.333):vec3(.723,.65,.601)));\n        if(m==3){a=vec3(.157,.088,.064);opacity=clamp(alpha*(spec.y==1.?.22:.46),0.,.94);}\n        if(m==4){\n            vec3 axis=normalize(cross(N,vec3(.71,.05,.47)));\n            float fiber=pow(max(0.,1.-abs(dot(axis,H))),11.);\n            gloss=.038;power=13.;\n            shine+=vec3(.19,.153,.121)*s*(.45*fres+.32*fiber);\n        }\n    }else if(m>=5&&m<=8){\n        vec2 p=uv*(m==6?10.:13.);\n        if(m==8&&uv.x+uv.y<.001)p=world.xy*6.;\n        vec3 weave=texture(fabrics,vec3(p,m==6?6.:m==8?7.:5.)).rgb;\n        if(m==5){a=sampleColor.rgb*(spec.y==8.||spec.y==9.?1.06:1.);}\n        else if(m==6){\n            float seam=dot(sampleColor.rgb,vec3(.271,.63,.099));\n            a*=clamp(seam*2.63,.49,1.66);\n        }\n        if(m==7){\n            a*=variation;\n            float cuff=1.-smoothstep(.014,.016,fabricEdge);\n            float seam=1.-smoothstep(0.,.0017,abs(fabricEdge-.016));\n            a*=1.-cuff*.136-.29*seam;\n            float stitches=smoothstep(.8,1.,sin(uv.x*4791.+uv.y*921.));\n            a+=.10*stitches*(1.-smoothstep(.0001,.00076,abs(fabricEdge-.013)));\n            float thread=sin(p.x*309.)*sin(p.y*346.);\n            a*=1.+thread*(.069+cuff*.08)*(1.-smoothstep(1.25,3.5,distanceEye));\n            vec3 wrinkle=texture(fabrics,vec3(uv*2.37,5.)).rgb;\n            a*=.834+.332*wrinkle.g;\n            // Weft-sized normal variation and longer compression folds tied to the garment.\n            if(portraitUV.w>.98&&distanceEye<7.2){\n                vec3 cut=portraitUV.xyz*2.-vec3(1.,1.,0.);\n                float fx=abs(cut.x);\n                float pull=smoothstep(.051,.177,fx);\n                float belt=1.-smoothstep(.927,1.209,cut.z);\n                float crease=sin(117.*cut.z-34.*fx+2.3*sin(24.*cut.x+9.*cut.y)+3.*sin(9.*cut.z));\n                float diagonal=sin(82.*fx-27.*cut.z+1.5*cos(35.*cut.y+5.*cut.z));\n                float f=(.45*pull+.68*belt+.15)*(.67*crease+.29*diagonal);\n                float rib=mix(0.,sin(fabricEdge*2187.),cuff);\n                float threadScale=1.-smoothstep(.0017,.0036,length(fwidth(world)));\n                float h=.0039*f+.00016*rib+.00041*weave.r+threadScale*.000065*thread;\n                vec3 dx=dFdx(world),dy=dFdy(world),tx=cross(dy,N),ty=cross(N,dx);\n                float det=dot(dx,tx);\n                N=normalize(N-(dFdx(h)*tx+dFdy(h)*ty)*sign(det)/max(.00000002,abs(det)));\n                float depression=max(0.,-f);\n                a*=(1.-.25*depression-.085*seam+.022*rib)*(.971+.055*noise(uv*56.));\n                a+=vec3(.012,.014,.015)*max(0.,f);\n            }\n        }\n        a*=.732+.536*weave.g;\n        gloss=.009+.021*(1.-weave.b);power=14.;\n        shine+=vec3(.084,.09,.115)*fres;\n    }else if(m==9){\n        gloss=.47;power=83.;shine+=fres*.12;\n    }else if(m==11){\n        gloss=.59;power=112.;opacity=.047+.155*fres;shine+=vec3(.31,.47,.58)*smoothstep(0.,.52,reflect(-V,N).y);\n    }\n    float nl=dot(sun,N);\n    vec3 fill=mix(vec3(.423,.411,.403),vec3(.774,.838,.931),N.y*.5+.5);\n    float bounce=max(0.,dot(V,N));\n    fill+=vec3(.09,.089,.093)*(.32+.68*bounce)*(1.-.7*s);\n    vec3 c=a*(fill*ao+keyColor()*s*.536*max(0.,nl));\n    if(m==1){\n        float soft=smoothstep(-.52,.55,nl)-smoothstep(.0,1.,nl);\n        c+=a*vec3(.146,.061,.043)*soft*s;\n        c+=a*vec3(.164,.145,.118)*(1.-s)*(.66+.34*bounce);\n        c+=a*vec3(.079,.067,.051)*(1.-max(nl,0.));\n        c+=vec3(.09,.061,.04)*fres*(.58+max(0.,-nl));\n        c+=vec3(.043,.014,.007)*(.99-ao);\n    }\n    c+=keyColor()*gloss*pow(max(0.,dot(N,H)),power)*s+shine;\n    c=mix(c,a*vec3(.466,.492,.63)*ao+shine*.68+vec3(.18,.102,.03)*max(0.,-nl)*a,dusk);\n    pixel=vec4(grade(haze(c,-V,distanceEye)),opacity);\n}\n","pose":"#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp isampler2D;\nuniform mat4 vp;\nuniform isampler2D poses;\nuniform int stride;\nuniform vec4 a,b,origin,action;\nuniform float phase,headH;\nlayout(location=0)in float vid;\nlayout(location=1)in vec2 tex;\nlayout(location=2)in vec2 mode;\nlayout(location=3)in vec4 tint;\nlayout(location=4)in float neck;\nlayout(location=5)in float lid;\nlayout(location=6)in float edgeDist;\nlayout(location=7)in vec4 features;\nout vec4 portraitUV;\nout float fabricEdge;\nout vec3 world,nor;\nout vec4 dye;\nflat out vec2 spec;\nout vec2 uv;\nvec3 decode(int v){\n    vec2 f=vec2(v&255,(v>>8)&255)/127.5-1.;\n    vec3 n=vec3(f,1.-abs(f.x)-abs(f.y));\n    if(n.z<0.)n.xy=(1.-abs(n.yx))*sign(n.xy);\n    return normalize(n);\n}\nivec4 frame(int j){\n    int index=int(vid)+j*stride;\n    return texelFetch(poses,ivec2(index&1023,index>>10),0);\n}\nvec3 sampleAt(vec4 info,out vec3 n){\n    int offset=int(info.x),count=int(info.y),i=int(info.z);\n    float t=info.w;\n    ivec4 m=frame(offset+(i+count-1)%count);\n    ivec4 p=frame(offset+i);\n    ivec4 q=frame(offset+(i+1)%count);\n    ivec4 r=frame(offset+(i+2)%count);\n    n=mix(decode(p.w),decode(q.w),t);\n    vec3 A=vec3(m.xyz),B=vec3(p.xyz),C=vec3(q.xyz),D=vec3(r.xyz);\n    return (B+.5*t*(C-A+t*(2.*A-5.*B+4.*C-D+t*(3.*(B-C)+D-A))))/15200.;\n}\nmat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}\nvoid main(){\n    vec3 N;\n    vec3 p=sampleAt(a,N);\n    if(phase>.0001){\n        vec3 M;\n        vec3 q=sampleAt(b,M);\n        p=mix(p,q,phase);\n        N=mix(N,M,phase);\n    }\n    p.y-=.00965*lid*action.y;p.z+=.0014*max(0.,lid)*action.y;\n    mat2 turn=rot(action.x*neck);\n    // Follow the animated neck instead of orbiting around the player's feet.\n    p.xz=turn*(p.xz-vec2(0.,.034))+vec2(0.,.034);N.xz=turn*N.xz;\n    float angle=origin.w+3.14159265;\n    p.xz=rot(angle)*p.xz;N.xz=rot(angle)*N.xz;\n    world=origin.xyz+p*action.z;\n    nor=N;\n    portraitUV=features;\n    fabricEdge=edgeDist/716800.;uv=tex;spec=mode;dye=tint;\n    gl_Position=vp*vec4(world,1.);\n}\n","sky":"in vec2 xy;\nuniform vec3 forwardRay,xRay,yRay;\nvoid main(){\n    vec3 v=normalize(forwardRay+xy.x*xRay+xy.y*yRay);\n    float h=max(v.y,0.);\n    vec3 c=baseSky(h);\n    vec3 sunPos=skySun();\n    float g=max(dot(v,sunPos),0.);\n    vec2 sky=v.xz/(h+.042);\n    if(v.y>.003){\n        vec2 p=sky*1.61+vec2(.009,-.003)*tick;\n        float cloud=fbm(p+vec2(fbm(p*.56),.01));\n        float detail=fbm(p*4.81+vec2(.008*tick,0));\n        float density=smoothstep(.473,.768,cloud*.84+detail*.16);\n        vec3 shade=mix(vec3(.95,.952,.946),vec3(1.,.758,.582),amber);\n        shade=mix(shade,vec3(.30,.369,.54),dusk);\n        c=mix(c,shade+vec3(.112)*detail-(cloud-.54)*.54,density*.76*smoothstep(.004,.16,h));\n        c+=.45*dusk*smoothstep(.18,.6,h)*step(.9979,hash(floor(sky*195.)))*smoothstep(.42,.49,hash(floor(sky*195.)+.62));\n    }\n    c+=(keyColor()*(.32*pow(g,13.)+.62*pow(g,223.)+.65*pow(g,1460.))+1.48*smoothstep(.99978,.9999,g))*(1.-dusk);\n    if(mist>.0)c=mix(c,baseSky(h)*(.91+.235*fbm(sky*.9+vec2(.008*tick,0.))),mix(.45,.84,rainfall));\n    pixel=vec4(grade(c),1.);\n}\n"};
+const shader={"background":"#version 300 es\nprecision highp float;\nprecision highp sampler2DShadow;\nin vec2 xy;\nuniform vec3 eye,axisZ,axisX,axisY;\nuniform mat4 actorVP;\nuniform bool peopleOn;\nuniform sampler2D sight,zTex;\nuniform sampler2DShadow personMap;\nuniform float night,focus,aperture,nearClip;\nuniform vec2 dim;\nout vec4 pixel;\nvoid main(){\n    vec2 uv=xy*.5+.5;\n    float z=texture(zTex,uv).r;\n    float t=nearClip/(1.-z*(1.-nearClip/2400.));\n    gl_FragDepth=z;\n    vec3 col=textureLod(sight,uv,0.).rgb;\n    if(focus>.01){\n        float r=clamp(abs(1.-focus/t)*aperture,0.,26.);\n        if(r>.7){\n            float l=max(0.,log2(max(r*.58,1.)));\n            vec2 off=r*.807/dim;\n            vec3 sum=textureLod(sight,uv,l).rgb;\n            float w=1.;\n            for(int i=0;i<8;i++){\n                float a=float(i)*.785398+.135;\n                vec2 d=vec2(cos(a),sin(a))*off;\n                vec3 c=textureLod(sight,uv+d,l).rgb;\n                float k=1.+pow(max(c.r,max(c.g,c.b)),5.)*2.6;\n                sum+=c*k;w+=k;\n            }\n            col=mix(col,sum/w,smoothstep(.7,1.65,r));\n        }\n        col=mix(col,vec3(.195,.243,.241),.063);\n    }\n    if(peopleOn&&t<18.){\n        vec3 p=eye+(axisZ+axisX*xy.x+axisY*xy.y)*t;\n        vec3 q=(actorVP*vec4(p,1.)).xyz*.5+.5;\n        if(max(abs(q.x-.5),abs(q.y-.5))<.496){\n            q.z-=.00043;\n            vec3 e=vec3(.00059,.00044,0.);\n            float shade=texture(personMap,q)+texture(personMap,q+e)+texture(personMap,q-e)+texture(personMap,q+vec3(-e.y,e.x,0.))+texture(personMap,q+vec3(e.y,-e.x,0.));\n            col*=mix(vec3(.58,.649,.746),vec3(1.),min(1.,shade*.2+night*.42));\n        }\n    }\n    pixel=vec4(col,1.);\n}\n","campus":"in vec3 world;\nin vec2 uv;\nflat in vec4 colour;\nuniform sampler2D emblem, occlusion, mirror, leaves;\nuniform bool reflectOn, upside;\nuniform int stage;\nvoid main(){\n    if(upside&&world.y<.13)discard;\n    vec3 N=normalize(cross(dFdx(world),dFdy(world)));\n    vec3 ray=world-eye;\n    float d=length(ray);\n    vec3 V=-ray/d;\n    int k=int(round(colour.a*255.));\n    vec3 a=colour.rgb;\n    if(stage==1){\n        vec2 p=world.xz*.0165;\n        vec2 q=mat2(.98,-.21,.21,.98)*p;\n        vec2 grid=vec2(q.x*.72,q.y*1.85);\n        vec2 ed=abs(fract(grid)-.5);\n        float cut=smoothstep(.464,.497,max(ed.x,ed.y));\n        float crop=hash(floor(grid));\n        vec3 land=mix(vec3(.25,.389,.238),vec3(.545,.62,.327),crop);\n        land=mix(land,vec3(.391,.536,.558),step(.93,crop));\n        land=mix(land,vec3(.237,.323,.216),cut);\n        a=land*(.66+.7*fbm(p*.41)+.27*(noise(p*4.)-.5));\n        pixel=vec4(grade(haze(a*(1.-.65*dusk),-V,d)),1.);return;\n    }\n    if(k==17){\n        a*=.78+.39*fbm(.024*world.xz)+.28*noise(world.xz*.53);\n        a=mix(a,baseSky(.18),.247);\n        pixel=vec4(grade(haze(a*(1.-.66*dusk),-V,d)),1.);return;\n    }\n    vec3 n=N;\n    if(k==6)a=texture(emblem,uv).rgb;\n    if(k==20)a=perforated(world,a);\n    float ao=1.;\n    if(world.y<2.)ao=mix(.48+.52*texture(occlusion,(world.xz/.834+vec2(553.,482.))/vec2(1152.,816.)).r,1.,smoothstep(.14,2.,world.y));\n    vec2 plane=abs(N.y)>.61?world.xz:(abs(N.x)>.59?world.zy:world.xy);\n    vec3 tangent=abs(N.y)>.61?vec3(1,0,0):(abs(N.x)>.59?vec3(0,0,1):vec3(1,0,0));\n    vec3 side=abs(N.y)>.61?vec3(0,0,1):vec3(0,1,0);\n    float rough=.66;\n    if(k==8||k==10||k==11||k==5||k==13||k==14||k==0){\n        float layer=k==10?0.:(k==8?1.:(k==5||k==14?3.:(k==13?4.:2.)));\n        vec2 p=plane/(k==10?4.1:k==11?2.31:k==13?2.85:2.64);\n        vec3 v=texture(fabrics,vec3(p,layer)).rgb;\n        vec3 u=texture(fabrics,vec3(-p.yx*.33,layer)).rgb;\n        rough=v.b;\n        a*=1.+(v.g-.5)*(k==10?.77:.28)+(u.g-.5)*.166;\n        if(d<38.){\n            float dx=textureOffset(fabrics,vec3(p,layer),ivec2(1,0)).r-v.r;\n            float dy=textureOffset(fabrics,vec3(p,layer),ivec2(0,1)).r-v.r;\n            n=normalize(N-(dx*tangent+dy*side)*(k==10?.53:.24)*(1.-smoothstep(17.,38.,d)));\n        }\n        if(k==8&&N.y>.84){\n            vec2 s=plane*vec2(.69,1.38);s.x+=mod(floor(s.y),2.)*.5;\n            vec2 line=min(fract(s),1.-fract(s));\n            float dist=min(line.x,line.y*.5);\n            float g=1.-smoothstep(.001,.006+max(fwidth(plane.x),fwidth(plane.y))*.45,dist);\n            a*=1.-(.21*g+.073*hash(floor(s)))*(1.-smoothstep(9.,57.,d));\n        }\n        if(k==11)a*=.94+.09*noise(plane*.37);\n    }\n    if(k==12||(a.g>a.r*1.19&&a.g>a.b*1.43&&N.y>.86&&world.y<1.2&&k!=4)){\n        float detail=texture(fabrics,vec3(plane*.77,4)).g;\n        a*=.69+.33*noise(plane*.16)+.18*noise(plane*.91)+(detail-.5)*.77;\n        float tuft=fbm(plane*.28+11.9);\n        vec3 leaf=mix(vec3(.183,.271,.120),vec3(.452,.493,.239),tuft);\n        a=mix(a*vec3(.91,.862,.902),leaf,.54);\n        a*=.88+.22*noise(plane*3.7)+.64*(detail-.5);\n        if(d<28.){\n            float ticks=noise(plane*vec2(100.,47.))-.5;\n            float strands=noise(plane*vec2(41.,93.))-.5;\n            a*=1.+(.48*strands+.37*ticks)*(1.-smoothstep(9.,26.,d));\n            n=normalize(n+vec3(ticks*.39,0.,strands*.47));\n        }\n    }\n    if(k==3){\n        float bits=noise(plane*4.2);\n        a=mix(a,vec3(.137,.289,.14),.16)*(.84+bits*.29);\n    }\n    float lit=lighting(world,N);\n    float nl=max(0.,dot(n,sun));\n    float up=n.y*.5+.5;\n    vec3 ambient=mix(vec3(.355,.368,.387),vec3(.638,.727,.833),up);\n    vec3 dir=keyColor()*(.71*nl*lit);\n    vec3 c=a*(ambient*ao+dir);\n    vec3 night=a*(vec3(.238,.326,.522)*(.78+.32*up)*ao+vec3(.17,.135,.111)*lit*nl);\n    c=mix(c,night,dusk);\n    float fres=pow(1.-clamp(dot(n,V),0.,1.),4.);\n    if(k==1||k==2||k==9){\n        vec3 ref=reflect(-V,n);\n        float broken=noise(plane*.45);\n        vec3 env=mix(vec3(.137,.217,.207),baseSky(ref.y),smoothstep(-.08,.255,ref.y+.091*broken));\n        env+=.64*pow(max(0.,dot(ref,skySun())),122.)*keyColor();\n        c=mix(c*.87,env*(.74+.21*lit),(.28+.56*fres)*(.93+.16*broken));\n        if(k==2)c=mix(c,vec3(1.15,.811,.477)*(.9+broken*.15),dusk*.94);\n    }else if(k==4){\n        vec2 q=world.xz*vec2(1.4,3.8);\n        vec2 ripple=vec2(noise(q+vec2(.5*tick,0.)),noise(q*2.07-vec2(.1,.92)*tick))-.5;\n        vec3 ref=reflect(-V,normalize(N+vec3(ripple.x,.0,ripple.y)*.084));\n        vec3 env=baseSky(max(ref.y,.12));\n        if(reflectOn){\n            vec2 p=gl_FragCoord.xy/screen;\n            env=texture(mirror,clamp(vec2(p.x,1.-p.y)+ripple*vec2(.015,.042),.004,.996)).rgb;\n        }\n        c=mix(vec3(.048,.235,.252)*(1.-.66*dusk),env,.43+.44*fres);\n        c+=keyColor()*(1.-dusk)*min(1.8,2.6*pow(max(0.,dot(ref,skySun())),780.));\n    }else if(k==3){\n        c+=vec3(.159,.156,.047)*max(0.,-dot(sun,N))*(1.-dusk)*lit;\n    }else if(k==5||k==14){\n        c+=pow(max(0.,dot(n,normalize(sun+V))),34.)*keyColor()*lit*(1.-dusk)*.65+.114*fres;\n    }else if(k==7){\n        c=mix(c,vec3(1.34,1.,.707),.2+.8*dusk);\n    }else if(k==8||k==10||k==13){\n        c+=keyColor()*pow(max(0.,dot(normalize(V+sun),n)),17.)*lit*.123*(1.23-rough)*(1.-dusk);\n        float nightArea=max(0.,cos(world.x*.222)*cos(world.z*.284));\n        c+=vec3(.146,.093,.031)*dusk*pow(nightArea,4.);\n    }\n    if(rainfall>.0&&N.y>.55&&(k==8||k==10||k==13||k==0)){\n        vec2 q=world.xz*.42;\n        float wet=smoothstep(.17,.78,noise(q*.62)+.24*noise(q*4.23)-.08);\n        vec2 rip=vec2(noise(q*5.1+.264*tick),noise(q*9.77-.418*tick))-.5;\n        vec3 reflected=baseSky(abs(V.y));\n        if(reflectOn){\n            vec2 p=gl_FragCoord.xy/screen;\n            reflected=texture(mirror,clamp(vec2(p.x,1.-p.y)+rip*vec2(.006,.022),.004,.996)).rgb;\n        }\n        c=mix(c*.81,reflected,.045+(.16+.32*fres)*wet);\n    }\n    pixel=vec4(grade(haze(c,-V,d)),1.);\n}\n","edges":"#version 300 es\nprecision highp float;\nuniform sampler2D sceneColor;\nuniform vec2 texel;\nin vec2 xy;\nout vec4 pixel;\nfloat luma(vec3 c){return dot(c,vec3(.232,.634,.134));}\nvoid main(){\n    vec2 u=xy*.5+.5;\n    vec3 base=texture(sceneColor,u).rgb;\n    float y=luma(base);\n    // Estimate contour direction from the four diagonal neighbours. Keep texture and film grain\n    // unchanged on smooth tones, and reject samples extending beyond the local contrast range.\n    float a=luma(textureOffset(sceneColor,u,ivec2(-1,1)).rgb);\n    float b=luma(textureOffset(sceneColor,u,ivec2(1,1)).rgb);\n    float c=luma(textureOffset(sceneColor,u,ivec2(-1,-1)).rgb);\n    float d=luma(textureOffset(sceneColor,u,ivec2(1,-1)).rgb);\n    float lo=min(min(a,b),min(c,d)),hi=max(max(a,b),max(c,d));\n    float contrast=max(hi,y)-min(lo,y);\n    if(contrast<max(.047,hi*.122)){pixel=vec4(base,1.);return;}\n    vec2 span=vec2(a+b-c-d,a+c-b-d);\n    float k=1./(min(abs(span.x),abs(span.y))+.048*(a+b+c+d)+.006);\n    vec2 stepUV=clamp(k*span,vec2(-5.),vec2(5.))*texel;\n    vec3 innerMix=(texture(sceneColor,u-stepUV*.165).rgb+texture(sceneColor,u+stepUV*.165).rgb)*.5;\n    vec3 outerMix=innerMix*.5+(texture(sceneColor,u-stepUV*.475).rgb+texture(sceneColor,u+stepUV*.475).rgb)*.25;\n    float val=luma(outerMix);\n    vec3 aa=val<min(lo,y)||val>max(hi,y)?innerMix:outerMix;\n    float spot=abs(y-(a+b+c+d)*.25)/contrast;\n    if(spot>.45){\n        vec3 average=(textureOffset(sceneColor,u,ivec2(1,0)).rgb+textureOffset(sceneColor,u,ivec2(-1,0)).rgb+\n                      textureOffset(sceneColor,u,ivec2(0,1)).rgb+textureOffset(sceneColor,u,ivec2(0,-1)).rgb)*.25;\n        aa=mix(aa,average,.36*smoothstep(.45,.93,spot));\n    }\n    pixel=vec4(mix(base,aa,.83*smoothstep(.055,.18,contrast)),1.);\n}\n","foliage":"in vec3 world;\nin vec2 uv;\nflat in vec4 colour;\nuniform sampler2D leaves;\nvoid main(){\n    vec3 N=normalize(cross(dFdx(world),dFdy(world)));\n    vec3 ray=world-eye;\n    float d=length(ray);\n    vec3 a=colour.rgb;\n    int k=int(round(colour.a*255.));\n    if(k==16||k==18){\n        vec4 leaf=texture(leaves,uv,-.23);\n        float threshold=k==18?.38:.285;\n        if(leaf.a<threshold)discard;\n        vec3 n=normalize(vec3(uv.x-.5,.92,uv.y-.5)+N*.32);\n        float shadow=1.;\n        if(nearOn&&d<46.){\n           vec3 local=(closeVP*vec4(world+n*.032,1.)).xyz*.5+.5;\n           shadow=texture(nearMap,local-vec3(0.,0.,.000066));\n        }else{\n           vec3 main=(lightVP*vec4(world+n*.11,1.)).xyz*.5+.5;\n           shadow=edge(main)<.50?texture(depthMap,main-vec3(0.,0.,.00014)):.87;\n        }\n        if(k==18){\n            float vein=leaf.b;\n            float fold=leaf.r-.5;\n            vec3 ambient=vec3(.56,.64,.70)+.13*n.y;\n            float key=clamp(.33+.57*dot(n,sun)+.48*fold,.11,1.);\n            a*=.45+leaf.g*.837+.14*vein;\n            a*=ambient+shadow*key*keyColor()*.89;\n            a+=vec3(.069,.059,.021)*key*shadow*leaf.g;\n            a+=vec3(.104,.153,.105)*shadow*max(fold,0.);\n        }else{\n            a=a*(.66+leaf.g*.78)*(vec3(.62,.68,.73)+shadow*keyColor()*.65);\n            a+=.043*vec3(.99,.88,.23)*shadow;\n        }\n    }else{\n        a*=.56+.36*max(0.,dot(N,sun))+.135*N.y;\n    }\n    pixel=vec4(grade(haze(a*(1.-.657*dusk),ray/d,d)),1.);\n}\n","hair":"in vec3 world,along;\nin float warmth;\nuniform vec3 tone;\nvoid main(){\n    vec3 V=normalize(eye-world);\n    vec3 N=normalize(along);\n    float val=lighting(world,V);\n    vec3 H=normalize(sun+V);\n    float l=abs(dot(N,H)+.148);\n    float sheen=exp(-l*l*23.);\n    float back=pow(max(0.,dot(-V,sun)),3.);\n    vec3 c=tone*(.72+.48*val+.62*back)*warmth+val*keyColor()*(.094*sheen+.068*back);\n    pixel=vec4(grade(c*(1.-.51*dusk)),1.);\n}\n","hairVert":"#version 300 es\nprecision highp float;\nlayout(location=0)in vec4 data;\nlayout(location=1)in vec4 strand;\nuniform mat4 vp;\nuniform vec4 origin,action;\nuniform vec3 eye;\nuniform mat4 skull;\nuniform float crownH,tick,thick;\nout vec3 world,along;\nout float warmth;\nmat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}\nvoid main(){\n    float t=float((gl_VertexID/2)%8)/7.;\n    vec3 p=data.xyz/78000.+vec3(0.,crownH,0.);\n    p.x+=t*t*.00068*sin(strand.w*.07+tick*3.);\n    vec3 center=(skull*vec4(p,1.)).xyz;\n    mat2 turn=rot(action.x);\n    center.xz=turn*(center.xz-vec2(0.,.034))+vec2(0.,.034);\n    mat2 direction=rot(origin.w+3.14159265);\n    center.xz=direction*center.xz;\n    center=origin.xyz+center*action.z;\n    along=normalize(mat3(skull)*strand.xyz);\n    along.xz=direction*turn*along.xz;\n    float width=data.w*1.e-7;\n    vec3 axis=normalize(cross(eye-center,along));\n    world=center+axis*width*thick;\n    warmth=clamp((abs(strand.w)/32767.+.47)*(.94+.15*t),.55,1.52);\n    gl_Position=vp*vec4(world,1.);\n}\n","lighting":"#version 300 es\nprecision highp float;\nprecision highp sampler2DShadow;\nprecision highp sampler2DArray;\nuniform mat4 lightVP,closeVP,actorVP;\nuniform sampler2DShadow depthMap,nearMap,personMap;\nuniform sampler2DArray fabrics;\nuniform vec3 eye,sun;\nuniform float dusk,amber,tick,texel;\nuniform float rainfall,mist;\nuniform int stock;\nuniform bool nearOn,peopleOn;\nuniform vec2 screen;\nout vec4 pixel;\n\nvec3 perforated(vec3 w,vec3 tint){\n    vec2 hole=vec2(dot(w.xz-vec2(-191.82,144.282),vec2(.945519,.325568)),w.y)/vec2(.1268,.0936);\n    float filterSize=max(fwidth(hole.x),fwidth(hole.y));\n    hole.x+=.5*mod(floor(hole.y),2.);\n    float t=length((fract(hole)-.5)*vec2(1.35,1.));\n    float opacity=.80*(1.-smoothstep(.105,.23+.55*min(.36,filterSize),t));\n    return tint*(1.-mix(opacity,.125,smoothstep(.23,.95,filterSize)));\n}\nfloat hash(vec2 x){\n    vec3 p=fract(x.xyx*vec3(.1031,.103,.0973));\n    p+=dot(p,p.yzx+33.33);\n    return fract((p.x+p.y)*p.z);\n}\nfloat noise(vec2 p){\n    vec2 i=floor(p),u=fract(p);u=u*u*(3.-2.*u);\n    return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+1.),u.x),u.y);\n}\nfloat fbm(vec2 p){\n    mat2 m=mat2(1.52,-1.234,1.234,1.52);\n    float a=.52*noise(p);p=m*p;a+=.26*noise(p);p=m*p;\n    a+=.14*noise(p);p=m*p;return a+.08*noise(p);\n}\nfloat pcf(highp sampler2DShadow sm,vec3 uvw,float d){\n    vec2 z=vec2(.92,.44)*d;\n    return (texture(sm,uvw)*1.4+texture(sm,uvw+vec3(z,0.))+texture(sm,uvw-vec3(z,0.))+\n    texture(sm,uvw+vec3(z.y,-z.x,0.))+texture(sm,uvw+vec3(-z.y,z.x,0.)))/5.4;\n}\nfloat edge(vec3 p){\n    vec2 a=abs(p.xy-.5);return max(a.x,a.y);\n}\nfloat lighting(vec3 w,vec3 n){\n    float slope=1.-max(0.,dot(n,sun));\n    vec3 local=(closeVP*vec4(w+n*.026,1.)).xyz*.5+.5;\n    float light=1.;\n    if(!nearOn||edge(local)>.425){\n        vec3 main=(lightVP*vec4(w+n*.118,1.)).xyz*.5+.5;\n        main.z-=.000058+.000079*slope;\n        if(edge(main)<.5)light=pcf(depthMap,main,texel);\n    }\n    if(nearOn&&edge(local)<.49){\n        local.z-=.000021+.000037*slope;\n        light=mix(pcf(nearMap,local,1./2048.),light,smoothstep(.425,.49,edge(local)));\n    }\n    if(peopleOn){\n        vec3 p=(actorVP*vec4(w+n*.008,1.)).xyz*.5+.5;\n        p.z-=.00026+.00092*slope;\n        if(edge(p)<.49)light=min(light,mix(pcf(personMap,p,1./2048.),1.,smoothstep(.44,.49,edge(p))));\n    }\n    return light;\n}\nvec3 baseSky(float h){\n    vec3 horizon=mix(vec3(.94,.93,.855),vec3(1.,.701,.45),amber);\n    vec3 upper=mix(vec3(.22,.51,.753),vec3(.334,.487,.65),amber);\n    horizon=mix(horizon,vec3(.415,.458,.641),dusk);\n    upper=mix(upper,vec3(.031,.084,.214),dusk);\n    vec3 c=mix(horizon,upper,1.-exp(-3.05*max(0.,h)));\n    return mix(c,mix(vec3(.72,.73,.762),vec3(.297,.338,.42),smoothstep(.0,.58,h))*(1.-dusk*.59),rainfall*.84);\n}\nvec3 skySun(){return normalize(vec3(sun.x,mix(.62,.114,amber),sun.z));}\nvec3 keyColor(){return mix(mix(vec3(1.02,.899,.708),vec3(1.17,.691,.347),amber),vec3(.45,.47,.54),rainfall);}\nvec3 haze(vec3 c, vec3 dir, float d){\n    float g=pow(max(0.,dot(dir,skySun())),12.);\n    vec3 air=baseSky(.128)+.16*keyColor()*g;\n    float a=1.-exp(-max(0.,d-8.)*(.00069+.00054*amber+.00013*dusk));\n    c=mix(c,air,a*.84)+vec3(1.,.715,.43)*g*(.063+.155*amber)*(1.-dusk)*(1.-rainfall);\n    if(mist>.0){\n        float fog=1.-exp(-max(.0,d-4.)*mix(.009,.0052,rainfall)*mist);\n        vec3 f=mix(vec3(.849,.854,.887),vec3(.872,.73,.533),amber*(1.-rainfall));\n        c=mix(c,mix(f,vec3(.22,.267,.382),dusk),.87*fog);\n    }\n    return c;\n}\nvec3 grade(vec3 c){\n    float vign=dot(gl_FragCoord.xy/screen-.5,gl_FragCoord.xy/screen-.5);\n    c=mix(c,vec3(dot(c,vec3(.253,.638,.109))),.048);\n    c=(c-.36)*1.076+.36+vec3(.003,.011,.018);\n    c-=max(vec3(0),c-.828)*.36;\n    float grain=.012;\n    if(stock==1){\n        c=c*vec3(1.032,.96,.913)+vec3(.031,.011,.024);\n        c=mix(c,vec3(dot(c,vec3(.31,.53,.16))),.13);\n        c+=vec3(.016,.014,.037)*(1.-c);grain=.039;\n    }else if(stock==2){\n        float lum=dot(c,vec3(.31,.60,.09));\n        c=vec3(.012+(lum-.04)*1.118)*vec3(1.,.989,.966);grain=.042;\n    }else if(stock==3){\n        float key=smoothstep(.12,.9,dot(c,vec3(.32,.55,.13)));\n        c=mix(c*vec3(.86,.94,1.05)+vec3(.01,.012,.044),c*vec3(1.087,.96,.848),key);\n        c=(c-.34)*1.086+.34;grain=.025;\n    }\n    return clamp(c*(1.-vign*.249)+grain*(hash(gl_FragCoord.xy)-.5),.01,1.);\n}\n","person":"in float fabricEdge;\nin vec3 world,nor;\nin vec4 dye;\nflat in vec2 spec;\nin vec2 uv;\nuniform sampler2DArray skin,garb;\nuniform vec3 variation,undertone;\nuniform sampler2D complexion;\nin vec4 portraitUV;\nvoid main(){\n    vec3 ray=world-eye;\n    vec3 V=normalize(-ray);\n    float distanceEye=length(ray);\n    vec3 N=normalize(nor);\n    if(dot(N,V)<0.)N=-N;\n    vec3 H=normalize(sun+V);\n    float s=lighting(world,N);\n    int m=int(spec.x);\n    vec3 a=dye.rgb;\n    float fres=pow(1.-clamp(dot(V,N),0.,1.),3.);\n    float opacity=1.;\n    float gloss=.037,power=26.;\n    float ao=dye.a;\n    vec3 shine=vec3(0.);\n    vec4 sampleColor=vec4(1.);\n    if(m>=2&&m<=6)sampleColor=texture(garb,vec3(uv,spec.y));\n    if(m==1){\n        vec3 skinColor=texture(skin,vec3(uv,spec.y)).rgb;\n        vec3 face=texture(complexion,portraitUV.xy).rgb;\n        float facial=portraitUV.z*.92;\n        a=mix(skinColor*vec3(.978,.946,.953)*undertone,face*vec3(1.066,1.027,1.038),facial);\n        float pores=texture(fabrics,vec3(uv*18.,2)).r-.5;\n        float fine=texture(fabrics,vec3(uv.yx*43.,2)).r-.5;\n        a*=1.+pores*.099+fine*.043;\n        float lum=dot(a,vec3(.28,.58,.14));\n        if(distanceEye<3.0){\n            vec3 dx=dFdx(world),dy=dFdy(world);\n            float v=pores*.000050+fine*.00004+lum*.00031;\n            vec3 tx=cross(dy,N),ty=cross(N,dx);\n            float det=dot(dx,tx);\n            N=normalize(N-(dFdx(v)*tx+dFdy(v)*ty)*sign(det)/max(abs(det),.00000002));\n            H=normalize(sun+V);\n        }\n        gloss=.051+pores*.038+portraitUV.w*.05;power=39.+portraitUV.w*28.;\n        ao=.58+.42*ao;\n        shine+=vec3(.083,.027,.018)*(1.-max(0.,dot(N,sun)))*s*max(0.,dot(-V,sun));\n    } else if(m==2){\n        vec2 center=uv.y<.5?vec2(.705,.299):vec2(.287,.71);\n        vec2 iris=(uv-center)/.132;\n        float r=length(iris);\n        float white=smoothstep(.811,1.05,r);\n        vec3 sclera=mix(vec3(.62,.58,.569),sampleColor.rgb,.52)*vec3(1.045,1.068,1.10);\n        vec3 brown=mix(vec3(.057,.037,.030),vec3(.256,.153,.094),smoothstep(.28,.44,r)*(1.-smoothstep(.76,.99,r)));\n        brown*=.53+.32*smoothstep(-.76,.39,iris.y)+.34*sampleColor.r;\n        a=mix(brown,sclera,white);\n        ao=.79+.21*ao;\n        power=156.;gloss=.42;\n        vec3 ref=reflect(-V,N);\n        vec2 glint=iris-vec2(-.245,-.248)-vec2(dot(V,vec3(.1,.01,.12)),V.y*.26);\n        float spark=1.-smoothstep(.057,.165,length(glint));\n        spark+=.65*(1.-smoothstep(.03,.084,length(glint-vec2(.235,.014))));\n        shine+=vec3(.86,.937,1.)*(.074*smoothstep(.0,.432,ref.y)+.74*spark+.062*(1.-smoothstep(.13,.32,length(glint))));\n        shine+=.83*pow(max(0.,dot(ref,normalize(vec3(-.4,.72,-.53)))),124.);\n    }else if(m==3||m==4){\n        float alpha=sampleColor.a;\n        if(alpha<(m==3?.028:.285))discard;\n        a=sampleColor.rgb*(m==3?vec3(.45,.37,.35):(spec.y==4.||spec.y==7.?vec3(.431,.371,.333):vec3(.723,.65,.601)));\n        if(m==3){a=vec3(.157,.088,.064);opacity=clamp(alpha*(spec.y==1.?.22:.46),0.,.94);}\n        if(m==4){\n            vec3 axis=normalize(cross(N,vec3(.71,.05,.47)));\n            float fiber=pow(max(0.,1.-abs(dot(axis,H))),11.);\n            gloss=.038;power=13.;\n            shine+=vec3(.19,.153,.121)*s*(.45*fres+.32*fiber);\n        }\n    }else if(m>=5&&m<=8){\n        vec2 p=uv*(m==6?10.:13.);\n        if(m==8&&uv.x+uv.y<.001)p=world.xy*6.;\n        vec3 weave=texture(fabrics,vec3(p,m==6?6.:m==8?7.:5.)).rgb;\n        if(m==5){a=sampleColor.rgb*(spec.y==8.||spec.y==9.?1.06:1.);}\n        else if(m==6){\n            float seam=dot(sampleColor.rgb,vec3(.271,.63,.099));\n            a*=clamp(seam*2.63,.49,1.66);\n        }\n        if(m==7){\n            a*=variation;\n            float cuff=1.-smoothstep(.014,.016,fabricEdge);\n            float seam=1.-smoothstep(0.,.0017,abs(fabricEdge-.016));\n            a*=1.-cuff*.136-.29*seam;\n            float stitches=smoothstep(.8,1.,sin(uv.x*4791.+uv.y*921.));\n            a+=.10*stitches*(1.-smoothstep(.0001,.00076,abs(fabricEdge-.013)));\n            float thread=sin(p.x*309.)*sin(p.y*346.);\n            a*=1.+thread*(.069+cuff*.08)*(1.-smoothstep(1.25,3.5,distanceEye));\n            vec3 wrinkle=texture(fabrics,vec3(uv*2.37,5.)).rgb;\n            a*=.834+.332*wrinkle.g;\n            // Weft-sized normal variation and longer compression folds tied to the garment.\n            if(portraitUV.w>.98&&distanceEye<7.2){\n                vec3 cut=portraitUV.xyz*2.-vec3(1.,1.,0.);\n                float fx=abs(cut.x);\n                float pull=smoothstep(.051,.177,fx);\n                float belt=1.-smoothstep(.927,1.209,cut.z);\n                float crease=sin(117.*cut.z-34.*fx+2.3*sin(24.*cut.x+9.*cut.y)+3.*sin(9.*cut.z));\n                float diagonal=sin(82.*fx-27.*cut.z+1.5*cos(35.*cut.y+5.*cut.z));\n                float f=(.45*pull+.68*belt+.15)*(.67*crease+.29*diagonal);\n                float rib=mix(0.,sin(fabricEdge*2187.),cuff);\n                float threadScale=1.-smoothstep(.0017,.0036,length(fwidth(world)));\n                float h=.0039*f+.00016*rib+.00041*weave.r+threadScale*.000065*thread;\n                vec3 dx=dFdx(world),dy=dFdy(world),tx=cross(dy,N),ty=cross(N,dx);\n                float det=dot(dx,tx);\n                N=normalize(N-(dFdx(h)*tx+dFdy(h)*ty)*sign(det)/max(.00000002,abs(det)));\n                float depression=max(0.,-f);\n                a*=(1.-.25*depression-.085*seam+.022*rib)*(.971+.055*noise(uv*56.));\n                a+=vec3(.012,.014,.015)*max(0.,f);\n            }\n        }\n        a*=.732+.536*weave.g;\n        gloss=.009+.021*(1.-weave.b);power=14.;\n        shine+=vec3(.084,.09,.115)*fres;\n    }else if(m==9){\n        gloss=.47;power=83.;shine+=fres*.12;\n    }else if(m==11){\n        gloss=.59;power=112.;opacity=.047+.155*fres;shine+=vec3(.31,.47,.58)*smoothstep(0.,.52,reflect(-V,N).y);\n    }\n    float nl=dot(sun,N);\n    vec3 fill=mix(vec3(.423,.411,.403),vec3(.774,.838,.931),N.y*.5+.5);\n    float bounce=max(0.,dot(V,N));\n    fill+=vec3(.09,.089,.093)*(.32+.68*bounce)*(1.-.7*s);\n    vec3 c=a*(fill*ao+keyColor()*s*.536*max(0.,nl));\n    if(m==1){\n        float soft=smoothstep(-.52,.55,nl)-smoothstep(.0,1.,nl);\n        c+=a*vec3(.146,.061,.043)*soft*s;\n        c+=a*vec3(.164,.145,.118)*(1.-s)*(.66+.34*bounce);\n        c+=a*vec3(.079,.067,.051)*(1.-max(nl,0.));\n        c+=vec3(.09,.061,.04)*fres*(.58+max(0.,-nl));\n        c+=vec3(.043,.014,.007)*(.99-ao);\n    }\n    c+=keyColor()*gloss*pow(max(0.,dot(N,H)),power)*s+shine;\n    c=mix(c,a*vec3(.466,.492,.63)*ao+shine*.68+vec3(.18,.102,.03)*max(0.,-nl)*a,dusk);\n    pixel=vec4(grade(haze(c,-V,distanceEye)),opacity);\n}\n","pose":"#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp isampler2D;\nuniform mat4 vp;\nuniform isampler2D poses;\nuniform int stride;\nuniform vec4 a,b,origin,action;\nuniform float phase,headH;\nlayout(location=0)in float vid;\nlayout(location=1)in vec2 tex;\nlayout(location=2)in vec2 mode;\nlayout(location=3)in vec4 tint;\nlayout(location=4)in float neck;\nlayout(location=5)in float lid;\nlayout(location=6)in float edgeDist;\nlayout(location=7)in vec4 features;\nout vec4 portraitUV;\nout float fabricEdge;\nout vec3 world,nor;\nout vec4 dye;\nflat out vec2 spec;\nout vec2 uv;\nvec3 decode(int v){\n    vec2 f=vec2(v&255,(v>>8)&255)/127.5-1.;\n    vec3 n=vec3(f,1.-abs(f.x)-abs(f.y));\n    if(n.z<0.)n.xy=(1.-abs(n.yx))*sign(n.xy);\n    return normalize(n);\n}\nivec4 frame(int j){\n    int index=int(vid)+j*stride;\n    return texelFetch(poses,ivec2(index&1023,index>>10),0);\n}\nvec3 sampleAt(vec4 info,out vec3 n){\n    int offset=int(info.x),count=int(info.y),i=int(info.z);\n    float t=info.w;\n    ivec4 m=frame(offset+(i+count-1)%count);\n    ivec4 p=frame(offset+i);\n    ivec4 q=frame(offset+(i+1)%count);\n    ivec4 r=frame(offset+(i+2)%count);\n    n=mix(decode(p.w),decode(q.w),t);\n    vec3 A=vec3(m.xyz),B=vec3(p.xyz),C=vec3(q.xyz),D=vec3(r.xyz);\n    return (B+.5*t*(C-A+t*(2.*A-5.*B+4.*C-D+t*(3.*(B-C)+D-A))))/15200.;\n}\nmat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}\nvoid main(){\n    vec3 N;\n    vec3 p=sampleAt(a,N);\n    if(phase>.0001){\n        vec3 M;\n        vec3 q=sampleAt(b,M);\n        p=mix(p,q,phase);\n        N=mix(N,M,phase);\n    }\n    p.y-=.00965*lid*action.y;p.z+=.0014*max(0.,lid)*action.y;\n    mat2 turn=rot(action.x*neck);\n    // Follow the animated neck instead of orbiting around the player's feet.\n    p.xz=turn*(p.xz-vec2(0.,.034))+vec2(0.,.034);N.xz=turn*N.xz;\n    float angle=origin.w+3.14159265;\n    p.xz=rot(angle)*p.xz;N.xz=rot(angle)*N.xz;\n    world=origin.xyz+p*action.z;\n    nor=N;\n    portraitUV=features;\n    fabricEdge=edgeDist/716800.;uv=tex;spec=mode;dye=tint;\n    gl_Position=vp*vec4(world,1.);\n}\n","rapid":"// Single-pass material lighting for small screens and integrated GPUs.\nin vec3 world;\nin vec2 uv;\nflat in vec4 colour;\nuniform sampler2D emblem,occlusion;\nuniform int stage;\n\nfloat shadowAt(vec3 n,float d){\n    float slope=1.-max(0.,dot(n,sun));\n    vec3 q=(closeVP*vec4(world+n*.029,1.)).xyz*.5+.5;\n    float lit=1.;\n    if(nearOn&&edge(q)<.488)lit=texture(nearMap,q-vec3(0.,0.,.000026+.000038*slope));\n    else{\n        q=(lightVP*vec4(world+n*.131,1.)).xyz*.5+.5;\n        if(edge(q)<.49)lit=texture(depthMap,q-vec3(0.,0.,.000067+.000093*slope));\n    }\n    if(peopleOn&&d<16.){\n        q=(actorVP*vec4(world+n*.009,1.)).xyz*.5+.5;\n        if(edge(q)<.49)lit=min(lit,texture(personMap,q-vec3(0.,0.,.00028+.00091*slope)));\n    }\n    return lit;\n}\nvoid main(){\n    vec3 ray=world-eye;\n    float d=length(ray);\n    vec3 V=-ray/max(.001,d);\n    int k=int(round(colour.a*255.));\n    vec3 a=colour.rgb;\n    vec3 N=normalize(cross(dFdx(world),dFdy(world)));\n    if(stage==1){\n        vec2 p=world.xz*.0165;\n        vec2 grid=mat2(.98,-.21,.21,.98)*p*vec2(.72,1.85);\n        float f=hash(floor(grid));\n        a=mix(vec3(.25,.389,.238),vec3(.545,.62,.327),f);\n        a=mix(a,vec3(.391,.536,.558),step(.93,f));\n        vec2 ed=abs(fract(grid)-.5);\n        a*=1.-.31*smoothstep(.463,.5,max(ed.x,ed.y));\n        pixel=vec4(grade(haze(a*(1.-.65*dusk),-V,d)),1.);return;\n    }\n    if(k==17){pixel=vec4(grade(haze(mix(a,baseSky(.18),.27)*(1.-.66*dusk),-V,d)),1.);return;}\n    vec2 plane=abs(N.y)>.61?world.xz:(abs(N.x)>.59?world.zy:world.xy);\n    float lit=shadowAt(N,d);\n    float ao=1.;\n    if(world.y<1.86)ao=mix(.46+.54*texture(occlusion,(world.xz/.834+vec2(553.,482.))/vec2(1152.,816.)).r,1.,smoothstep(.14,1.86,world.y));\n    float rough=.6;\n    if(k==6)a=texture(emblem,uv).rgb;\n    else if(k==20)a=perforated(world,a);\n    else if(k==12){\n        vec3 leaf=mix(vec3(.195,.293,.133),vec3(.44,.48,.243),noise(plane*.17));\n        a=mix(a*vec3(.86,.85,.93),leaf,.55);\n        a*=.99+(texture(fabrics,vec3(plane*.77,4.)).g-.5)*1.17;\n    }else if(k==3)a=mix(a,vec3(.137,.289,.14),.17);\n    else if(k==8||k==10||k==11||k==13||k==0||k==14||k==5){\n        if(d<104.){\n            float layer=k==10?0.:(k==8?1.:(k==5||k==14?3.:(k==13?4.:2.)));\n            vec3 v=texture(fabrics,vec3(plane/(k==10?4.1:k==11?2.31:2.64),layer)).rgb;\n            a*=1.+(v.g-.5)*(k==10?.81:.36);\n            rough=v.b;\n            if(k==8&&N.y>.84&&d<46.){\n                vec2 s=plane*vec2(.69,1.38);s.x+=mod(floor(s.y),2.)*.5;\n                vec2 line=abs(fract(s)-.5);\n                a*=1.-(.182*smoothstep(.476,.5,max(line.x,line.y))+.064*hash(floor(s)))*(1.-smoothstep(9.,46.,d));\n            }\n        }\n    }\n    float up=N.y*.5+.5,nl=max(0.,dot(N,sun))*lit;\n    vec3 c=a*(mix(vec3(.355,.368,.387),vec3(.638,.727,.833),up)*ao+keyColor()*.71*nl);\n    c=mix(c,a*(vec3(.238,.326,.522)*(.78+.32*up)*ao+vec3(.17,.135,.111)*nl),dusk);\n    float fres=1.-clamp(dot(N,V),0.,1.);fres*=fres;fres*=fres;\n    if(k==1||k==2||k==9){\n        vec3 ref=reflect(-V,N);\n        vec3 env=mix(vec3(.137,.217,.207),baseSky(ref.y),smoothstep(-.08,.255,ref.y));\n        env+=.6*pow(max(0.,dot(ref,skySun())),98.)*keyColor();\n        c=mix(c*.87,env*(.74+.21*lit),.28+.56*fres);\n        if(k==2)c=mix(c,vec3(1.15,.811,.477)*.97,dusk*.94);\n    }else if(k==4){\n        vec2 ripple=vec2(noise(world.xz*vec2(1.4,3.8)+.21*tick),noise(world.xz*vec2(2.81,7.68)-.33*tick))-.5;\n        vec3 ref=reflect(-V,normalize(N+vec3(ripple.x,.0,ripple.y)*.084));\n        c=mix(vec3(.048,.235,.252)*(1.-.66*dusk),baseSky(max(ref.y,.12)),.43+.44*fres);\n        c+=keyColor()*(1.-dusk)*min(1.8,2.6*pow(max(0.,dot(ref,skySun())),780.));\n    }else if(k==5||k==14){\n        c+=pow(max(0.,dot(N,normalize(sun+V))),34.)*keyColor()*lit*(1.-dusk)*.65+.114*fres;\n    }else if(k==7)c=mix(c,vec3(1.34,1.,.707),.2+.8*dusk);\n    else if(k==8||k==10||k==13){\n        c+=keyColor()*pow(max(0.,dot(N,normalize(V+sun))),17.)*lit*.116*(1.23-rough)*(1.-dusk);\n        if(rainfall>.0&&N.y>.55)c=mix(c*.86,baseSky(abs(V.y)),.052+.27*fres);\n    }\n    pixel=vec4(grade(haze(c,-V,d)),1.);\n}\n","sky":"in vec2 xy;\nuniform vec3 forwardRay,xRay,yRay;\nvoid main(){\n    vec3 v=normalize(forwardRay+xy.x*xRay+xy.y*yRay);\n    float h=max(v.y,0.);\n    vec3 c=baseSky(h);\n    vec3 sunPos=skySun();\n    float g=max(dot(v,sunPos),0.);\n    vec2 sky=v.xz/(h+.042);\n    if(v.y>.003){\n        vec2 p=sky*1.61+vec2(.009,-.003)*tick;\n        float cloud=fbm(p+vec2(fbm(p*.56),.01));\n        float detail=fbm(p*4.81+vec2(.008*tick,0));\n        float density=smoothstep(.473,.768,cloud*.84+detail*.16);\n        vec3 shade=mix(vec3(.95,.952,.946),vec3(1.,.758,.582),amber);\n        shade=mix(shade,vec3(.30,.369,.54),dusk);\n        c=mix(c,shade+vec3(.112)*detail-(cloud-.54)*.54,density*.76*smoothstep(.004,.16,h));\n        c+=.45*dusk*smoothstep(.18,.6,h)*step(.9979,hash(floor(sky*195.)))*smoothstep(.42,.49,hash(floor(sky*195.)+.62));\n    }\n    c+=(keyColor()*(.32*pow(g,13.)+.62*pow(g,223.)+.65*pow(g,1460.))+1.48*smoothstep(.99978,.9999,g))*(1.-dusk);\n    if(mist>.0)c=mix(c,baseSky(h)*(.91+.235*fbm(sky*.9+vec2(.008*tick,0.))),mix(.45,.84,rainfall));\n    pixel=vec4(grade(c),1.);\n}\n"};
 /** Adapted game renderer for the known, embedded glTF export. Standalone and same-origin delivery, without external runtime libraries. */
 const get = (id) => {
     const element = document.getElementById(id);
@@ -884,9 +884,10 @@ out vec2 uv;
 flat out vec4 colour;
 void main(){
     vec4 P=aModel*vec4(aPos,1.);
-    if(aMaterial.a>.061 && P.y>1.){
+    if((aMaterial.a>.061&&aMaterial.a<.065)||(aMaterial.a>.069&&aMaterial.a<.074)){
         float wind=sin(P.x*1.43+P.z*.69+tick*1.78)+.45*sin(2.33*P.z-tick*2.14);
-        P.x+=wind*.032*aUv.y;P.y+=.012*wind;
+        float speed= P.y>1. ? 1. : .22;
+        P.x+=wind*.032*aUv.y*speed;P.y+=.012*wind*speed;
     }
     world=P.xyz;
     uv=aUv;
@@ -898,7 +899,7 @@ precision highp float;
 flat in vec4 colour;
 in vec2 uv;
 uniform sampler2D leaves;
-void main(){if(colour.a>.061&&texture(leaves,uv).a<.38)discard;}`;
+void main(){if(colour.a>.061&&colour.a<.074&&texture(leaves,uv).a<.38)discard;}`;
 function compile(gl, vs, fs) {
     const program = required(gl.createProgram());
     for (const [kind, code] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
@@ -947,8 +948,8 @@ function swatch(material) {
     if(["paint","grassline"].includes(s))k=15;
     return a + b * 256 + c * 65536 + k * 16777216;
 }
-async function unpack(key) {
-    const blob=await resource(key)
+async function unpack(key,priority) {
+    const blob=await resource(key,priority)
     if(!window.DecompressionStream)return unzipLocal(await blob.arrayBuffer())
     const stream=blob.stream().pipeThrough(new DecompressionStream('gzip'))
     return new Response(stream).arrayBuffer()
@@ -1012,11 +1013,11 @@ class Renderer {
     loc(key) { return this.locations.get(key) ?? null; }
     bind(positions, colours, uv, indices, entities, name) {
         const gl = this.gl;
-        const vao = required(gl.createVertexArray());
+        const owned=[],vao = required(gl.createVertexArray());
         gl.bindVertexArray(vao);
         const buffer = (v, element = false, dynamic = false) => {
             const target = element ? gl.ELEMENT_ARRAY_BUFFER : gl.ARRAY_BUFFER;
-            const b = required(gl.createBuffer());
+            const b = required(gl.createBuffer());owned.push(b);
             gl.bindBuffer(target, b);
             gl.bufferData(target, v, dynamic ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW);
             return b;
@@ -1033,12 +1034,14 @@ class Renderer {
             gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 0, 0);
         }
         const lite = smallFaces(name, positions, colours, indices);
-        if (lite === indices)
+        const horizon=architecture(name,positions,colours,lite,entities[0].group,entities.length)
+        if (lite === indices&&!horizon)
             buffer(indices, true);
         else {
-            const both = new Uint32Array(indices.length + lite.length);
+            const both = new Uint32Array(indices.length + lite.length + (horizon?.length||0));
             both.set(indices);
             both.set(lite, indices.length);
+            if(horizon)both.set(horizon,indices.length+lite.length);
             buffer(both, true);
         }
         const locations = new Float32Array(16 * entities.length);
@@ -1051,7 +1054,7 @@ class Renderer {
         }
         gl.bindVertexArray(null);
         const reduced = entities[0].group === 11 || name.startsWith("阅览") || name.startsWith("单车");
-        return { name, boundFactor:name.startsWith('正门 ·')?.22:.76, green:!!uv&&/榕树|香樟|小叶榄仁|新叶|朴树|粉花树|山麓/.test(name), range:lodRange(name), vao, count: indices.length, distant: lite.length, group: entities[0].group, reduced,
+        return { name, owned, horizon:horizon?.length||0, bed:shrubPattern.test(name), boundFactor:name.startsWith('正门 ·')?.22:.76, green:!!uv&&/灌木|矮篱|校门小叶黄杨|榕树|香樟|小叶榄仁|新叶|朴树|粉花树|山麓/.test(name), range:lodRange(name), vao, count: indices.length, distant: lite.length, group: entities[0].group, reduced,
             matrixBuffer, bounds: modelBounds(positions, entities), locations, scratch: new Float32Array(locations.length) };
     }
     async load(bytes) {
@@ -1091,7 +1094,7 @@ class Renderer {
             for (const p of mesh.primitives) {
                 const a = doc.accessors[p.attributes.POSITION], b = doc.accessors[p.indices];
                 pts.set(new Float32Array(bytes, offset(a.bufferView), a.count * 3), nv * 3);
-                rgb.fill(colours[p.material], nv, nv + a.count);
+                rgb.fill(mesh.name.startsWith('正门 ·')&&doc.materials[p.material].name==='satin'?0x15c4c5bf:colours[p.material], nv, nv + a.count);
                 if (p.attributes.TEXCOORD_0 !== undefined && tex) {
                     const uv = doc.accessors[p.attributes.TEXCOORD_0];
                     tex.set(new Float32Array(bytes, offset(uv.bufferView), a.count * 2), nv * 2);
@@ -1102,9 +1105,9 @@ class Renderer {
                 nv += a.count;
                 ni += b.count;
             }
-            if(treeGroup(this,mesh.name,entities[id],pts,rgb,indices))continue;
+            if(plantBed(this,mesh.name,entities[id])||treeGroup(this,mesh.name,entities[id],pts,rgb,indices))continue;
             fixRailings(this,mesh.name,entities[id],pts,rgb);
-            this.sets.push(this.bind(pts, rgb, tex, indices, entities[id], mesh.name));
+            this.sets.push(this.bind(pts, rgb, tex, gateGeometry(this,mesh.name,entities[id],pts,rgb,indices), entities[id], mesh.name));
             total += length * entities[id].length / 3;
         }
         canvas.dataset.triangles = String(total);
@@ -1121,15 +1124,27 @@ class Renderer {
         if (s.group === 9 && !this.showTrees || s.group === 12 && !this.showEstimated)
             return 0;
         const multi = s.bounds.length > 1;
+        if(field&&this.rapid&&s.horizon){
+            const bound=s.bounds[0]
+            if(walls&&!visible(bound,walls))return 0
+            const d=Math.hypot(bound.center[0]-field.eye[0],bound.center[1]-field.eye[1],bound.center[2]-field.eye[2])
+            if(d>bound.radius+Math.max(116,186*this.detail)){
+                gl.bindVertexArray(s.vao)
+                gl.drawElementsInstanced(gl.TRIANGLES,s.horizon,gl.UNSIGNED_INT,(s.count+s.distant)*4,1)
+                return s.horizon/3
+            }
+        }
         let close = 0, far = 0;
         const separation = s.range*this.detail;
         for (let i = 0; i < s.bounds.length; i++) {
             const bound = s.bounds[i];
             if (walls && !visible(bound, walls))
                 continue;
-            if(field&&bound.radius<8){
+            if(field&&(bound.radius<8||s.green)){
                 const dx=bound.center[0]-field.eye[0],dy=bound.center[1]-field.eye[1],dz=bound.center[2]-field.eye[2];
-                if(dx*dx+dy*dy+dz*dz>(bound.radius*bound.radius*40000+4000)*this.detail*this.detail)continue;
+                const sq=dx*dx+dy*dy+dz*dz
+                if(sq>(bound.radius*bound.radius*40000+4000)*this.detail*this.detail)continue;
+                if(this.rapid&&(s.green&&s.group===13&&this.detail<.86||sq>(s.bed?18100:s.green?122500:105625)))continue;
             }
             const isFar = s.distant < s.count && (overview || !field || Math.hypot(bound.center[0]-field.eye[0],bound.center[1]-field.eye[1],bound.center[2]-field.eye[2]) - bound.radius * s.boundFactor > separation);
             const index = isFar ? s.bounds.length - 1 - far++ : close++;
@@ -1172,31 +1187,79 @@ class Renderer {
 
 // Relative URLs only in the hosted build. The standalone edition reads the embedded bank.
 const onlineGame=bank.web===true
-const pocket=navigator.maxTouchPoints>0&&(/iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent)||Math.min(screen.width,screen.height)<1000)
+const pocket=navigator.maxTouchPoints>0&&(/iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent)||matchMedia('(pointer:coarse)').matches||navigator.platform==='MacIntel')
 const lowMem=pocket||(navigator.deviceMemory<=2&&navigator.hardwareConcurrency<6)
-const packs=new Map()
-async function resource(k){
-    if(onlineGame&&bank.parts[k]){
-        const [id,a,b,mime]=bank.parts[k]
-        if(!packs.has(id))packs.set(id,resource(id).catch(e=>{packs.delete(id);throw e}))
-        return (await packs.get(id)).slice(a,b,mime)
+const packs=new Map(),transfers=new Map(),downloads=[]
+let inFlight=0,openingRate=0
+const yieldPage=()=>new Promise(r=>setTimeout(r,0))
+function queueFetch(id,priority=2){
+    if(packs.has(id))return Promise.resolve(packs.get(id))
+    const running=transfers.get(id)
+    if(running){
+        running.priority=Math.min(priority,running.priority)
+        return running.promise
     }
-    const link=bank[k]
-    if(!link)throw Error('缺少资源 '+k)
+    const job={id,priority}
+    job.promise=new Promise((resolve,reject)=>Object.assign(job,{resolve,reject}))
+    downloads.push(job);transfers.set(id,job);pumpTransfers()
+    return job.promise
+}
+function pumpTransfers(){
+    if(!downloads.length)return
+    downloads.sort((a,b)=>a.priority-b.priority)
+    const cap=openingRate>420000?3:downloads[0].priority===0?2:1
+    if(inFlight>=cap)return
+    const job=downloads.shift(),key=job.id
+    ++inFlight
+    fetchResource(key).then(blob=>{
+        if(key==='starter'||['paths','surface','visages','clothes','hightextiles','highstone'].includes(key))packs.set(key,blob)
+        job.resolve(blob)
+    },job.reject).finally(()=>{transfers.delete(key);--inFlight;pumpTransfers()})
+    pumpTransfers()
+}
+async function resource(k,priority=2){
     if(!onlineGame)return new Blob([bytesOf(k)],{type:'image/webp'})
+    const link=bank.parts[k]
+    if(link){
+        const [id,a,b,mime]=link
+        return (await queueFetch(id,priority)).slice(a,b,mime)
+    }
+    if(!bank[k])throw Error('缺少资源 '+k)
+    return queueFetch(k,priority)
+}
+async function fetchResource(k){
     let note
+    const t=performance.now(),expected=bank.sizes[k],intro=k==='starter'
+    let resumeAt=0,chunks=[]
     for(let i=0;i<3;i++){
         const abort=new AbortController()
-        let timer=setTimeout(()=>abort.abort(),32000)
+        let timer
+        const active=()=>{clearTimeout(timer);timer=setTimeout(()=>abort.abort(),45000)}
+        active()
         try{
-            const resp=await fetch(link,{signal:abort.signal,credentials:'same-origin',cache:i?'reload':'default'})
+            const headers=resumeAt?{Range:'bytes='+resumeAt+'-'}:{}
+            const resp=await fetch(bank[k],{signal:abort.signal,credentials:'same-origin',headers,cache:i?'reload':'default',priority:intro?'high':'auto'})
             if(!resp.ok)throw Error(resp.status)
-            const blob=await resp.blob()
-            if(blob.size!==bank.sizes[k])throw Error('数据不完整')
+            if(resp.status!==206){chunks=[];resumeAt=0}
+            else if(!resp.headers.get('content-range')?.startsWith('bytes '+resumeAt+'-')){chunks=[];resumeAt=0;throw Error('分段下载不完整')}
+            if(resp.body?.getReader){
+                const input=resp.body.getReader()
+                for(;;){
+                    const {value,done}=await input.read()
+                    if(done)break
+                    active()
+                    chunks.push(value)
+                    resumeAt+=value.byteLength
+                    if(intro&&!g.ready)showLoad(Math.min(73,12+Math.round(61*resumeAt/expected)))
+                }
+            }else chunks.push(await resp.blob())
+            const blob=new Blob(chunks,{type:resp.headers.get('content-type')||'application/octet-stream'})
+            if(blob.size!==expected){if(blob.size>expected){chunks=[];resumeAt=0}throw Error('数据不完整')}
+            if(intro)openingRate=1000*expected/Math.max(1,performance.now()-t)
             return blob
         }catch(e){
             note=e.message
-            await new Promise(resolve=>setTimeout(resolve,250*(i+1)**2))
+            if(i<2)await new Promise(resolve=>setTimeout(resolve,300*(i+1)**2))
         }finally{clearTimeout(timer)}
     }
     throw Error('网络载入失败 · '+k+'（'+note+'）')
@@ -1209,10 +1272,11 @@ async function decodeImage(blob){
     try{img.src=url;await img.decode();return img}finally{URL.revokeObjectURL(url)}
 }
 async function imageAsset(k){return decodeImage(await resource(k))}
-async function loadTiles(scene,show){
+async function loadTiles(scene,show,first=false){
     let next=0,done=0
-    const tiles=bank.tiles
-    const logo=imageAsset('seal').then(img=>{
+    const tiles=first?{pieces:[['opening']]}:bank.tiles
+    let tri=0
+    const logo=imageAsset(first?'sealSmall':'seal').then(img=>{
         const gl=scene.gl,t=gl.TEXTURE_2D
         gl.bindTexture(t,scene.seal)
         gl.texImage2D(t,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img)
@@ -1221,7 +1285,7 @@ async function loadTiles(scene,show){
     })
     const task=async()=>{
         while(next<tiles.pieces.length){
-            let n=next++,part=tiles.pieces[n],data=await unpack(part[0])
+            let n=next++,part=tiles.pieces[n],data=await unpack(part[0],first?0:2)
             const u=new Uint8Array(data),stop=u.indexOf(10)
             const info=JSON.parse(new TextDecoder().decode(u.subarray(0,stop)))
             let cursor=stop+1
@@ -1243,14 +1307,19 @@ async function loadTiles(scene,show){
                 const colours=new Uint32Array(data.slice(cursor,cursor+=4*verts))
                 const pts=decode(new Float32Array(verts*3),3,1/4096),ix=decode(new Uint32Array(length),1,1)
                 const uv=tex?decode(new Float32Array(verts*2),2,1/65536):null
+                tri+=length*count/3
+                if(plantBed(scene,name,entities))continue
+                if(first&&treeGroup(scene,name,entities,pts,colours,ix))continue
                 scene.sets.push(scene.bind(pts,colours,uv,ix,entities,name))
+                if(!first&&length>55000)await yieldPage()
             }
             if(cursor!==data.byteLength)throw Error('场景数据不完整')
-            show(12+Math.round(17*++done/tiles.pieces.length))
+            show(first?76:Math.round(100*++done/tiles.pieces.length))
         }
     }
     await Promise.all([logo,task(),task(),task()])
-    canvas.dataset.triangles=String(tiles.triangles)
+    canvas.dataset.triangles=String(tri)
+    canvas.dataset.detail=first?'first':'complete'
     canvas.dataset.meshes=String(scene.sets.length)
 }
 function registerOffline(){
@@ -1440,6 +1509,10 @@ function unzipLocal(data){
 let loadingPerson=0,textureChange=false,highArt=false
 async function openPortrait(i){
     let id=models[i][0]
+    if(onlineGame){
+        renderer.actor.upgrade(id,true)
+        refineWardrobe()
+    }
     if(!onlineGame||renderer.actor.models[id]){begin('portrait',i);return}
     const ticket=++loadingPerson,origin=g.mode
     const cancel=()=>{++loadingPerson;if(origin==='portrait')closePanel();else showPeople()}
@@ -1449,42 +1522,117 @@ async function openPortrait(i){
     if(ok)begin('portrait',i)
     else{cancel();toast('网络有些慢，稍后再试')}
 }
-async function refreshTextures(){
-    if(!onlineGame||!g.ready||textureChange||highArt===(g.quality>=2))return
-    textureChange=true
-    const scene=renderer,gl=scene.gl,hi=g.quality>=2,suffix=hi?'High':''
-    if(hi)toast('正在载入高清材质')
-    const updates=[]
-    try{
-        for(const [object,key,prefix,index,size,n] of [
-            [scene,'fabric','fabric',0,hi?1024:bank.fabric,8],
-            [scene.actor,'skin','tex',0,hi?2048:bank.skin,2],
-            [scene.actor,'garb','tex',2,hi?1024:bank.garb,15]
-        ]){
-            const texture=await imageTex(gl,prefix,index,size,n,suffix)
-            updates.push([object,key,texture])
-        }
-        for(const [obj,key,tex] of updates){
-            const old=obj[key];obj[key]=tex;gl.deleteTexture(old)
-        }
-        scene.captured.saved=false
-        highArt=hi
-        if(hi)toast('高清材质已载入')
-    }catch{
-        for(const [obj,key,tex] of updates)gl.deleteTexture(tex)
-        toast('保留现有材质，联网后可重试')
-    }finally{
-        textureChange=false
-    }
-    if(highArt===hi&&hi!==(g.quality>=2))refreshTextures()
+let artLevel=0,wardrobe=0,faceDetail=false,wardrobeBusy=null
+async function refineWardrobe(){
+    if(!onlineGame||!g.ready)return
+    if(wardrobeBusy)return wardrobeBusy
+    const actor=renderer.actor,gl=renderer.gl
+    const need=g.quality>=2?2:1
+    if(wardrobe===need&&faceDetail)return
+    const suffix=need===2?'High':''
+    wardrobeBusy=(async()=>{
+        try{
+            if(wardrobe!==need){
+                const a=await imageTex(gl,'tex',0,need===2?2048:bank.skin,2,suffix)
+                gl.deleteTexture(actor.skin);actor.skin=a
+                const b=await imageTex(gl,'tex',2,need===2?1024:bank.garb,15,suffix)
+                gl.deleteTexture(actor.garb);actor.garb=b
+                wardrobe=need
+            }
+            if(!faceDetail){
+                for(const key of ['A','B']){
+                    const img=await imageAsset('face'+key),t=gl.TEXTURE_2D
+                    gl.bindTexture(t,actor.complexion[key]);gl.texImage2D(t,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img)
+                    gl.generateMipmap(t);img.close?.()
+                }
+                faceDetail=true
+            }
+        }catch(e){console.warn('保留当前衣物材质',e.message)}
+        finally{wardrobeBusy=null}
+    })()
+    return wardrobeBusy
 }
-async function rememberFirstVisit(){
-    if(!isSecureContext||!navigator.serviceWorker)return
-    const profile=await navigator.serviceWorker.ready
-    if(!profile.active)return
-    // Only already requested assets are copied. Larger optional packages wait for player input.
-    const urls=performance.getEntriesByType('resource').map(e=>e.name).filter(x=>x.startsWith(profile.scope+'assets/'))
-    profile.active.postMessage({type:'visited',urls})
+async function refreshTextures(){
+    if(!onlineGame||!g.ready||textureChange)return
+    textureChange=true
+    const scene=renderer,gl=scene.gl,hi=g.quality>=2,need=hi?2:1
+    if(hi&&artLevel<2)toast('正在载入高清材质')
+    try{
+        if(artLevel!==need){
+            const tex=await imageTex(gl,'fabric',0,hi?1024:bank.fabric,8,hi?'High':'')
+            const old=scene.fabric;scene.fabric=tex;gl.deleteTexture(old)
+            scene.captured.saved=false;artLevel=need
+        }
+        if(hi||g.mode==='portrait'||openingRate>210000||wardrobe>1){
+            await refineWardrobe()
+            if(hi&&wardrobe!==need&&g.quality>=2)await refineWardrobe()
+        }
+        highArt=artLevel===2&&wardrobe===2
+        if(hi&&highArt)toast('高清材质已载入')
+    }catch(e){
+        if(hi)toast('保留现有材质，联网后可重试')
+    }finally{textureChange=false}
+    if(hi!==(g.quality>=2))refreshTextures()
+}
+function releaseGroups(gl,sets){
+    for(const mesh of sets){
+        gl.deleteVertexArray(mesh.vao)
+        for(const buf of mesh.owned)gl.deleteBuffer(buf)
+    }
+}
+async function refineBuildings(){
+    const scene=renderer,gl=scene.gl
+    if(!scene.sets.some(s=>s.intro))return
+    const loaded={sets:[],gl,bind:scene.bind.bind(scene),seal:gl.createTexture()}
+    try{
+        await loadTiles(loaded,()=>{})
+    }catch(err){
+        releaseGroups(gl,loaded.sets)
+        gl.deleteTexture(loaded.seal);throw err
+    }
+    const old=scene.sets.filter(s=>s.intro)
+    scene.sets=[...loaded.sets,...scene.sets.filter(s=>!s.intro)]
+    gl.deleteTexture(scene.seal);scene.seal=loaded.seal
+    releaseGroups(gl,old)
+    scene.fieldCtr=[9e3,0,0];scene.captured.saved=false
+    scene.shadowMap()
+}
+async function refineSite(){
+    const scene=renderer,gl=scene.gl
+    await nav.load()
+    const map=new Image()
+    map.src=picture('plan');await map.decode()
+    const thumb=planImage.src
+    planImage.src=map.src
+    if(thumb.startsWith('blob:'))URL.revokeObjectURL(thumb)
+    const bit=await imageAsset('shade')
+    gl.bindTexture(gl.TEXTURE_2D,scene.shade)
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,bit)
+    gl.generateMipmap(gl.TEXTURE_2D);bit.close?.()
+    scene.captured.saved=false
+}
+let refinementPending=false
+async function refineCampus(){
+    if(refinementPending||!g.ready)return
+    refinementPending=true
+    const safe=p=>p.catch(e=>console.warn('继续使用基础场景',e.message))
+    try{
+        registerOffline()
+        // All first-person controls, navigation and the playable character are ready.
+        const people=renderer.actor
+        people.want('walk')
+        if(openingRate>240000){
+            await Promise.all([safe(refineBuildings()),refreshTextures(),safe(refineSite())])
+        }else{
+            await safe(refineBuildings());await refreshTextures()
+            await safe(refineSite())
+        }
+        if(audio.started)audio.loadTheme()
+        if(g.quality!==1&&!navigator.connection?.saveData){
+            await people.upgrade(g.avatar)
+            await refineWardrobe()
+        }
+    }finally{refinementPending=false}
 }
 function connectionCard(){
     const link=new URL('./',location.href).href
@@ -1553,6 +1701,22 @@ async function downloadAll(){
 
 // Screen-scale simplification leaves the campus lettering, emblem and the body of each building intact.
 // Full data stays resident; the portrait camera and the shutter can always request the sharp version.
+function architecture(name,pts,colors,full,group,instances){
+    if(full.length<4200||instances>1||![2,3,4,5,6,12].includes(group)||/正门|阅览|^二 |^标准跑道|草坪/.test(name))return null
+    const result=new Uint32Array(full.length)
+    let n=0
+    for(let i=0;i<full.length;i+=3){
+        const k=colors[full[i]]>>>24
+        const a=full[i]*3,b=full[i+1]*3,c=full[i+2]*3
+        const u=pts[b]-pts[a],v=pts[b+1]-pts[a+1],w=pts[b+2]-pts[a+2]
+        const x=pts[c]-pts[a],y=pts[c+1]-pts[a+1],z=pts[c+2]-pts[a+2]
+        const I=v*z-y*w,J=w*x-z*u,K=u*y-v*x
+        const area=k===1||k===2?1.86:k===7?5:k===11?3.2:7.5
+        if(I*I+J*J+K*K<area*area)continue
+        result[n++]=full[i];result[n++]=full[i+1];result[n++]=full[i+2]
+    }
+    return n<full.length*.8&&n>18?result.subarray(0,n):null
+}
 function smallFaces(name,pts,colors,full){
     if(full.length<270||/正门校名|^一 |远山|山麓|阅览/.test(name))return full
     if(/内庭护栏|^阳台|^单车|^阳伞/.test(name))return new Uint32Array(0)
@@ -1562,8 +1726,10 @@ function smallFaces(name,pts,colors,full){
     let n=0
     for(let i=0;i<full.length;i+=3){
         let k=colors[full[i]]>>>24
-        if(k===16){
-            if(Math.floor(i/6)%10%3)continue
+        if(k===18){
+            if(Math.floor(i/6)%6>2)continue
+        }else if(k===16){
+            if(Math.floor(i/6)%10%5)continue
         }else if(k!==6&&k!==4&&k!==15&&k!==13){
             let a=full[i]*3,b=full[i+1]*3,c=full[i+2]*3
             let u=pts[b]-pts[a],v=pts[b+1]-pts[a+1],w=pts[b+2]-pts[a+2]
@@ -1577,7 +1743,7 @@ function smallFaces(name,pts,colors,full){
     return n<full.length*.93?result.subarray(0,n):full
 }
 function lodRange(name){
-    if(/正门 ·/.test(name))return 13.1
+    if(/正门 ·/.test(name))return 6.5
     if(/矮篱|水岸|灌木|树岛/.test(name))return 11
     if(/^(榕树|香樟|朴树|粉花树|小叶榄仁|新叶|山麓)/.test(name))return 29
     if(/^阳台|内庭护栏/.test(name))return 49
@@ -1593,8 +1759,22 @@ const lookAt=(a,b)=>Math.atan2(b.x-a.x,a.y-b.y)
 const facing=(heading,pitch)=>[Math.sin(heading)*Math.cos(pitch),Math.sin(pitch),-Math.cos(heading)*Math.cos(pitch)]
 const cell=(x,y)=>Math.round(x*2)+Math.round(y*2)*2304
 const nav={
-    async load(){
-        await Promise.all(['walk','roof','clearance'].map(async k=>this[k]=new Uint8Array(await unpack(k+'Grid'))))
+    async load(first=false){
+        const fields={}
+        await Promise.all(['walk','roof','clearance'].map(async k=>{
+            const raw=new Uint8Array(await unpack(k+'Grid'+(first?'First':''),first?0:2))
+            if(!first||k==='walk'){fields[k]=raw;return}
+            const step=k==='roof'?8:4,w=k==='roof'?2304:1152
+            const dst=fields[k]=new Uint8Array(raw.length*step*step)
+            for(let i=0;i<raw.length;i++){
+                let row=Math.floor(i/(w/step)),col=i%(w/step)
+                for(let j=0;j<step;j++){
+                    let a=(row*step+j)*w+col*step
+                    dst.fill(raw[i],a,a+step)
+                }
+            }
+        }))
+        Object.assign(this,fields)
     },
     floor(x,y){return this.walk[cell(x,y)]||0},
     height(x,y){return Math.max(0,this.floor(x,y)-1)*.01},
@@ -1745,23 +1925,28 @@ void main(){xy=vec2((gl_VertexID<<1)&2,gl_VertexID&2)*2.-1.;gl_Position=vec4(xy,
 class World extends Renderer{
     async init(show){
         const gl=this.gl
-        this.captured=new Scenery(this);this.weatherFX=new Weather(this)
+        this.captured=new Scenery(this);this.weatherFX=new Weather(this);this.edges=new EdgeFilter(this)
         this.near=staticDepth(gl,lowMem?1024:2048);this.humans=staticDepth(gl,lowMem?1024:1536)
         this.mirror=lowMem?colourBuffer(gl,448,252):colourBuffer(gl,704,396)
+        this.lightProgram=compile(gl,vertex,shader.lighting+shader.rapid)
+        this.simpleU=useUniforms(gl,this.lightProgram)
         this.sky=compile(gl,skyVertex,shader.lighting+shader.sky)
         this.skyU=useUniforms(gl,this.sky);this.cityU=useUniforms(gl,this.lit);this.greenU=useUniforms(gl,this.leafProgram)
         this.fieldCtr=[9e3,0,0];this.closeVP=this.actorVP=this.sunVP
-        this.branch=createBranch(gl);this.actor=new Actors(this)
+        this.branch=createBranch(gl);this.hedge=hedgeAtlas(gl);this.actor=new Actors(this)
         show(12)
-        const fabric=onlineGame?imageTex(gl,'fabric',0,bank.fabric,8):null
-        await Promise.all([nav.load(),onlineGame?loadTiles(this,show):unpack('land').then(b=>this.load(b))]);landscape(this);forest(this);buildMail(this)
+        if(onlineGame)await resource('starter',0)
+        const fabric=onlineGame?imageTex(gl,'fabric',0,128,8,'First'):null
+        await Promise.all([nav.load(onlineGame),onlineGame?loadTiles(this,show,true):unpack('land').then(b=>this.load(b))])
+        if(onlineGame)for(const s of this.sets)s.intro=true
+        landscape(this);forest(this);buildMail(this)
         this.shade=gl.createTexture()
-        const bit=await imageAsset('shade')
+        const bit=await imageAsset(onlineGame?'shadeSmall':'shade')
         gl.bindTexture(gl.TEXTURE_2D,this.shade)
         gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,bit);gl.generateMipmap(gl.TEXTURE_2D);bit.close?.()
-        show(31)
+        show(onlineGame?78:31)
         this.fabric=await (fabric||imageTex(gl,'fabric',0,1024,8))
-        show(42)
+        show(onlineGame?80:42)
         await this.actor.load(show)
         this.shadowMap()
         show(98)
@@ -1809,22 +1994,38 @@ class World extends Renderer{
     scene(f,reverse){
         const gl=this.gl
         this.width=reverse?this.mirror.w:canvas.width;this.height=reverse?this.mirror.h:canvas.height
-        gl.bindFramebuffer(gl.FRAMEBUFFER,reverse?this.mirror.fbo:this.captured.enabled?this.captured.fbo:null)
+        gl.bindFramebuffer(gl.FRAMEBUFFER,reverse?this.mirror.fbo:this.captured.enabled?this.captured.fbo:this.output)
         gl.viewport(0,0,this.width,this.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
-        gl.useProgram(this.lit)
+        gl.useProgram(this.rapid?this.lightProgram:this.lit)
         this.texture(0,this.atlas);this.texture(1,this.seal);this.texture(2,this.near.tex);this.texture(3,this.humans.tex)
         this.texture(4,this.fabric,true);this.texture(5,this.shade);this.texture(6,reverse?this.seal:this.mirror.tex)
-        const u=this.cityU
+        const u=this.rapid?this.simpleU:this.cityU
         this.common(u,f)
         this.texture(10,this.branch);gl.uniform1i(u.leaves,10);gl.uniform1i(u.emblem,1);gl.uniform1i(u.occlusion,5);gl.uniform1i(u.mirror,6)
         gl.uniform1i(u.reflectOn,!reverse&&this.water);gl.uniform1i(u.upside,reverse);gl.uniform1i(u.stage,0)
         const walls=planes(f.clip)
         let count=0
-        for(let s of this.sets){
+        const solids=[]
+        for(const s of this.sets)if(!s.green){
+            const b=s.bounds[0]
+            if(s.bounds.length===1&&!visible(b,walls))continue
+            s.order=s.group===13?100000:s.group===7?65:
+                Math.max(0,Math.hypot(b.center[0]-f.eye[0],b.center[1]-f.eye[1],b.center[2]-f.eye[2])-b.radius*.64)
+            solids.push(s)
+        }
+        solids.sort((a,b)=>a.order-b.order)
+        for(let s of solids){
             if(s.reduced&&(reverse||Math.hypot(...sub(s.bounds[0].center,f.eye))>72))continue
             count+=this.draw(s,f,walls,reverse||f.eye[1]>97)
         }
         gl.uniform1i(u.stage,1);this.draw(this.floor)
+        gl.useProgram(this.leafProgram)
+        this.common(this.greenU,f)
+        gl.uniform1i(this.greenU.leaves,10)
+        for(let shrubs of [false,true]){
+            this.texture(10,shrubs?this.hedge:this.branch)
+            for(let s of this.sets)if(s.green&&s.bed===shrubs)count+=this.draw(s,f,walls,reverse||f.eye[1]>78)
+        }
         
         gl.bindVertexArray(null)
         gl.useProgram(this.sky)
@@ -1844,11 +2045,14 @@ class World extends Renderer{
         this.stock=g.mode==='race'?0:portrait.film
         this.rain=g.weather===2&&g.mode!=='race'?1:0
         this.mist=g.weather===1&&g.mode!=='race'?1:this.rain
+        this.rapid=this.detail<.927&&g.mode!=='portrait'
+        this.output=this.edges.begin()
         this.actor.filter(field,people)
         this.shadows(field)
         let lake=pos([282,456,.09])
         this.water=this.detail>.68&&Math.hypot(...sub(lake,field.eye))<111&&visible({center:lake,radius:66},planes(field.clip))
         this.water=this.water||this.rain&&this.detail>.66&&field.eye[1]<18
+        if(this.rapid)this.water=false
         const portraitMode=g.mode==='portrait'
         const cache=this.captured
         const reused=cache.prepare(field,tick,portraitMode,time)
@@ -1877,6 +2081,7 @@ class World extends Renderer{
             this.actor.draw(field,false)
         }
         this.weatherFX.paint(field)
+        if(this.output)this.edges.apply()
         if(!canvas.dataset.ready){
             let error=gl.getError()
             if(error)throw Error('WebGL '+error)
@@ -1939,6 +2144,37 @@ class Weather{
     }
 }
 
+class EdgeFilter{
+    constructor(scene){
+        const gl=this.gl=scene.gl
+        this.program=compile(gl,skyVertex,shader.edges)
+        this.u=useUniforms(gl,this.program)
+    }
+    begin(){
+        const gl=this.gl,{width:w,height:h}=canvas
+        const enabled=g.quality>=2||(g.quality===0&&g.power>.52)
+        if(!enabled||w*h>(lowMem?1760000:4148000))return null
+        let b=this.buffer
+        if(!b||b.w!==w||b.h!==h){
+            if(b){
+                gl.deleteTexture(b.tex);gl.deleteRenderbuffer(b.depth);gl.deleteFramebuffer(b.fbo)
+            }
+            b=this.buffer=colourBuffer(gl,w,h)
+        }
+        return b.fbo
+    }
+    apply(){
+        const {gl,u,buffer:b}=this
+        gl.bindFramebuffer(gl.FRAMEBUFFER,null)
+        gl.disable(gl.DEPTH_TEST)
+        gl.useProgram(this.program);gl.bindVertexArray(null)
+        gl.activeTexture(gl.TEXTURE14);gl.bindTexture(gl.TEXTURE_2D,b.tex)
+        gl.uniform1i(u.sceneColor,14);gl.uniform2f(u.texel,1/b.w,1/b.h)
+        gl.drawArrays(gl.TRIANGLES,0,3)
+        gl.enable(gl.DEPTH_TEST)
+    }
+}
+
 // Store opaque scenery and view-space depth when the tripod is at rest.
 // A fresh light-space character pass is reconstructed every frame, including contact shadows.
 class Scenery {
@@ -1989,7 +2225,7 @@ class Scenery {
     }
     composite(field,focus){
         const e=this.e,gl=this.gl,u=this.u
-        gl.bindFramebuffer(gl.FRAMEBUFFER,null)
+        gl.bindFramebuffer(gl.FRAMEBUFFER,e.output)
         gl.viewport(0,0,this.w,this.h);gl.clear(gl.DEPTH_BUFFER_BIT)
         gl.useProgram(this.program)
         e.texture(11,this.color);e.texture(12,this.z);e.texture(3,e.humans.tex)
@@ -2098,15 +2334,138 @@ function forest(e){
         q.push(a,a+1,a+2,a+2,a+1,a+3)
     }
     let trees=[]
-    for(let k=0;k<770;k++){
+    for(let k=0;k<529;k++){
         let x=r()*1710-855,y=r()*1460-785
         if((x>-494&&x<519&&y>-375&&y<300)||Math.hypot(x,y+44)>813)continue
-        for(let j=0;j<14;j++){
+        for(let j=0;j<9;j++){
             let s=.38+r()*1.24
             trees.push({matrix:transform({translation:[x+r()*64-32,-4.4,y+r()*42-21],scale:[s,s,s]}),group:13})
         }
     }
     e.sets.push(e.bind(new Float32Array(g),new Uint32Array(c),new Float32Array(uv),new Uint32Array(q),trees,'山麓'))
+}
+
+// One botanical atlas for all hedges. The shader reads green as self-shadowing,
+// red as the sunlit half of a folded leaf and blue as the vein mask.
+function hedgeAtlas(gl){
+    const c=document.createElement('canvas')
+    c.width=c.height=512
+    const ctx=c.getContext('2d'),r=randomStream(244171)
+    for(let i=0;i<98;i++){
+        const t=i*2.4,f=Math.sqrt(1-i/98),x=256+f*160*Math.cos(t),y=256+f*175*Math.sin(t)
+        let a=r()*twopi,s=.54+.45*r(),size=39*s
+        const u=Math.cos(a)*size,v=Math.sin(a)*size
+        ctx.strokeStyle='#626345';ctx.lineWidth=2.4
+        ctx.beginPath();ctx.moveTo(x-u*.42,y-v*.42);ctx.lineTo(x+u,y+v);ctx.stroke()
+        for(let j=0;j<5;j++){
+            const o=.09+j*.19
+            ctx.save();ctx.translate(x+o*u,y+o*v);ctx.rotate(a+(j===4?0:(j%2?1:-1)*(.61+r()*.98)))
+            const L=(25+r()*40)*s,W=L*(.137+.188*r()),V=.43+.475*r()+i*.00091
+            const col=(t,k,d)=>'rgb('+Math.floor(t*255)+','+Math.floor(k*V*225)+','+Math.floor(d*255)+')'
+            for(let n of [-1,1]){
+                const gradient=ctx.createLinearGradient(0,0,L,n*W*.4)
+                gradient.addColorStop(0,col(.44+n*.25,.63,.16))
+                gradient.addColorStop(.64,col(.47+n*.29,1+n*.14,.13))
+                gradient.addColorStop(1,col(.52+n*.21,1.08+n*.12,.12))
+                ctx.fillStyle=gradient;ctx.beginPath();ctx.moveTo(0,-n*.7)
+                ctx.bezierCurveTo(L*.25,n*W,L*.65,n*W*1.51,L,0)
+                ctx.lineTo(L*.7,-n);ctx.closePath();ctx.fill()
+            }
+            ctx.strokeStyle=col(.57,1.2,.94);ctx.lineWidth=.91
+            ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(L*.84,0);ctx.stroke()
+            ctx.restore()
+        }
+    }
+    const tex=gl.createTexture(),t=gl.TEXTURE_2D
+    gl.bindTexture(t,tex);gl.texImage2D(t,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c)
+    gl.texParameteri(t,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
+    gl.texParameteri(t,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE)
+    gl.texParameteri(t,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)
+    gl.generateMipmap(t)
+    return tex
+}
+const shrubPattern=/^(灌木|矮篱|校门小叶黄杨)/
+function plantBed(e,name,entities){
+    if(!shrubPattern.test(name))return false
+    // Only the original planting positions cross the network.
+    if(e.writing){
+        e.bind(new Float32Array(0),new Uint32Array(0),null,new Uint32Array(0),entities,name)
+        return true
+    }
+    const gate=name.startsWith('校门'),border=name.startsWith('矮篱')
+    const r=randomStream(195635+name.charCodeAt(0)*379+name.charCodeAt(name.length-1)*24511)
+    const p=[],c=[],ix=[],uv=[]
+    const sprig=(x,y,z,w,h,a,v,colour)=>{
+        const base=c.length,X=Math.cos(a),Z=Math.sin(a),sin=Math.sin(v),cos=Math.cos(v)
+        for(let k=0;k<4;k++){
+            const i=(k&1?1:-1)*w,j=(k&2?1:-1)*h
+            p.push(x+X*i-Z*sin*j,y+cos*j,z+Z*i+X*sin*j)
+            c.push(colour);uv.push(k&1,k>>1)
+        }
+        ix.push(base,base+1,base+2,base+1,base+2,base+3)
+    }
+    const n=gate?99:border?18:28
+    for(let i=0;i<n;i++){
+        let x,y,z,wi
+        if(gate){
+            let a=i*2.399,q=Math.sqrt((i+.5)/n)
+            x=2.28*Math.cos(a)*q;z=5.77+1.63*Math.sin(a)*q
+            y=.59+.135*(1-q)+.047*Math.sin(x*5)+r()*.056
+            wi=.336
+        }else if(border){
+            x=-2.19+4.38*i/(n-1);z=(i%2?-.183:.183)+(r()-.5)*.12
+            y=.234+r()*.045+.021*Math.sin(x*3)
+            wi=.365
+        }else{
+            let a=i*2.399,q=Math.sqrt((i+.33)/n)
+            x=1.42*Math.cos(a)*q;z=.853*Math.sin(a)*q
+            y=.32+.34*(1-q)+r()*.14+.05*Math.cos(x*4)
+            wi=.49
+        }
+        // Base crosses and smaller upward-facing shoots around the crown, no solid proxy balls.
+        const rot=r()*Math.PI
+        for(let j=0;j<6;j++){
+            const k=j*2.39+rot,R=j<3?.08:.53
+            const sx=x+R*wi*Math.cos(k),sz=z+R*wi*Math.sin(k),sy=y+(j<3?-.047:.31*wi)+r()*.065
+            const w=wi*(j<3?1.37:.816)*(.90+.22*r())
+            const tilt=j<2?.35*r():j===2?1.43:.54+1.3*r()
+            let h=(j<2?.90:1.14)*w
+            if(j<2)h=Math.max(h,gate?.413:border?.28:.46)
+            const age=r(),s=j<2?.72:j===2?.89:1.08
+            const R0=gate?56:border?51:46,B0=gate?50:51,G0=gate?94:border?99:95
+            const tint=Math.round(s*(R0+35*age))+(Math.round(s*(G0+30*age))<<8)+(Math.round(s*(B0+13*age))<<16)+(18<<24)
+            sprig(sx,sy,sz,w,h,k,tilt,tint)
+        }
+    }
+    e.sets.push(e.bind(new Float32Array(p),new Uint32Array(c),new Float32Array(uv),new Uint32Array(ix),entities,name))
+    return true
+}
+function gateGeometry(e,name,entities,pts,colors,ix){
+    if(!name.startsWith('正门 ·'))return ix
+    plantBed(e,'校门小叶黄杨',entities)
+    // The two perforated metal panels used to contain 160k triangles, causing them
+    // to disappear in the far mesh. Use anti-aliased perforations at every distance.
+    const p=[],c=[],q=[]
+    for(const d of [-1,1]){
+        const a=c.length
+        for(let top of [0,1])for(let sign of [-1,1]){
+            p.push(sign*(top?3.13:.83),top?6.334:.958,d*3.992)
+            c.push(0x14c4c5bf)
+        }
+        q.push(a,a+1,a+2,a+1,a+2,a+3)
+    }
+    e.sets.push(e.bind(new Float32Array(p),new Uint32Array(c),null,new Uint32Array(q),entities,'校门金属网'))
+    let n=0
+    for(let i=0;i<ix.length;i+=3){
+        const tag=colors[ix[i]]>>>24
+        if(tag===3)continue
+        if(tag===21){
+            const v=ix[i]*3
+            if(Math.abs(Math.abs(pts[v+2])-3.988)<.011&&Math.abs(pts[v])<3.15)continue
+        }
+        ix[n++]=ix[i];ix[n++]=ix[i+1];ix[n++]=ix[i+2]
+    }
+    return ix.subarray(0,n)
 }
 
 // Animated student meshes. Positions and normals are decoded on the GPU, four samples per clip.
@@ -2130,14 +2489,19 @@ void main(){if((spec.x==3.||spec.x==4.)&&texture(garb,vec3(uv,spec.y)).a<.3)disc
         this.complexion={};this.waiting=new Map();this.nextTry={};this.queue=[];this.busy=0
         const face=async key=>{
             const map=this.complexion[key]=gl.createTexture(),t=gl.TEXTURE_2D
-            const m=await imageAsset('face'+key)
+            const m=await imageAsset('face'+key+(onlineGame?'First':''))
             gl.bindTexture(t,map);gl.texImage2D(t,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,m);gl.generateMipmap(t);m.close?.()
             gl.texParameteri(t,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
         }
         if(onlineGame){
             let n=0
-            const tick=()=>show(42+Math.round(++n*11))
-            await Promise.all([face('A').then(tick),face('B').then(tick),imageTex(gl,'tex',0,bank.skin,2).then(tex=>{this.skin=tex;tick()}),imageTex(gl,'tex',2,bank.garb,15).then(tex=>{this.garb=tex;tick()})])
+            this.upgrading=new Map()
+            const tick=()=>show(80+Math.round(++n*3))
+            await Promise.all([face('A').then(tick),face('B').then(tick),
+                imageTex(gl,'tex',0,128,2,'First').then(tex=>{this.skin=tex;tick()}),
+                imageTex(gl,'tex',2,128,15,'First').then(tex=>{this.garb=tex;tick()})])
+            await this.fetchModel('jade',0)
+            show(96)
             return
         }
         for(let key of ['A','B'])await face(key)
@@ -2148,17 +2512,36 @@ void main(){if((spec.x==3.||spec.x==4.)&&texture(garb,vec3(uv,spec.y)).a<.3)disc
             show(Math.round(53+(i+1)*4.1))
         }
     }
-    async fetchModel(id){
-        const m=rigOf(id)
-        const [part,wisps]=await Promise.all([unpack(id).then(b=>unpackActor(b,m,lowMem?2:1)),unpack(id+'Hair')])
-        this.prepare(part.m,part.bytes,part.mask,part.packed)
-        await this.strands.prepare(this.models[id],part.skull,wisps)
+    async fetchModel(id,priority=3){
+        const data=await unpack(id+'Preview',priority)
+        const part=await unpackActor(data,bank.small[id],1)
+        if(!this.models[id])this.prepare(part.m,part.bytes,part.mask,part.packed)
+    }
+    upgrade(id,immediate=false){
+        if(!onlineGame||this.models[id]&&!this.models[id].preview)return Promise.resolve(true)
+        if(this.upgrading.has(id))return this.upgrading.get(id)
+        const detail=(async()=>{
+            const priority=immediate?0:4
+            try{
+                const data=await unpack(id,priority)
+                const part=await unpackActor(data,rigOf(id),lowMem?2:1)
+                const wisps=await unpack(id+'Hair',priority)
+                this.prepare(part.m,part.bytes,part.mask,part.packed)
+                await this.strands.prepare(this.models[id],part.skull,wisps)
+                return true
+            }catch(e){
+                console.warn('保留当前人物精度',id,e.message)
+                return false
+            }finally{this.upgrading.delete(id)}
+        })()
+        this.upgrading.set(id,detail)
+        return detail
     }
     pump(){
         if(!this.queue.length||this.busy>=2)return
         let id=this.queue.shift()
         this.busy++
-        this.fetchModel(id).then(()=>{
+        this.fetchModel(id,this.waiting.get(id).now?0:3).then(()=>{
             this.waiting.get(id).done(true)
         },err=>{
             this.nextTry[id]=performance.now()+9000
@@ -2169,12 +2552,13 @@ void main(){if((spec.x==3.||spec.x==4.)&&texture(garb,vec3(uv,spec.y)).a<.3)disc
     want(id,now=false){
         if(!onlineGame||this.models[id])return Promise.resolve(true)
         if(this.waiting.has(id)){
+            if(now){this.waiting.get(id).now=true;if(transfers.has(id+'Preview'))transfers.get(id+'Preview').priority=0}
             const i=this.queue.indexOf(id)
             if(now&&i>0)this.queue.unshift(this.queue.splice(i,1)[0])
             return this.waiting.get(id).result
         }
         if(!now&&this.nextTry[id]>performance.now())return Promise.resolve(false)
-        let o={}
+        let o={now}
         o.result=new Promise(done=>o.done=done)
         this.waiting.set(id,o)
         if(now)this.queue.unshift(id)
@@ -2184,11 +2568,12 @@ void main(){if((spec.x==3.||spec.x==4.)&&texture(garb,vec3(uv,spec.y)).a<.3)disc
     }
     prepare(m,bytes,second,live=null){
         const gl=this.engine.gl
+        const owned=[],makeBuffer=()=>{const v=gl.createBuffer();owned.push(v);return v}
         const vao=gl.createVertexArray()
         gl.bindVertexArray(vao)
         const stride=512*m.rows
         const length=m.vertices*16
-        gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Uint8Array(bytes,0,length),gl.STATIC_DRAW)
+        gl.bindBuffer(gl.ARRAY_BUFFER,makeBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Uint8Array(bytes,0,length),gl.STATIC_DRAW)
         const ix=new Uint16Array(bytes,length,m.indices),material=new Uint8Array(bytes,0,length),sorted=new Uint16Array(m.indices)
         let solid=0,alpha=0
         for(let i=0;i<ix.length;i+=3){
@@ -2197,13 +2582,13 @@ void main(){if((spec.x==3.||spec.x==4.)&&texture(garb,vec3(uv,spec.y)).a<.3)disc
             if(k===solid&&part!==3&&part!==11)solid+=3
             sorted[k]=ix[i];sorted[k+1]=ix[i+1];sorted[k+2]=ix[i+2]
         }
-        const ebo=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ebo)
+        const ebo=makeBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ebo)
         const att=(n,size,type,norm,offset)=>{
             gl.enableVertexAttribArray(n);gl.vertexAttribPointer(n,size,type,norm,16,offset)
         }
         att(0,1,gl.UNSIGNED_SHORT,false,0);att(1,2,gl.UNSIGNED_SHORT,true,2)
         att(2,2,gl.UNSIGNED_BYTE,false,6);att(3,4,gl.UNSIGNED_BYTE,true,8);att(4,1,gl.UNSIGNED_BYTE,true,12);att(5,1,gl.BYTE,true,13);att(6,1,gl.UNSIGNED_SHORT,false,14)
-        gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer())
+        gl.bindBuffer(gl.ARRAY_BUFFER,makeBuffer())
         gl.bufferData(gl.ARRAY_BUFFER,new Uint16Array(second),gl.STATIC_DRAW)
         gl.enableVertexAttribArray(7);gl.vertexAttribPointer(7,4,gl.UNSIGNED_SHORT,true,8,0)
         gl.bindVertexArray(null)
@@ -2248,7 +2633,12 @@ void main(){if((spec.x==3.||spec.x==4.)&&texture(garb,vec3(uv,spec.y)).a<.3)disc
         gl.bindTexture(t,poses)
         gl.texImage2D(t,0,gl.RGBA16I,1024,packed.length/4096,0,gl.RGBA_INTEGER,gl.SHORT,packed)
         gl.texParameteri(t,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(t,gl.TEXTURE_MAG_FILTER,gl.NEAREST)
-        this.models[m.id]={...m,eyes,vao,poses,stride,alpha,solid,reduced}
+        const old=this.models[m.id]
+        if(old){
+            gl.deleteVertexArray(old.vao);gl.deleteTexture(old.poses)
+            for(const b of old.owned)gl.deleteBuffer(b)
+        }
+        this.models[m.id]={...m,owned,eyes,vao,poses,stride,alpha,solid,reduced}
     }
     faceAt(p){
         const m=this.models[p.id]
@@ -2270,11 +2660,13 @@ void main(){if((spec.x==3.||spec.x==4.)&&texture(garb,vec3(uv,spec.y)).a<.3)disc
             p.d=Math.hypot(...v)
             return p.d<89*this.engine.detail&&(visible({center:add(p.world,[0,.92,0]),radius:1.4},walls)||p.d<5.5)
         }).sort((a,b)=>a.d-b.d).slice(0,lowMem?12:20).filter(p=>{
+            if(p.player&&onlineGame&&!this.models[p.id]){this.want(p.id,true);p.id='jade'}
             if(this.models[p.id])return true
             if(onlineGame)this.want(p.id,p.player||g.mode==='portrait');return false
         })
     }
     draw(f,depth){
+        if(!this.visible.length)return
         const e=this.engine,gl=e.gl,u=depth?this.v:this.u
         gl.useProgram(depth?this.shadow:this.program)
         if(!depth)e.common(u,f)
@@ -2369,6 +2761,7 @@ class Hair{
             const d=p.d*Math.tan(f.fov*.5)
             if(d>3.3*e.detail)continue
             const m=actors.models[p.id]
+            if(!m.hairVao)continue
             const skull=this.head(m,p.clip||0,p.t)
             if(p.blend){
                 const b=this.head(m,p.clipB,p.tB)
@@ -2392,10 +2785,11 @@ const audio={
     player:get('music'),enabled:true,ctx:null,started:false,
     unlock(){
         if(!this.enabled||document.hidden)return
-        if(!this.player.src)this.player.src=onlineGame?bank.bgm:'data:audio/mpeg;base64,'+bank.bgm
+        if(!onlineGame&&!this.player.src)this.player.src='data:audio/mpeg;base64,'+bank.bgm
+        if(onlineGame&&g.ready&&!this.player.src)this.loadTheme()
         this.started=true
         this.player.volume=.45
-        if(this.player.paused)this.player.play().catch(()=>{})
+        if(this.player.src&&this.player.paused)this.player.play().catch(()=>{})
         try{
             if(!this.ctx){
                 const ac=this.ctx=new AudioContext()
@@ -2411,6 +2805,15 @@ const audio={
             }
             if(this.ctx.state==='suspended')this.ctx.resume().catch(()=>{})
         }catch(e){}
+    },
+    async loadTheme(){
+        if(!onlineGame||this.sourcing||this.player.src||!this.enabled||!this.started&&!g.ready)return
+        this.sourcing=true
+        try{
+            const file=await resource('bgm',4)
+            this.player.src=URL.createObjectURL(file)
+            if(this.enabled&&!document.hidden)this.player.play().catch(()=>{this.started=false})
+        }catch{this.sourcing=false}
     },
     mute(){
         this.player.pause()
@@ -2464,7 +2867,8 @@ function viewOf(p,ang,tilt,degrees,aspect=innerWidth/innerHeight,near=.095){
 }
 const keys=new Set(),stick={x:0,y:0},pressed=(...args)=>args.some(k=>keys.has(k))
 const hero={x:309,y:695,z:2.1,a:0,pitch:0,face:0,az:0,el:0,fov:42,zoom:42,third:false,fly:false,vx:0,vy:0,vz:0,gait:0,run:0,speed:0,walking:0,running:0,offset:2.03}
-const g={mode:'home',panel:'',tick:0,goal:0,light:0,sun:.22,quality:0,avatar:'jade',sound:true,power:1,best:0,ready:false,debug:false,clean:false,focus:0,bank:[],photos:[],free:[],arrival:0}
+const paceNames=['散步','慢跑','快跑'],paces=[1.93,5.55,8.35]
+const g={pace:1,follow:false,mode:'home',panel:'',tick:0,goal:0,light:0,sun:.22,quality:0,avatar:'jade',sound:true,power:1,best:0,ready:false,debug:false,clean:false,focus:0,bank:[],photos:[],free:[],arrival:0}
 const limPitch=a=>limit(a,-1.41,1.39)
 const idleBlink=(t,key)=>{let f=frac(t/(3.64+key*.33)+key);return f<.049?Math.pow(Math.sin(Math.PI*f/.049),1.27):0}
 function goToSpot(i,first=false){
@@ -2476,6 +2880,7 @@ function goToSpot(i,first=false){
     h.pitch=h.el=b*(first?1:.67)
     h.zoom=h.fov=p.fov
     if(first){g.light=0;g.sun=exposures[0]}
+    if(g.follow&&!h.fly){h.third=true;h.el=h.pitch=-.11;h.fov=h.zoom=58;h.face=h.a}
     clearControls()
 }
 function setAim(){
@@ -2503,7 +2908,7 @@ function judge(s=spots[g.goal]){
 function changeView(){
     let h=hero
     if(h.fly&&!landHere())return
-    h.third=!h.third
+    h.third=!h.third;g.follow=h.third;savePrefs()
     h.zoom=h.third?58:spots[g.goal].fov
     if(h.third){h.el=-.107;h.face=h.a}
     else h.el=.072
@@ -2519,7 +2924,7 @@ function landHere(){
 function lift(){
     const h=hero
     if(h.fly){
-        if(landHere())toast('已降落到附近可通行的地面')
+        if(landHere()){h.third=g.follow;h.zoom=h.third?58:spots[g.goal].fov;h.el=h.third?-.11:.033;toast('已降落到附近可通行的地面')}
     }else{
         h.fly=true;h.third=false;h.vz=5;h.walking=h.running=0
         h.el=-.26;h.zoom=56;h.z=Math.max(h.z+3,nav.fly(h.x,h.y)+.8)
@@ -2544,10 +2949,28 @@ function walk(dt){
     let v=Number(pressed('KeyW'))-Number(pressed('KeyS'))-stick.y
     let t=Number(pressed('KeyE'))-Number(pressed('KeyQ'))
     const norm=Math.max(1,Math.hypot(u,v)),fast=pressed('ShiftLeft','ShiftRight')
-    const target=(h.fly?(fast?60:21.5):(fast?(h.third?4.12:6.7):(h.third?1.77:2.86)))/norm
-    const rate=h.fly?4.7:11
+    // Speed is in world units per second for both first and third person. A light thumb
+    // input always gives a walking pace, even while the selected pace is a run.
+    let pace=fast?9.25:paces[g.pace]
+    const target=(h.fly?(fast?72:27.5):pace)/norm
+    const rate=h.fly?5.2:14
     const ca=Math.cos(h.a),sa=Math.sin(h.a)
-    h.vx=damp(h.vx,(u*ca+v*sa)*target,rate,dt);h.vy=damp(h.vy,(u*sa-v*ca)*target,rate,dt)
+    let dx=u*ca+v*sa,dy=u*sa-v*ca
+    // The middle of the entry composition points straight at the solid planted island.
+    // Approach the open turnstiles gently, leaving sideways movement and the camera manual.
+    if(!h.fly&&v>.56&&Math.abs(u)<.13&&Math.abs(h.y-655)<31&&Math.abs(h.x-323)<23){
+        const X=h.x-323,Y=h.y-655,c=.945519,s=.325568
+        const lateral=X*c+Y*s,along=Y*c-X*s,forward=dx*s-dy*c
+        if(along>-5.7&&along<25&&forward>.87&&Math.abs(lateral)<10){
+            const goal=lateral>.87?7.36:-7.48
+            const steer=limit((goal-lateral)/Math.max(2.8,along-8.5),-.82,.82)
+            const mag=Math.hypot(dx,dy)/Math.hypot(1,steer)
+            const amount=smooth(limit((25-along)*.37,0,1))*smooth(limit((along+5.7)*.51,0,1))
+            dx=mix(dx,(s+steer*c)*mag,amount)
+            dy=mix(dy,(-c+steer*s)*mag,amount)
+        }
+    }
+    h.vx=damp(h.vx,dx*target,rate,dt);h.vy=damp(h.vy,dy*target,rate,dt)
     const x=h.x,y=h.y
     if(h.fly){
         h.vz=damp(h.vz,t*(fast?40:17),5,dt)
@@ -2556,7 +2979,7 @@ function walk(dt){
         h.speed=Math.hypot(h.vx,h.vy,h.vz)
     }else{
         let X=x+h.vx*dt,Y=y+h.vy*dt
-        const valid=(x,y)=>nav.floor(x,y)&&!mail.some(m=>(x-m.x)**2+(y-m.y)**2<.58**2)&&!cast.some(p=>!p.player&&(x-p.x)**2+(y-p.y)**2<.61**2)
+        const valid=(x,y)=>nav.floor(x,y)&&!mail.some(m=>(x-m.x)**2+(y-m.y)**2<.58**2)&&!cast.some(p=>!p.player&&renderer?.actor.models[p.id]&&(x-p.x)**2+(y-p.y)**2<.41**2)
         if(valid(X,y))h.x=X
         if(valid(h.x,Y))h.y=Y
         const dist=Math.hypot(h.x-x,h.y-y)
@@ -2565,11 +2988,11 @@ function walk(dt){
             h.face+=shortest(desired-h.face)*(1-Math.exp(-14*dt))
         }
         h.speed=damp(h.speed,dist/dt,18,dt)
-        const old=h.gait
+        const old=h.running>.5?h.run:h.gait
         h.gait+=dist/1.517;h.run+=dist/rigOf(g.avatar).clips[2][3]
         h.walking=damp(h.walking,smooth(limit(h.speed/.91,0,1)),14,dt)
         h.running=damp(h.running,smooth(limit((h.speed-1.95)/1.34,0,1)),10,dt)
-        if(Math.floor(h.gait*2)!==Math.floor(old*2)&&h.speed>.3)audio.click('step')
+        if(Math.floor((h.running>.5?h.run:h.gait)*2)!==Math.floor(old*2)&&h.speed>.3)audio.click('step')
         h.offset=damp(h.offset,1.995,limit(h.speed,0,.8)*2,dt)
         h.z=damp(h.z,nav.height(h.x,h.y)+h.offset,19,dt)
     }
@@ -2770,7 +3193,7 @@ async function memoryCard(){
     if(letterCount()!==5)return
     const c=document.createElement('canvas')
     c.width=1800;c.height=2440
-    let b=c.getContext('2d'),art=await loadPicture(picture('shot20'))
+    let b=c.getContext('2d'),art=await loadPicture(picture(onlineGame&&navigator.onLine?'shot20Max':'shot20')).catch(()=>loadPicture(picture('shot20')))
     b.fillStyle='#f2ecdf';b.fillRect(0,0,c.width,c.height)
     coverImage(b,art,78,75,1644,890)
     b.fillStyle='#201f22';b.font='114px STXingkai,KaiTi,serif';b.fillText('时间信箱',136,1163)
@@ -2792,7 +3215,7 @@ function storyScreen(field){
     label('goalTitle',m.title+' · '+m.where)
     let tip=hero.fly?'先降落再走近信箱':d>2.85?m.cue+'　'+Math.ceil(d)+' m':m.need>=0&&g.light!==m.need?'信上写着，在'+lights[m.need]+'时打开':'这是一封寄给你的信'
     label('guide',tip)
-    label('flyTxt',hero.fly?'降落':'起飞');label('viewTxt',hero.third?'第一人称':'跟随')
+    label('flyTxt',hero.fly?'降落':'起飞');label('viewTxt',hero.third?'第一人称':'第三人称')
     label('assistTxt','指路')
     label('hint',d>2.85?'走近红色信箱　·　点按指路对准方向':'')
     if(d>2.85||hero.fly)direction(field,hero,hero.a,[m.x,m.y,m.z+2.1],'第 '+(i+1)+' 封　'+Math.ceil(d)+'m',-31)
@@ -3199,13 +3622,15 @@ const albumAll=()=>spots.every((m,i)=>g.photos[i])
 const earned=()=>g.photos.filter(Boolean).length
 const frameNo=i=>String(i+1).padStart(2,'0')
 function savePrefs(){
-    try{localStorage.setItem(prefsKey,JSON.stringify({sound:g.sound,avatar:g.avatar,quality:g.quality,best:g.best,goal:g.goal}))}catch{}
+    try{localStorage.setItem(prefsKey,JSON.stringify({sound:g.sound,avatar:g.avatar,pace:g.pace,follow:g.follow,quality:g.quality,best:g.best,goal:g.goal}))}catch{}
 }
 function readPrefs(){
     try{
         let p=JSON.parse(localStorage.getItem(prefsKey))
         if(p&&typeof p==='object'){
             g.sound=p.sound!==false;g.avatar=p.avatar==='pack'?'pack':'jade'
+            g.follow=p.follow===true
+            if([0,1,2].includes(p.pace))g.pace=p.pace
             if([0,1,2,3].includes(p.quality))g.quality=p.quality
             if(Number.isFinite(p.best)&&p.best>0)g.best=p.best
             if(Number.isInteger(p.goal)&&spots[p.goal])g.goal=p.goal
@@ -3397,17 +3822,17 @@ function goBack(){
 function help(){
     let p=[
         ['W A S D','前后左右移动'],['拖动 / 方向键','环顾四周'],
-        ['Shift','跑步或加速'],['滚轮 / ＋ －','调节焦距'],
+        ['Shift','按住冲刺或加速'],['R','切换散步、慢跑、快跑'],['滚轮 / ＋ －','调节焦距'],
         ['空格','拍照'],['G','指向目标或辅助构图'],
         ['F','起飞或就近降落'],['E / Q','飞行升降'],
-        ['V','切换跟随视角'],['T','切换日光、夕阳与夜色'],
+        ['V','切换第一、第三人称'],['T','切换日光、夕阳与夜色'],
         ['M','校图或信件目录'],['P','查看相册'],
         ['E','走近邮筒后读信'],['C','镜头设置'],
         ['B / X','天气与胶片'],['Z','人像光圈'],
         ['空格 / R','巡游暂停或重看'],['R','飞行赛重新开始'],
         ['H','隐藏或恢复界面'],['Esc','返回或暂停']
     ]
-    if(pocket)p=[['左侧摇杆','控制方向'],['右侧拖动','转动镜头'],['双指缩放','调整焦距'],['快门','保存这张照片'],['校图','快速前往机位'],['构图','辅助对准画面'],['起飞','再点一次降落'],['＋ / －','飞行时升降'],['右上角时段','切换光线'],['光圈图标','天气与滤镜']]
+    if(pocket)p=[['左侧摇杆','轻推散步，推满跑动'],['快','按住冲刺'],['人像图标','切换第一、第三人称'],['右侧拖动','转动镜头'],['双指缩放','调整焦距'],['快门','保存这张照片'],['校图','快速前往机位'],['构图','辅助对准画面'],['起飞','再点一次降落'],['＋ / －','飞行时升降'],['右上角时段','切换光线'],['光圈图标','天气与滤镜']]
     let extra='<div class="helpGrid">'+p.map(([k,v])=>'<div><kbd>'+k+'</kbd>'+v+'</div>').join('')+'</div>'
     const origin=g.panel
     setPanel('help',headingUI('FIELD NOTES　/　01','给校园拍一卷照片')+
@@ -3429,6 +3854,7 @@ function pauseGame(){
     const raceMode=g.mode==='race',peopleMode=g.mode==='portrait'
     const action=(name,label,k)=>btn(name,ic(k)+label)
     let settings='<div class="line"></div><div class="stat"><span>画面质量</span>'+btn('quality',['自动调节','流畅','清晰','精细'][g.quality])+'</div>'+
+        '<div class="stat"><span>移动速度</span>'+btn('pace',paceNames[g.pace])+'</div>'+
         '<div class="stat"><span>跟随视角主角</span>'+btn('avatar',g.avatar==='jade'?'青衫 · 马尾':'米白 · 短发')+'</div>'+
         '<div class="stat"><span>帧率显示</span>'+btn('debug',g.debug?'开':'关')+'</div>'
     setPanel('pause',headingUI('INTERMISSION',raceMode?'暂时悬停':peopleMode?'人像摄影':'歇一会儿')+
@@ -3446,7 +3872,7 @@ function openMap(index=g.goal){
         '<div class="trip"><div id="plan"><span class="letter">↑ N</span></div><div><div id="destList"></div><div id="destDetail"></div>'+
         row(btn('travel',ic('plane')+'快速抵达','gold')+btn('aimAt',ic('pin')+'设为目标'))+
         '</div></div><div class="line"></div><p class="small">蓝点是你的位置。选中地点后，可以直接抵达，也可以自己步行或飞过去。</p>','wide',origin==='pause'?pauseGame:null)
-    let p=get('plan');p.style.backgroundImage='url('+picture('plan')+')'
+    let p=get('plan');p.style.backgroundImage='url('+planImage.src+')'
     function place(el,v){el.style.left=v.x/11.52+'%';el.style.top=v.y/8.16+'%'}
     for(let [i,s] of spots.entries()){
         let pin=document.createElement('button')
@@ -3689,12 +4115,12 @@ function drawHud(f){
         if(pocket)tip=tip.replace('按 G 辅助构图','点「构图」').replace('按 T 换光','轻点右上角时段').replace('按空格拍摄','点按快门')
         label('guide',tip)
         get('hud').classList.toggle('ready',j.hit)
-        label('flyTxt',hero.fly?'降落':'起飞');label('viewTxt',hero.third?'第一人称':'跟随')
+        label('flyTxt',hero.fly?'降落':'起飞');label('viewTxt',hero.third?'第一人称':'第三人称')
         label('assistTxt',j.near?'构图':'指路')
         const elapsed=g.tick-g.arrival
-        let what=hero.fly?'WASD 飞行　·　E/Q 升降　·　Shift 加速':hero.third?'WASD 行走　·　Shift 跑步　·　拖动环顾':'WASD 移动　·　拖动环顾　·　滚轮调焦'
-        if(pocket)what=hero.fly?'左侧控制飞行　·　＋ － 升降':'左侧移动　·　右侧拖动环顾　·　双指调焦'
-        label('hint',elapsed<8?what:j.near?'':'按 M 打开校图，可快速抵达')
+        let what=hero.fly?'WASD 飞行　·　E/Q 升降　·　Shift 加速':'WASD 移动　·　Shift 冲刺　·　V 切人称　·　拖动环顾'
+        if(pocket)what=hero.fly?'左侧控制飞行　·　＋ － 升降':'左手移动　·　右手环顾　·　点人像切视角'
+        label('hint',elapsed<8?what:j.near?'':pocket?'点校图快速抵达':'按 M 打开校图，可快速抵达')
         if(!j.near)direction(f,hero,hero.a,[s.x,s.y,s.z],s.site+' '+Math.round(j.d*ratio)+'m')
         else if(!j.focus&&!hero.third)direction(f,hero,hero.a,s.target,'取景方向')
     }
@@ -3804,6 +4230,7 @@ function setupInputs(){
         if(e.repeat)return
         if(e.code==='KeyE'&&letterInReach()>=0){interaction();return}
         if(g.mode==='race'){if(e.code==='KeyR')begin('race');return}
+        if(g.mode==='walk'&&e.code==='KeyR'){perform('pace');return}
         if(g.mode==='portrait'&&e.code==='KeyM'||g.mode!=='portrait'&&e.code==='KeyZ')return
         if(e.code in aliases)perform(aliases[e.code])
     })
@@ -3895,6 +4322,7 @@ function options(){
     const param=(label,act,value)=>'<div class="stat"><span>'+label+'</span>'+btn(act,value)+'</div>'
     setPanel('options',headingUI('OPTIONS','游戏设置')+
     '<div class="line"></div>'+param('画面质量','quality',['自动调节','流畅','清晰','精细'][g.quality])+
+    param('移动速度','pace',paceNames[g.pace])+
     param('声音','sound',g.sound?'开启':'关闭')+
     param('跟随角色','avatar',g.avatar==='jade'?'青衫 · 马尾':'米白 · 短发')+
     param('帧率显示','debug',g.debug?'开启':'关闭')+
@@ -3965,11 +4393,12 @@ async function loadGame(){
     loading=true;showLoad(2)
     try{
         const saved=openAlbum()
-        planImage.src=picture('plan')
+        if(!onlineGame)planImage.src=picture('plan')
         await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))
         renderer=new World()
         canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();hardwareError(new Error('图形上下文丢失'))})
         await renderer.init(showLoad)
+        if(onlineGame)planImage.src=URL.createObjectURL(await resource('planSmall'))
         await saved
         await planImage.decode()
         const goal=g.goal
@@ -3978,8 +4407,8 @@ async function loadGame(){
         if(g.photos[g.goal])g.goal=Math.max(0,spots.findIndex((s,i)=>!g.photos[i]))
         g.mode='home';g.ready=true;showLoad(100)
         if(onlineGame){
-            renderer.actor.want(g.avatar);renderer.actor.want('walk');refreshTextures()
-            if('caches' in window)rememberFirstVisit().catch(()=>{})
+            renderer.actor.want(g.avatar,true)
+            setTimeout(()=>refineCampus(),220)
         }
         if(pending){let [action,n]=pending;pending=null;perform(action,n)}
     }catch(e){hardwareError(e)}
@@ -4043,7 +4472,8 @@ function perform(action,n=0){
         case 'home':goHome();break
         case 'quality':g.quality=(g.quality+1)%4;savePrefs();fitScreen();redrawOptions();refreshTextures();break
         case 'debug':g.debug=!g.debug;redrawOptions();break
-        case 'avatar':g.avatar=g.avatar==='pack'?'jade':'pack';savePrefs();redrawOptions();break
+        case 'pace':g.pace=(g.pace+1)%paceNames.length;savePrefs();redrawOptions();if(!g.panel)toast('移动速度　·　'+paceNames[g.pace]);break
+        case 'avatar':g.avatar=g.avatar==='pack'?'jade':'pack';savePrefs();redrawOptions();if(g.ready)renderer.actor.want(g.avatar,true);break
         case 'start':begin('walk',g.goal);break
         case 'backWalk':begin('walk',g.goal);break
         case 'race':raceIntro();break
@@ -4086,19 +4516,20 @@ function perform(action,n=0){
         case 'clean':g.clean=!g.clean;showHud();if(g.clean)toast('已隐藏界面，按 H 或双击画面恢复');break
     }
 }
+let deferredFit=false
 let frameHistory=[],statsTime=0,screenW=0,screenH=0,framerate=0
 function fitScreen(){
     if(!renderer)return
     const W=innerWidth,H=innerHeight
     if(W<1||H<1)return
     const q=g.quality
-    const target=(lowMem?[740000*g.power,390000,1120000,1650000]:[1240000*g.power,565000,2073600,3686400])[q]
+    const target=(lowMem?[640000*g.power,338000,1120000,1650000]:[1090000*g.power,467000,2073600,3686400])[q]
     const max=lowMem?[1.66,1,2,2.6][q]:[1.5,1,1.55,2][q]
     const scale=Math.min(max,Math.sqrt(target/(W*H)))
     const w=Math.max(1,Math.round(W*scale)),h=Math.max(1,Math.round(H*scale))
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
     if(W!==screenW||H!==screenH){screenW=W;screenH=H;mk.width=Math.round(W*Math.min(2,devicePixelRatio));mk.height=Math.round(H*Math.min(2,devicePixelRatio))}
-    renderer.detail=[limit(.46+g.power*.47,.61,1.14),.62,1,1.5][q]
+    renderer.detail=[limit(.46+g.power*.43,.56,1.14),.60,1,1.5][q]
     frameHistory.length=0
 }
 function drawFrame(withHud=true){
@@ -4132,9 +4563,10 @@ function requestLoop(){
 function loop(t){
     frameRequest=0
     if(g.panel||g.mode==='home'||renderFailed||document.hidden||(g.mode==='journey'&&journey.paused))return
+    if(deferredFit){deferredFit=false;fitScreen()}
     const elapsed=(t-lastTime)/1000
     lastTime=t
-    const step=limit(elapsed,0,g.mode==='race'?.33:.1)
+    const step=limit(elapsed,0,g.mode==='race'?.33:.25)
     const N=Math.max(1,Math.ceil(step*80))
     if(step>0)for(let j=0;j<N&&!g.panel;j++)stepGame(step/N)
     if(g.panel)return
@@ -4146,9 +4578,9 @@ function loop(t){
         frameHistory.length=0
         if(g.quality===0){
             let prior=g.power
-            if(framerate<27)g.power=Math.max(.375,prior*.72)
-            else if(framerate>48)g.power=Math.min(1.33,prior*1.13)
-            if(Math.abs(prior-g.power)>.025)fitScreen()
+            if(framerate<33)g.power=Math.max(lowMem?.32:.285,prior*(framerate<21?.62:.80))
+            else if(framerate>52)g.power=Math.min(1.33,prior*1.13)
+            if(Math.abs(prior-g.power)>.025)deferredFit=true
         }
         label('fps',Math.round(framerate)+' FPS　'+canvas.width+'×'+canvas.height)
     }
@@ -4157,7 +4589,8 @@ function loop(t){
 }
 function initialize(){
     readPrefs();readGhost();postLoad();makeMenu();setupInputs();document.addEventListener('fullscreenchange',redrawOptions)
-    registerOffline();loadGame()
+    loadGame()
+    if(onlineGame)window.addEventListener('online',()=>refineCampus())
 }
 if(location.search!=='?bench')initialize()
 
