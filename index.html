@@ -753,7 +753,7 @@ function required(item) {
         throw new Error("WebGL resource unavailable");
     return item;
 }
-const canvas = get("campus");
+let canvas = get("campus");
 const limit = (x, min, max) => Math.max(min, Math.min(max, x));
 const mix = (a, b, t) => a + (b - a) * t;
 const R = Math.PI / 180;
@@ -1193,7 +1193,7 @@ class Renderer {
 // Relative URLs only in the hosted build. The standalone edition reads the embedded bank.
 const onlineGame=bank.web===true,portable=!!bank.included
 const pocket=navigator.maxTouchPoints>0&&(/iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent)||matchMedia('(pointer:coarse)').matches||navigator.platform==='MacIntel')
-const lowMem=pocket||(navigator.deviceMemory<=2&&navigator.hardwareConcurrency<6)
+const lowMem=pocket||navigator.deviceMemory<=4||navigator.hardwareConcurrency<=4
 const packs=new Map(),transfers=new Map(),downloads=[]
 let inFlight=0,openingRate=0
 const yieldPage=()=>new Promise(r=>setTimeout(r,0))
@@ -2946,7 +2946,7 @@ class SoftwareSurface{
         const bottom=Math.min(this.h,Math.ceil(Y[c]-.5)),top=Math.max(0,Math.ceil(y-.5))
         if(top>=bottom)return
         const area=dx*ey-ex*dy
-        if(Math.abs(area)<.052)return
+        if(Math.abs(area)<(this.limited?.185:.052))return
         const inv=1/area
         const q=Q[a],dq=Q[b]-q,eq=Q[c]-q
         const dqx=(dq*ey-eq*dy)*inv,dqy=(dx*eq-ex*dq)*inv
@@ -2981,6 +2981,22 @@ class SoftwareSurface{
                 continue
             }
             let uu=u+duy*d+dux*t,vv=v+dvy*d+dvx*t
+            if(tex.ground&&this.limited){
+                // Shallow camera angles amplify nearest-neighbour crawl. Interpolate
+                // horizontal ground scans in fixed point without four float colours.
+                for(;i<last;i++,iz+=dqx,uu+=dux,vv+=dvx){
+                    if(iz<=z[i])continue
+                    const q=1/iz,tx=Math.min(tw-1.01,Math.max(0,uu*tw*q-.5)),ty=Math.min(th-1.01,Math.max(0,vv*th*q-.5))
+                    const base=(ty|0)*tw+(tx|0),a=tex[base],b=tex[base+1],c=tex[base+tw],d=tex[base+tw+1]
+                    const x=(tx*16)&15,y=(ty*16)&15
+                    const A=(16-x)*(16-y),B=x*(16-y),C=(16-x)*y,D=x*y
+                    const rb=((a&16711935)*A+(b&16711935)*B+(c&16711935)*C+(d&16711935)*D)>>>8
+                    const g=((a&65280)*A+(b&65280)*B+(c&65280)*C+(d&65280)*D)>>>8
+                    frame[i]=0xff000000|(rb&16711935)|(g&65280)
+                    z[i]=iz
+                }
+                continue
+            }
             if(tex.ground){
                 // Bilinear ground samples and small world-locked roughness for very close paving.
                 for(;i<last;i++,iz+=dqx,uu+=dux,vv+=dvx){
@@ -3048,7 +3064,148 @@ class SoftwareSurface{
     }
 }
 
+// Software-only far buildings. Project the actual window, wall, and trim triangles
+// onto the main planes of this building. Near views still use the full meshes.
+// Every texture is derived locally from the opening mesh; no network fetch or
+// per-frame allocations for the facade planes.
+function elevationFrame(m){
+    const {p,q}=m
+    let ux=1,uz=0,score=0
+    for(let i=0;i<q.length;i+=3){
+        const a=q[i]*3,b=q[i+1]*3,c=q[i+2]*3
+        const x=p[b]-p[a],y=p[b+1]-p[a+1],z=p[b+2]-p[a+2]
+        const u=p[c]-p[a],v=p[c+1]-p[a+1],w=p[c+2]-p[a+2]
+        const nx=y*w-z*v,ny=z*u-x*w,nz=x*v-y*u
+        const len=nx*nx+nz*nz
+        if(len>score&&ny*ny<len*.0004){
+            const t=1/Math.sqrt(len)
+            ux=nx*t;uz=nz*t;score=len
+        }
+    }
+    const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity]
+    const proj=[new Float32Array(p.length/3),new Float32Array(p.length/3),new Float32Array(p.length/3)]
+    for(let j=0,i=0;i<p.length;i+=3,j++){
+        const x=p[i],y=p[i+1],z=p[i+2]
+        proj[0][j]=x*ux+z*uz
+        proj[1][j]=z*ux-x*uz
+        proj[2][j]=y
+        for(let k=0;k<3;k++){
+            const value=proj[k][j]
+            if(value<lo[k])lo[k]=value
+            if(value>hi[k])hi[k]=value
+        }
+    }
+    if(hi[2]-lo[2]<4||hi[0]-lo[0]<3||hi[1]-lo[1]<3||p.length/3>65536)return
+    const scale=[0,1,2].map(k=>1/(hi[k]-lo[k]))
+    for(let k=0;k<3;k++){
+        const part=proj[k]
+        for(let i=0;i<part.length;i++)part[i]=(part[i]-lo[k])*scale[k]
+    }
+    return {ux,uz,lo,hi,proj,sides:[]}
+}
+function paintElevation(s,m,box,id){
+    const {ux,uz,lo,hi,proj}=box
+    const axis=id>>1,far=id&1
+    const u=axis===0?1:0,v=axis===2?1:2
+    const width=s.w=Math.min(256,Math.max(48,Math.ceil((hi[u]-lo[u])*3.2)))
+    const height=s.h=Math.min(228,Math.max(48,Math.ceil((hi[v]-lo[v])*3.2)))
+    const out=s.frame=new Uint32Array(width*height)
+    out.w=width;out.h=height
+    s.depth.fill(0,0,out.length)
+    const U=proj[u],V=proj[v],T=proj[axis]
+    const X=s.x,Y=s.y,Q=s.q
+    for(let j=0;j<U.length;j++){
+        X[j]=U[j]*width;Y[j]=V[j]*height;Q[j]=far?T[j]+1:2-T[j]
+    }
+    const {q,c}=m
+    for(let i=0,j=0;i<q.length;i+=3,j++)s.fill(q[i],q[i+1],q[i+2],c[j],null)
+    const p=new Float32Array(12)
+    for(let i=0;i<4;i++){
+        const xyz=[]
+        xyz[axis]=far?hi[axis]:lo[axis]
+        xyz[u]=i&1?hi[u]:lo[u];xyz[v]=i&2?hi[v]:lo[v]
+        p[i*3]=xyz[0]*ux-xyz[1]*uz;p[i*3+1]=xyz[2];p[i*3+2]=xyz[0]*uz+xyz[1]*ux
+    }
+    box.sides[id]={p,tex:out}
+}
+function prepareElevations(scene){
+    const todo=[]
+    for(const group of scene.sets){
+        if(![2,3,4,5,12].includes(group.group))continue
+        for(const item of group.instances){
+            if(item.distant.q.length<1150||item.near.p.length>65536*3)continue
+            todo.push(item)
+        }
+    }
+    if(!todo.length){scene.facadesReady=true;return}
+    const gate=pos([309,695,0])
+    const distance=o=>Math.hypot(o.bound.center[0]-gate[0],o.bound.center[2]-gate[2])
+    todo.sort((a,b)=>distance(a)-distance(b))
+    // Use an independent target, leaving the canvas and live depth buffer intact.
+    const bake=Object.create(SoftwareSurface.prototype)
+    for(const k of ['x','y','q'])bake[k]=new Float32Array(65537)
+    bake.depth=new Float32Array(256*228)
+    bake.count=0
+    let item,box,id=0
+    const advance=()=>{
+        if(!item){
+            item=todo.shift()
+            box=elevationFrame(item.near)
+            if(!box)item=null
+        }
+        if(box&&item){
+            // Each slice is bounded to avoid making input wait on all 30 buildings.
+            paintElevation(bake,item.near,box,id++)
+            if(id===4)id=5
+            if(id===6){
+                box.proj=null
+                item.elev=box
+                item=null;box=null;id=0
+            }
+        }
+    }
+    const run=()=>{
+        const start=performance.now()
+        do{advance()}while((item||todo.length)&&performance.now()-start<3.2)
+        if(item||todo.length)requestAnimationFrame(run)
+        else scene.facadesReady=true
+    }
+    requestAnimationFrame(run)
+}
+function drawElevation(scene,box,eye){
+    const {ux,uz,lo,hi,sides}=box
+    const x=eye[0],z=eye[2]
+    const u=x*ux+z*uz,v=z*ux-x*uz
+    const a=u<lo[0]?sides[0]:u>hi[0]?sides[1]:null
+    const b=v<lo[1]?sides[2]:v>hi[1]?sides[3]:null
+    if(a)scene.cross(a.p,a.tex)
+    if(b)scene.cross(b.p,b.tex)
+    if(eye[1]>hi[2])scene.cross(sides[5].p,sides[5].tex)
+}
+
 // The compatible renderer keeps the same clips, UVs and character placement as the GPU.
+// Shadow-only vertex clusters share the animated pose. Seams and coplanar
+// fabric layers do not need to be rasterized several times onto the pavement.
+function contactShape(packed,map,ix){
+    const unique=new Map(),indices=[],used=[],via=new Uint16Array(map.length/2)
+    for(let i=0;i<via.length;i++){
+        const j=map[i*2]*4
+        const k=(Math.round(packed[j]/1180)+40)*8192+(Math.round(packed[j+1]/1180)+40)*128+Math.round(packed[j+2]/1180)
+        let first=unique.get(k)
+        if(first===undefined){first=used.length;unique.set(k,first);used.push(i)}
+        via[i]=first
+    }
+    const seen=new Set()
+    for(let i=0;i<ix.length;i+=3){
+        const a=via[ix[i]],b=via[ix[i+1]],c=via[ix[i+2]]
+        if(a===b||b===c||a===c)continue
+        const low=Math.min(a,b,c),high=Math.max(a,b,c)
+        const id=low*65536*65536+(a+b+c-low-high)*65536+high
+        if(seen.has(id))continue
+        seen.add(id);indices.push(a,b,c)
+    }
+    return {indices:new Uint16Array(indices),used:new Uint16Array(used),points:new Float32Array(used.length*3)}
+}
 class SoftActors{
     constructor(scene){
         this.engine=scene;this.models={};this.visible=[]
@@ -3146,7 +3303,8 @@ class SoftActors{
             for(const v of eye)for(let a=0;a<3;a++)e[a]+=packed[(stride*i+v)*4+a]
             eyes.push(eye.length?times(e,1/(15200*eye.length)):[0,m.head,.08])
         }
-        return {...m,packed,tex,materials,map,uvs,cols,ix,eyes,stride,points:new Float32Array(m.vertices*3),shadow:new Float32Array(m.vertices*3),shade:new Float32Array(m.vertices)}
+        const contact=m.vertices<5600?contactShape(packed,map,ix):null
+        return {...m,packed,tex,materials,map,uvs,cols,ix,eyes,stride,contact,points:new Float32Array(m.vertices*3),shadow:new Float32Array(m.vertices*3),shade:new Float32Array(m.vertices)}
     }
     faceAt(p){return Actors.prototype.faceAt.call(this,p)}
     filter(f,people){
@@ -3160,7 +3318,7 @@ class SoftActors{
                 p.id='jade'
             }
             return true
-        }).sort((a,b)=>a.d-b.d).slice(0,this.engine.lean?3:6)
+        }).sort((a,b)=>a.d-b.d).slice(0,this.engine.limited?2:this.engine.lean?3:6)
     }
     sample(m,k,time){
         const [first,n]=m.clips[k],v=frac(time)*n,i=Math.floor(v),s=4*m.stride
@@ -3193,14 +3351,16 @@ class SoftActors{
                 F[i]=.736+.17*ny+.43*Math.max(0,-.53*(nx*cos-nz*sin)+.63*ny+.64*(nx*sin+nz*cos))
             }
             const ix=m.ix
-            if(p.d<24&&surface.night<.9){
-                const shadow=m.shadow
+            if(p.d<(this.engine.limited?9:24)&&surface.night<.9){
+                const low=surface.limited&&m.contact
+                const shadow=low?low.points:m.shadow,mesh=low?low.indices:ix
                 const base=p.world[1]+.038
-                for(let j=0;j<P.length;j+=3){
-                    const h=P[j+1]-base
-                    shadow[j]=P[j]+h*.837;shadow[j+1]=base;shadow[j+2]=P[j+2]-h*1.074
+                for(let j=0,k=0;j<shadow.length;j+=3,k++){
+                    const src=low?3*low.used[k]:j
+                    const h=P[src+1]-base
+                    shadow[j]=P[src]+h*.837;shadow[j+1]=base;shadow[j+2]=P[src+2]-h*1.074
                 }
-                if(surface.transform(shadow,null))for(let j=0;j<ix.length;j+=3)surface.draw(ix[j],ix[j+1],ix[j+2],0x7f000000)
+                if(surface.transform(shadow,null))for(let j=0;j<mesh.length;j+=3)surface.draw(mesh[j],mesh[j+1],mesh[j+2],0x7f000000)
             }
             if(!surface.transform(P,m.uvs))continue
             for(let j=0;j<ix.length;j+=3){
@@ -3343,6 +3503,7 @@ class SoftwareCampus{
         await this.actor.load(show)
         this.actor.want(g.avatar,true)
         if(!onlineGame)await this.getGround()
+        prepareElevations(this)
         show(98)
     }
     async getGround(){
@@ -3412,8 +3573,21 @@ class SoftwareCampus{
     }
     render(f,time,tick,people){
         const s=this.s
-        this.lean=g.quality===1||g.power<.72
+        this.lean=g.quality===1||g.quality===0&&g.power<.72
+        this.limited=g.quality===1||g.quality===0&&g.power<.48
         s.begin(f,time);this.actor.filter(f,people)
+        const canHold=this.facadesReady&&!!this.ground&&g.mode==='walk'&&hero.speed<.015&&!keys.size&&!pointers.size&&dragPad===null
+        const still=this.staticFrame
+        s.limited=this.limited&&g.mode!=='portrait'&&s.w*s.h<205000
+        if(canHold&&still&&still.w===s.w&&still.h===s.h&&still.lean===this.lean&&still.limited===this.limited&&
+            Math.abs(still.time-time)<.0005&&f.clip.every((v,i)=>Math.abs(v-still.clip[i])<.000004)){
+            s.frame.set(still.pixels);s.depth.set(still.z)
+            this.actor.draw()
+            this.shown=s.count
+            s.present(tick)
+            canvas.dataset.ready='true'
+            return
+        }
         const planesNow=planes(f.clip)
         const list=[]
         for(const group of this.sets){
@@ -3423,13 +3597,21 @@ class SoftwareCampus{
                 if(!visible(b,planesNow))continue
                 const d=Math.hypot(b.center[0]-f.eye[0],b.center[1]-f.eye[1],b.center[2]-f.eye[2])
                 if(d>Math.max(48,b.radius*112)||d>460+b.radius&&b.radius<76)continue
-                if(group.group===10&&d>109||group.name==='内庭护栏'&&d>74)continue
+                if(this.limited){
+                    if(group.group===1&&d>132&&b.radius<35)continue
+                    if(group.group===8&&d-b.radius>87)continue
+                }
+            if(group.group===10&&d>109||group.name==='内庭护栏'&&d>74)continue
                 obj.depth=d-b.radius*.68
                 list.push(obj)
             }
         }
         list.sort((a,b)=>a.depth-b.depth)
         for(const obj of list){
+            if(obj.elev&&obj.depth>(this.lean?74:g.quality>=2?160:100)){
+                drawElevation(this,obj.elev,f.eye)
+                continue
+            }
             const m=obj.depth<(this.lean?42:72)?obj.near:obj.distant
             if(!s.transform(m.p,m.uv))continue
             const lines=obj.markings&&this.ground
@@ -3440,8 +3622,16 @@ class SoftwareCampus{
         }
         this.shrubs(f)
         if(this.ground)this.cross(this.patch,this.ground)
-        this.actor.draw()
         this.cross(this.horizon,null,rgb8(115,135,92))
+        if(canHold){
+            const state=still&&still.w===s.w&&still.h===s.h?still:{
+                w:s.w,h:s.h,pixels:new Uint32Array(s.frame.length),z:new Float32Array(s.depth.length)
+            }
+            state.pixels.set(s.frame);state.z.set(s.depth);state.clip=f.clip
+            state.lean=this.lean;state.limited=this.limited;state.time=time
+            this.staticFrame=state
+        }else if(still&&(s.w!==still.w||s.h!==still.h))this.staticFrame=null
+        this.actor.draw()
         this.shown=s.count
         s.present(tick)
         canvas.dataset.ready='true'
@@ -3541,7 +3731,7 @@ const limPitch=a=>limit(a,-1.41,1.39)
 const idleBlink=(t,key)=>{let f=frac(t/(3.64+key*.33)+key);return f<.049?Math.pow(Math.sin(Math.PI*f/.049),1.27):0}
 function goToSpot(i,first=false){
     const p=spots[i],h=hero
-    g.goal=i;g.mode='walk';g.arrival=g.tick
+    g.goal=i;g.mode='walk';g.arrival=g.tick;h.arm=undefined
     const [a,b]=heading(p,p.target)
     Object.assign(h,{x:p.x,y:p.y,z:p.z,fly:p.z>15,third:false,vx:0,vy:0,vz:0,speed:0,walking:0,running:0,offset:p.z-nav.height(p.x,p.y),face:a})
     h.a=h.az=a+(first?0:[.28,-.39,.38,-.47,.44,-.38][i])
@@ -3576,9 +3766,9 @@ function judge(s=spots[g.goal]){
 function changeView(){
     let h=hero
     if(h.fly&&!landHere())return
-    h.third=!h.third;g.follow=h.third;savePrefs()
+    h.third=!h.third;h.arm=undefined;g.follow=h.third;savePrefs()
     h.zoom=h.third?58:spots[g.goal].fov
-    if(h.third){h.el=-.107;h.face=h.a}
+    if(h.third){h.el=-.107;if(h.speed<.1)h.face=h.a}
     else h.el=.072
 }
 
@@ -3679,12 +3869,16 @@ function walkLens(){
     }
     let dir=facing(h.a,h.pitch),z=h.z-.21
     const arm=Math.max(3,Math.min(6.6,h.fov*.093))
-    let sight=0
-    for(let d=.24;d<arm+.01;d+=.22){
-        let x=h.x-dir[0]*d,y=h.y-dir[2]*d,w=z-dir[1]*d+.065*d
-        if(nav.ceiling(x,y)>w-.4&&nav.floor(x,y)===0||w<.45)break
-        sight=d
+    // Pull the camera inside an obstruction immediately, then ease back out.
+    // Match the requested arm length exactly, without a step on every zoom tick.
+    let sight=arm
+    for(let d=.22;d<arm+.22;d+=.22){
+        const step=Math.min(d,arm)
+        let x=h.x-dir[0]*step,y=h.y-dir[2]*step,w=z-dir[1]*step+.065*step
+        if(nav.ceiling(x,y)>w-.4&&nav.floor(x,y)===0||w<.45){sight=Math.max(0,step-.27);break}
     }
+    if(h.arm!==undefined&&g.tick-h.armTime<.48&&sight>h.arm)sight=damp(h.arm,sight,7.8,Math.max(0,g.tick-h.armTime))
+    h.arm=sight;h.armTime=g.tick
     if(sight<.91)return viewOf(h,h.a,h.pitch,h.fov)
     const point={x:h.x-dir[0]*sight,y:h.y-dir[2]*sight,z:z-dir[1]*sight+.065*sight}
     // Shift over the shoulder to leave the mailbox visible next to the character.
@@ -4650,7 +4844,7 @@ function showHud(){
     }
 }
 function updateMini(force){
-    if(g.mode==='portrait'||!force&&g.tick-prevMini<.07)return
+    if(g.mode==='portrait'||!force&&g.tick-prevMini<(softwareMode&&g.power<.48?.145:.07))return
     prevMini=g.tick
     const r=g.mode==='race',p=r?race:hero
     let size=r?550:hero.fly?620:285,h=310,f=h/size
@@ -4707,7 +4901,7 @@ function direction(f,p,a,world,tag,offsetY=0){
     ctx.shadowBlur=0
     ctx.font='600 12px "Microsoft YaHei",sans-serif';ctx.textAlign='center'
     let z=ctx.measureText(tag).width*.5+10
-    ctx.beginPath();ctx.roundRect(-z,21,z*2,24,12);ctx.fillStyle='#141419ed';ctx.fill();ctx.fillStyle='#ffe2ae';ctx.fillText(tag,0,38)
+    ctx.beginPath();if(ctx.roundRect)ctx.roundRect(-z,21,z*2,24,12);else ctx.rect(-z,21,z*2,24);ctx.fillStyle='#141419ed';ctx.fill();ctx.fillStyle='#ffe2ae';ctx.fillText(tag,0,38)
     ctx.restore()
 }
 function ringHUD(f){
@@ -4732,7 +4926,7 @@ function ringHUD(f){
         ctx.shadowColor=focus?'#ffb24c':'#a2f4ff';ctx.shadowBlur=focus?10:3;ctx.stroke()
         ctx.lineWidth=focus?rr*.65:2.3;ctx.strokeStyle=focus?'#fffad6':'#fff9e5b5';ctx.stroke()
         if(focus&&anchor){
-            ctx.fillStyle='#191920e8';ctx.beginPath();ctx.roundRect(anchor[0]-28,anchor[1]-37,56,24,12);ctx.fill()
+            ctx.fillStyle='#191920e8';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(anchor[0]-28,anchor[1]-37,56,24,12);else ctx.rect(anchor[0]-28,anchor[1]-37,56,24);ctx.fill()
             ctx.fillStyle='#ffe1a6';ctx.font='bold 13px Consolas,monospace';ctx.textAlign='center'
             ctx.fillText(frameNo(j-1)+' / 17',anchor[0],anchor[1]-20)
         }
@@ -4789,7 +4983,8 @@ function drawHud(f){
             lastMission=stamp;textCache.meter=null
         }
         label('goalTitle',s.name+' · '+s.site)
-        let tip=!j.near?'距机位 '+Math.round(j.d*ratio)+' 米　/　'+j.mode:hero.third?(pocket?'点「第一人称」取景':'按 V 切回第一人称取景'):!j.focus?'拖动环顾　/　按 G 辅助构图':!j.light?'等一束「'+lights[s.time]+'」　按 T 换光':'构图就绪　/　按空格拍摄'
+        const travel=hero.fly?'航拍':s.z>15?'起飞前往':pressed('ShiftLeft','ShiftRight')?'冲刺':hero.speed>.12&&hero.speed<2.2?'散步':paceNames[g.pace]
+        let tip=!j.near?'距机位 '+Math.round(j.d*ratio)+' 米　/　'+travel:hero.third?(pocket?'点「第一人称」取景':'按 V 切回第一人称取景'):!j.focus?'拖动环顾　/　按 G 辅助构图':!j.light?'等一束「'+lights[s.time]+'」　按 T 换光':'构图就绪　/　按空格拍摄'
         if(pocket)tip=tip.replace('按 G 辅助构图','点「构图」').replace('按 T 换光','轻点右上角时段').replace('按空格拍摄','点按快门')
         label('guide',tip)
         get('hud').classList.toggle('ready',j.hit)
@@ -4921,6 +5116,25 @@ function setupInputs(){
         }else if(audio.started&&!(g.mode==='journey'&&journey.paused))audio.unlock()
     })
     window.addEventListener('resize',()=>{if(g.ready){fitScreen();requestLoop()}})
+    setupSceneInput()
+    const pad=get('stick')
+    const move=e=>{
+        if(dragPad!==e.pointerId)return
+        const r=pad.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/(r.width*.35),y=(e.clientY-r.top-r.height/2)/(r.height*.35)
+        let k=Math.max(1,Math.hypot(x,y))
+        stick.x=x/k;stick.y=y/k
+        pad.firstElementChild.style.transform='translate('+stick.x*r.width*.31+'px,'+stick.y*r.height*.31+'px)'
+    }
+    pad.addEventListener('pointerdown',e=>{pad.setPointerCapture(e.pointerId);dragPad=e.pointerId;move(e)})
+    pad.addEventListener('pointermove',move)
+    pad.addEventListener('lostpointercapture',()=>{dragPad=null;stick.x=stick.y=0;pad.firstElementChild.style.transform='none'})
+    for(let b of document.querySelectorAll('[data-key]')){
+        b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(touchButtons[b.dataset.key])})
+        for(let key of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(key,()=>keys.delete(touchButtons[b.dataset.key]))
+    }
+}
+
+function setupSceneInput(){
     canvas.addEventListener('contextmenu',e=>e.preventDefault())
     canvas.addEventListener('wheel',e=>{
         if(!g.panel){e.preventDefault();adjustZoom(Math.sign(e.deltaY)*3.6)}
@@ -4949,21 +5163,6 @@ function setupInputs(){
         t.x=e.clientX;t.y=e.clientY
     })
     for(let key of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(key,e=>pointers.delete(e.pointerId))
-    const pad=get('stick')
-    const move=e=>{
-        if(dragPad!==e.pointerId)return
-        const r=pad.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/(r.width*.35),y=(e.clientY-r.top-r.height/2)/(r.height*.35)
-        let k=Math.max(1,Math.hypot(x,y))
-        stick.x=x/k;stick.y=y/k
-        pad.firstElementChild.style.transform='translate('+stick.x*r.width*.31+'px,'+stick.y*r.height*.31+'px)'
-    }
-    pad.addEventListener('pointerdown',e=>{pad.setPointerCapture(e.pointerId);dragPad=e.pointerId;move(e)})
-    pad.addEventListener('pointermove',move)
-    pad.addEventListener('lostpointercapture',()=>{dragPad=null;stick.x=stick.y=0;pad.firstElementChild.style.transform='none'})
-    for(let b of document.querySelectorAll('[data-key]')){
-        b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(touchButtons[b.dataset.key])})
-        for(let key of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(key,()=>keys.delete(touchButtons[b.dataset.key]))
-    }
 }
 
 let menuSel=0
@@ -5069,17 +5268,20 @@ function hardwareError(e){
     '<p>'+tip+'</p><div class="line"></div>'+
     '<p class="small">'+escText(e.message||'图形上下文丢失')+'</p>'+row((softwareMode?'':btn('soft','兼容模式','gold'))+btn('reload','重新载入',softwareMode?'gold':'')+btn('close','返回')),'',goHome)
 }
-async function loadGame(){
+async function loadGame(forceSoftware=false,session=null){
     if(loading)return
     loading=true;showLoad(2)
+    const saved=session||openAlbum()
     try{
-        const saved=openAlbum()
         if(!onlineGame)planImage.src=picture('plan')
         await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))
-        softwareMode=useSoftware()
+        softwareMode=forceSoftware||useSoftware()
         document.documentElement.classList.toggle('compatible',softwareMode)
         renderer=softwareMode?new SoftwareCampus():new World()
-        canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();hardwareError(new Error('图形上下文丢失'))})
+        if(!softwareMode)canvas.addEventListener('webglcontextlost',e=>{
+            e.preventDefault()
+            if(e.target===canvas&&g.ready)hardwareError(new Error('图形上下文丢失'))
+        })
         await renderer.init(showLoad)
         if(onlineGame)planImage.src=URL.createObjectURL(await resource('planSmall'))
         await saved
@@ -5105,6 +5307,7 @@ async function loadGame(){
                     gl.deleteSync(sync)
                 }
             }
+            if(gl.isContextLost()||gl.getError()!==gl.NO_ERROR)throw Error('无法在当前设备上初始化 3D 画面')
         }
         g.mode='home';g.ready=true;showLoad(100)
         if(onlineGame){
@@ -5113,7 +5316,21 @@ async function loadGame(){
         }
         if(pending){let [action,n]=pending;pending=null;perform(action,n)}
         if(softwareMode)toast('已使用兼容模式　·　精简光影，保留自由移动')
-    }catch(e){hardwareError(e)}
+    }catch(e){
+        // A driver may advertise WebGL 2, then reject shaders or depth targets.
+        // Switch on this page so the opening download, pending tap and save survive.
+        if(!g.ready&&!forceSoftware&&!softwareMode&&!/网络|fetch|资源|decode|image data/i.test(e.message)){
+            const old=canvas
+            canvas=old.cloneNode(false)
+            delete canvas.dataset.ready
+            old.replaceWith(canvas)
+            setupSceneInput()
+            renderer?.gl?.getExtension('WEBGL_lose_context')?.loseContext()
+            renderer=null;loading=false;maxLoad=0
+            return loadGame(true,saved)
+        }
+        hardwareError(e)
+    }
 }
 function goHome(){
     savePrefs()
@@ -5240,7 +5457,7 @@ function fitScreen(){
     if(W<1||H<1)return
     const q=g.quality
     if(g.mode!=='walk'||q!==0||softwareMode){stillFrame=false;calmTime=0}
-    const target=stillFrame?(lowMem?920000:1750000):softwareMode?[356000*g.power,142000,572000,815000][q]:(lowMem?[640000*g.power,338000,1120000,1650000]:[1090000*g.power,467000,2073600,3686400])[q]
+    const target=stillFrame?(lowMem?920000:1750000):softwareMode?[356000*g.power,Math.min(142000,356000*g.power),572000,815000][q]:(lowMem?[640000*g.power,Math.min(338000,640000*g.power),1120000,1650000]:[1090000*g.power,Math.min(467000,1090000*g.power),2073600,3686400])[q]
     const max=softwareMode?1.2:lowMem?[1.66,1,2,2.6][q]:[1.5,1,1.55,2][q]
     const scale=Math.min(max,Math.sqrt(target/(W*H)))
     const w=Math.max(1,Math.round(W*scale)),h=Math.max(1,Math.round(H*scale))
@@ -5299,16 +5516,17 @@ function loop(t){
         statsTime=t
         framerate=frameHistory.length/frameHistory.reduce((a,b)=>a+b,0)
         frameHistory.length=0
-        if(framerate<15)slowRun++
+        // Do not send a driver warning during the first compilation or a map change.
+        if(g.tick>5&&framerate<15&&(g.mode!=='walk'||g.tick-g.arrival>3))slowRun++
         else slowRun=0
-        if(!slowNoted&&slowRun>=2){
+        if(!slowNoted&&slowRun>=2&&(!softwareMode||g.quality>=2)){
             slowNoted=true
-            toast(g.quality>=2?'帧率较低　·　暂停菜单可调至流畅':softwareMode?'暂停菜单中可调低画质':'建议在暂停菜单切换至兼容模式')
+            toast(g.quality>=2?'帧率较低　·　暂停菜单可调至流畅':'建议在暂停菜单切换至兼容模式')
         }
-        if(g.quality===0&&!stillFrame){
+        if(g.quality<=1&&!stillFrame){
             let prior=g.power
             if(framerate<33)g.power=Math.max(lowMem?.32:.285,prior*(framerate<21?.62:.80))
-            else if(framerate>52)g.power=Math.min(1.33,prior*1.13)
+            else if(g.quality===0&&framerate>52)g.power=Math.min(1.33,prior*1.13)
             if(Math.abs(prior-g.power)>.025)deferredFit=true
         }
         label('fps',Math.round(framerate)+' FPS　'+canvas.width+'×'+canvas.height)
