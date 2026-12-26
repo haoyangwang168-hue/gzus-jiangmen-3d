@@ -1050,9 +1050,13 @@ async function unpack(key,priority) {
     return inflateAsset(await resource(key,priority))
 }
 async function inflateAsset(blob) {
-    if(!window.DecompressionStream)return unzipLocal(await blob.arrayBuffer())
-    const stream=blob.stream().pipeThrough(new DecompressionStream('gzip'))
-    return new Response(stream).arrayBuffer()
+    if(window.DecompressionStream&&blob.stream){
+        try{
+            const stream=blob.stream().pipeThrough(new DecompressionStream('gzip'))
+            return await new Response(stream).arrayBuffer()
+        }catch{} // Some embedded browsers expose the interface but reject gzip.
+    }
+    return unzipLocal(await blob.arrayBuffer())
 }
 class Renderer {
     gl;
@@ -1338,6 +1342,7 @@ async function fetchResource(k){
     let note
     const t=performance.now(),expected=bank.sizes[k],intro=k==='starter'
     if(portable){
+        if(smallGame&&!bank.included[k])await window.campusStream.wait(k)
         if(intro){openingRate=5e6;showLoad(73)}
         return new Blob([bytesOf(k)],{type:k==='bgm'?'audio/mpeg':k==='seal'?'image/jpeg':bank[k].endsWith('.webp')?'image/webp':'application/octet-stream'})
     }
@@ -1377,12 +1382,36 @@ async function fetchResource(k){
     }
     throw Error('网络载入失败 · '+k+'（'+note+'）')
 }
+function waitForImage(img,limit=10000){
+    if(img.complete&&img.naturalWidth)return Promise.resolve()
+    return new Promise((ok,bad)=>{
+        const end=()=>{
+            clearTimeout(timer)
+            img.removeEventListener('load',end);img.removeEventListener('error',end)
+            if(img.naturalWidth)ok()
+            else bad(Error('图片资源未就绪'))
+        }
+        const timer=setTimeout(end,limit)
+        img.addEventListener('load',end);img.addEventListener('error',end)
+        if(img.complete)end()
+    })
+}
+let useBitmap=true
 async function decodeImage(blob){
-    if(window.createImageBitmap){
-        try{return await createImageBitmap(blob,{premultiplyAlpha:'none'})}catch{}
+    if(useBitmap&&window.createImageBitmap){
+        let timer,expired=false
+        try{
+            return await Promise.race([
+                createImageBitmap(blob,{premultiplyAlpha:'none'}).then(bit=>{
+                    if(expired){bit.close?.();return}
+                    return bit
+                }),
+                new Promise((_,fail)=>{timer=setTimeout(()=>{expired=true;fail(Error('bitmap timeout'))},2600)})
+            ])
+        }catch{useBitmap=false}finally{clearTimeout(timer)}
     }
     const url=URL.createObjectURL(blob),img=new Image()
-    try{img.src=url;await img.decode();return img}finally{URL.revokeObjectURL(url)}
+    try{img.src=url;await waitForImage(img);return img}finally{URL.revokeObjectURL(url)}
 }
 async function imageAsset(k){return decodeImage(await resource(k))}
 async function loadSeal(scene,first){
@@ -1525,20 +1554,24 @@ function rebuildMotion(raw,meta,step){
     }
     return {m,bytes,mask,skull,packed}
 }
+let actorWorkerFailed=false
 function unpackActor(raw,m,step=1){
-    if(!window.Worker)return Promise.resolve(rebuildMotion(raw,m,step))
+    if(!window.Worker||actorWorkerFailed)return Promise.resolve(rebuildMotion(raw,m,step))
     return new Promise((resolve,reject)=>{
-        let worker,url
-        function dispose(){if(url)URL.revokeObjectURL(url);if(worker)worker.terminate()}
+        let worker,url,timer,settled=false
+        function dispose(){settled=true;clearTimeout(timer);if(url)URL.revokeObjectURL(url);if(worker)worker.terminate()}
         function retry(){
-            dispose()
+            if(settled)return
+            actorWorkerFailed=true;dispose()
             try{resolve(rebuildMotion(raw,m,step))}catch(e){reject(e)}
         }
         try{
             const js=rebuildMotion.toString()+'\nself.onmessage=function(e){let r=rebuildMotion(...e.data);self.postMessage(r,[r.bytes,r.mask,r.skull.buffer,r.packed.buffer])}'
             url=URL.createObjectURL(new Blob([js],{type:'text/javascript'}))
             worker=new Worker(url)
-            worker.onmessage=e=>{dispose();resolve(e.data)}
+            worker.onmessage=e=>{if(settled)return;dispose();resolve(e.data)}
+            worker.onmessageerror=retry
+            timer=setTimeout(retry,m.vertices<7000?2400:7600)
             worker.onerror=e=>{e.preventDefault();retry()}
             worker.postMessage([raw,m,step])
         }catch{retry()}
@@ -1781,7 +1814,7 @@ async function refineSite(){
     const scene=renderer,gl=scene.gl
     await nav.load()
     const map=new Image()
-    map.src=picture('plan');await map.decode()
+    map.src=picture('plan');await waitForImage(map,35000)
     const thumb=planImage.src
     planImage.src=map.src
     if(thumb.startsWith('blob:'))URL.revokeObjectURL(thumb)
@@ -1838,14 +1871,19 @@ async function refineCampus(){
     }
 }
 function streamMessage(){
-    if(!onlineGame||softwareMode||!g.ready||smallGame)return ''
+    if(!onlineGame||!g.ready)return ''
+    if(smallGame){
+        const stream=window.campusStream
+        if(stream.missing)return '文件未收全 · 重新打开'
+        return stream.progress<100?'正在接收校园　'+stream.progress+'%':''
+    }
+    if(softwareMode)return ''
     if(!refinementPending&&streamProblem)return !navigator.onLine?'离线游玩':'部分细节暂缺 · 点击重试'
     if(!buildingsReady){
         const ids=bank.tiles.pieces.map(p=>p[0])
         const percent=streamFraction(ids)
         return '精细模型　'+tileState.size+' / '+ids.length+'　'+Math.min(99,percent)+'%'
     }
-    if(smallGame)return ''
     if(!artLevel||!sealReady){
         const ids=['seal',g.quality>=2?'highstone':'surface']
         return '补充材质　'+Math.min(99,streamFraction(ids))+'%'
@@ -1858,7 +1896,7 @@ function streamHud(){
     b.hidden=!s||g.mode!=='walk'
     if(s){
         label('streamInfo',s)
-        b.disabled=!streamProblem||refinementPending
+        b.disabled=smallGame?!window.campusStream.missing:!streamProblem||refinementPending
     }
 }
 function publicGameLink(){
@@ -2036,6 +2074,12 @@ const nav={
     }
 }
 const picture=k=>onlineGame&&!portable?bank[k]:'data:image/webp;base64,'+(bank.included||bank)[k]
+function showPicture(img,k){
+    if(!smallGame||bank.included[k]){img.src=picture(k);return}
+    // Keep the menu and album usable before their thumbnails arrive.
+    img.src=picture('shot20')
+    window.campusStream.wait(k).then(()=>{if(img.isConnected)img.src=picture(k)}).catch(()=>{})
+}
 const bytesOf=k=>{
     const src=(bank.included||bank)[k]
     if(Uint8Array.fromBase64)return Uint8Array.fromBase64(src)
@@ -4394,7 +4438,7 @@ function openLetters(){
         '<p>'+(pos<0?'五封信，都有了回音。你可以重读其中任何一封，或把回信收在一张明信片上。':'毕业那天，我收到一封从入学那年寄来的信。循着信里的线索，走到五只红色邮筒前，替当年的自己回一封信。')+'</p></div>'+
         '<div><div class="letterList">'+list+'</div>'+row(pos<0?btn('memoryCard','领取明信片','gold')+btn('journey','毕业巡游'):btn('visitMail',(pos===0?'去找第一封信':'继续寻信')+ic('next'),'gold',pos))+'</div></div>'
     setPanel('letters',a,'wide',g.panel==='pause'?pauseGame:null)
-    get('postCover').src=picture('shot'+(pos<0?20:mail[pos].shot))
+    showPicture(get('postCover'),'shot'+(pos<0?20:mail[pos].shot))
 }
 function enterChapter(i){
     const m=mail[i]
@@ -4912,25 +4956,37 @@ function readPrefs(){
 }
 function openAlbum(){
     return new Promise(done=>{
-        let failed=()=>{albumDB=null;done()}
+        // Some embedded browsers expose IndexedDB but never finish opening it.
+        // Late results may populate the album, without changing a live mission.
+        let db=null
+        const timeout=setTimeout(done,2350)
+        const finish=()=>{clearTimeout(timeout);done()}
+        const failed=()=>{try{db?.close()}catch{}finish()}
         try{
             const req=indexedDB.open('gzus3d-captures-1',1)
             req.onupgradeneeded=()=>{req.result.createObjectStore('pictures',{keyPath:'key'})}
             req.onerror=failed;req.onblocked=failed
             req.onsuccess=()=>{
-                albumDB=req.result
-                const q=albumDB.transaction('pictures').objectStore('pictures').getAll()
-                q.onerror=failed
-                q.onsuccess=()=>{
-                    for(const photo of q.result){
-                        if(typeof photo.data!=='string'||!photo.data.startsWith('data:image/jpeg;base64,'))continue
-                        if(photo.key.startsWith('main')&&spots[photo.index])g.photos[photo.index]=photo
-                        else if(photo.key.startsWith('free'))g.free.push(photo)
+                try{
+                    db=req.result
+                    db.onversionchange=()=>{if(albumDB===db)albumDB=null;db.close()}
+                    const q=db.transaction('pictures').objectStore('pictures').getAll()
+                    q.onerror=failed
+                    q.onsuccess=()=>{
+                        try{
+                            for(const photo of q.result){
+                                if(typeof photo?.key!=='string'||typeof photo.data!=='string'||!photo.data.startsWith('data:image/jpeg;base64,'))continue
+                                if(photo.key.startsWith('main')&&spots[photo.index]&&!g.photos[photo.index])g.photos[photo.index]=photo
+                                else if(photo.key.startsWith('free')&&!g.free.some(p=>p.key===photo.key))g.free.push(photo)
+                            }
+                            g.free.sort((a,b)=>b.created-a.created)
+                            if(g.mode==='home'&&g.photos[g.goal])g.goal=Math.max(0,spots.findIndex((_,i)=>!g.photos[i]))
+                            albumDB=db
+                            if(g.ready&&g.mode==='home')showLoad(100)
+                            finish()
+                        }catch{failed()}
                     }
-                    g.free.sort((a,b)=>b.created-a.created)
-                    if(g.photos[g.goal])g.goal=Math.max(0,spots.findIndex((_,i)=>!g.photos[i]))
-                    done()
-                }
+                }catch{failed()}
             }
         }catch{failed()}
     })
@@ -5173,7 +5229,7 @@ function showPeople(){
     setPanel('portraits',headingUI('PORTRAIT STUDIES','人像摄影')+
         (pocket?'<p>拖动镜头绕拍，双指缩放。轻点「景别」切换构图，按「定格」停住动作。</p>':'<p>拖动镜头绕拍，滚轮调整焦距。按 V 切换景别，按 G 定格这一刻。</p>')+
         '<div class="characters">'+grid+'</div>','wide',origin==='pause'?pauseGame:null)
-    document.querySelectorAll('#dialog [data-src]').forEach(img=>img.src=picture('icon_'+img.dataset.src))
+    document.querySelectorAll('#dialog [data-src]').forEach(img=>showPicture(img,'icon_'+img.dataset.src))
 }
 function raceIntro(){
     const origin=g.panel
@@ -5181,7 +5237,7 @@ function raceIntro(){
     '<img id="raceBanner" class="banner" alt="操场与看台"><p>从校门出发，依次穿过 <strong>17 道光圈</strong>。高度自动跟随，向金色光圈转弯。</p>'+
     '<div class="line"></div><p>'+(pocket?'按住左右键转弯，长按加速或减速。':'<strong>A / D</strong> 或方向键转弯，<strong>Shift</strong> 加速，<strong>S</strong> 减速。')+'穿过光圈可补充能量，漏圈罚 3 秒并回到圈前。</p>'+
     '<div class="line"></div><p class="small">金牌目标 1 分钟以内　·　'+(g.best?'本人最佳 '+fmtTime(g.best):'尚无个人纪录')+'</p>'+btn('again','准备起飞'+ic('next'),'gold lg')+(bestRun?row(btn('replay','观看最佳回放')):''),'',origin==='pause'?pauseGame:null)
-    get('raceBanner').src=picture('shot17')
+    showPicture(get('raceBanner'),'shot17')
 }
 function endRace(){
     const r=race
@@ -5229,7 +5285,7 @@ function displayAlbum(from=g.panel){
     for(let img of document.querySelectorAll('[data-tile]')){
         let i=Number(img.dataset.tile.slice(1)),main=img.dataset.tile[0]==='m'
         let p=main?g.photos[i]:g.free[i]
-        img.loading='lazy';img.src=p?p.data:picture('shot'+spots[i].shot)
+        img.loading='lazy';if(p)img.src=p.data;else showPicture(img,'shot'+spots[i].shot)
     }
 }
 function inspect(index,main){
@@ -5773,7 +5829,7 @@ const clearControls=()=>{ignoreTrigger=false;aimCamera(false);keys.clear();stick
 function cover(index){
     spotlight=index
     const img=get('plates').children[index]
-    if(!img.hasAttribute('src'))img.src=picture('shot'+covers[index][0])
+    if(!img.hasAttribute('src'))showPicture(img,'shot'+covers[index][0])
     get('coverName').textContent=covers[index][1]
     get('coverNo').textContent=frameNo(index)+' / 05'
     for(let node of document.querySelectorAll('[data-slide]'))node.classList.toggle('active',+node.dataset.slide===index)
@@ -5867,7 +5923,7 @@ async function loadGame(forceSoftware=false,session=null){
         await renderer.init(showLoad)
         if(onlineGame)planImage.src=URL.createObjectURL(await resource('planSmall'))
         await saved
-        await planImage.decode()
+        await waitForImage(planImage,1600).catch(()=>{})
         const goal=g.goal
         fitScreen();goToSpot(0,true)
         if(Number.isInteger(goal)&&spots[goal]&&!g.photos[goal])g.goal=goal
@@ -5897,7 +5953,9 @@ async function loadGame(forceSoftware=false,session=null){
             refineCampus()
         }
         compatNotice=softwareMode
-        if(pending){let [action,n]=pending;pending=null;perform(action,n)
+        if(pending){
+            clearTimeout(noticeToken);get('toast').className=''
+            const [action,n]=pending;pending=null;perform(action,n)
             if(lockOnStart&&navigator.userActivation?.isActive)captureLook()
             lockOnStart=false}
     }catch(e){
@@ -5973,7 +6031,7 @@ function perform(action,n=0){
         case 'tourPause':pauseJourney();break
         case 'tourExit':endJourney();break
         case 'quick':if(onlineGame&&!portable)location.assign(quickAddress(g.mode==='walk'||pending?.[0]==='start'));break
-        case 'retry':retryCampus();redrawOptions();break
+        case 'retry':if(smallGame&&window.campusStream?.missing){location.reload();return}retryCampus();redrawOptions();break
         case 'reload':location.reload();break
         case 'sound':
             g.sound=!g.sound;audio.enabled=g.sound
